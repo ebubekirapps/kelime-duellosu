@@ -17,56 +17,59 @@ header h1 span{color:var(--red)}
 h2{font-size:17px;margin:0 0 10px}
 p{line-height:1.45;margin:6px 0}
 .muted{color:var(--muted);font-size:14px}
-input{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;background:#fff}
+input{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;background:#fff;color:var(--ink)}
 button{font:inherit;font-size:17px;font-weight:600;border:0;border-radius:12px;padding:14px;width:100%;cursor:pointer;margin:5px 0;background:var(--navy);color:#fff}
 button.sec{background:#e9e5dc;color:var(--ink)}
 button.ok{background:var(--ok)}
 button.no{background:var(--no)}
+button.link{background:none;color:var(--muted);font-weight:500;font-size:15px;padding:8px}
 button:disabled{opacity:.45}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.code{font-size:44px;font-weight:800;letter-spacing:8px;text-align:center;color:var(--navy);margin:8px 0}
-.score{display:flex;gap:10px;margin-bottom:14px}
-.score div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.score div.on{border:2px solid var(--red)}
-.score b{display:block;font-size:24px}
-.score small{color:var(--muted)}
-.flash{text-align:center;padding:28px 16px}
-.flash .dir{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.flash .q{font-size:40px;font-weight:800;margin:14px 0 6px;word-break:break-word}
-.flash .a{font-size:22px;color:var(--navy);margin:10px 0;padding-top:10px;border-top:1px dashed var(--line)}
-.role{display:inline-block;background:#fdf0f2;color:var(--red);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:600;margin-bottom:6px}
-.say{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fdf0f2;font-size:26px;padding:0;margin:6px auto}
-.res{font-size:22px;font-weight:700;margin:6px 0}
+.code{font-size:40px;font-weight:800;letter-spacing:6px;text-align:center;color:var(--navy);margin:4px 0}
+.flash{text-align:center;padding:24px 16px}
+.dir{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.q{font-size:38px;font-weight:800;margin:12px 0 6px;word-break:break-word}
+.a{font-size:22px;color:var(--navy);margin:8px 0;padding-top:8px;border-top:1px dashed var(--line)}
+.say{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fdf0f2;font-size:24px;padding:0;margin:6px auto}
+.res{font-size:20px;font-weight:700;margin:4px 0}
 .res.ok{color:var(--ok)}.res.no{color:var(--no)}
 .prog{height:8px;background:#e9e5dc;border-radius:6px;overflow:hidden;margin:8px 0}
 .prog i{display:block;height:100%;background:var(--red)}
-ul.miss{list-style:none;padding:0;margin:0}
-ul.miss li{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-ul.miss li button{width:auto;padding:6px 12px;font-size:16px;margin:0;background:#fdf0f2;color:var(--ink)}
-.status{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
-.err{color:var(--red);font-size:14px}
-.timer{display:flex;align-items:center;gap:10px;margin:10px 0}
+.timer{display:flex;align-items:center;gap:10px;margin:12px 0}
 .timer .bar{flex:1;height:10px;background:#e9e5dc;border-radius:6px;overflow:hidden}
-.timer .bar i{display:block;height:100%;background:var(--navy);transition:width .1s linear}
+.timer .bar i{display:block;height:100%;background:var(--navy);width:100%}
 .timer.warn .bar i{background:var(--red)}
-.timer b{font-size:22px;min-width:28px;text-align:right}
+.timer b{font-size:20px;min-width:28px;text-align:right}
 .timer.warn b{color:var(--red)}
-button.big{font-size:20px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9c4b8;margin-right:6px}
+.dot.on{background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#f1eee6;border-radius:20px;padding:5px 12px;font-size:14px}
 .detail{text-align:left;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
 .detail .t{display:inline-block;background:#e8eef6;color:var(--navy);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
 .detail .ex{font-size:17px;font-weight:600;margin:10px 0 2px;display:flex;align-items:center;gap:8px;justify-content:space-between}
 .detail .ex button{width:auto;padding:6px 10px;margin:0;font-size:16px;background:#fdf0f2;color:var(--ink)}
 .detail .ext{color:var(--muted);margin-bottom:8px}
 .detail .nt{font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.list li button{width:auto;padding:6px 12px;font-size:16px;margin:0;background:#fdf0f2;color:var(--ink)}
+.err{color:var(--red);font-size:14px}
+.answers td:first-child{font-weight:600}
+.tag{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><h1>Kelime <span>Düellosu</span> 🇬🇧</h1><span class="muted" id="netinfo"></span></header>
-<div id="app"></div>
+<div id="app"><div class="box"><p>Yükleniyor…</p></div></div>
 </div>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script>
+<script type="module">
+/* ================= VERİ ================= */
 const RAW = `I|ben|zamir|I live in Sakarya.|Sakarya'da yaşıyorum.|Her zaman büyük harfle yazılır, cümlenin neresinde olursa olsun.
 you|sen, siz|zamir|Are you ready?|Hazır mısın?|Hem tekil (sen) hem çoğul (siz) için aynıdır.
 he|o (erkek)|zamir|He is my brother.|O benim erkek kardeşim.|Sadece erkekler için kullanılır.
@@ -568,272 +571,362 @@ luck|şans|isim|Good luck!|Bol şans!|lucky = şanslı.
 kind|nazik, tür|sıfat/isim|She is very kind.|O çok nazik.|Tür anlamı: What kind of music?
 rest|dinlenmek, geri kalan|isim/fiil|You need some rest.|Biraz dinlenmeye ihtiyacın var.|the rest = geri kalanı.`;
 const WORDS = RAW.trim().split("\n").map(l=>{const [en,tr,t,ex,ext,nt]=l.split("|");return {en,tr,t,ex,ext,nt};});
-const TIME = 10; // saniye
-const PKG = 100, PKGS = Math.ceil(WORDS.length/PKG), ROUND = 20, PREFIX = "kelimeduellosu-v1-";
+const N = WORDS.length, PKG = 100, PKGS = Math.ceil(N/PKG);
+const TIME = 10, REVEAL = 5, ROUND = 20;
+const FB_CONFIG = {
+  apiKey: "AIzaSyCGenRNyjVAbL-HisiISRGBJ5Ek4Zok2H4",
+  authDomain: "kelime-duellosu-3086b.firebaseapp.com",
+  databaseURL: "https://kelime-duellosu-3086b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "kelime-duellosu-3086b",
+  storageBucket: "kelime-duellosu-3086b.firebasestorage.app",
+  messagingSenderId: "824126071543",
+  appId: "1:824126071543:web:a2cae9bac2582a6cfd69f2"
+};
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const range = n => Array.from({length:n},(_,i)=>i);
+const LS = (k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
 
-/* ---------- storage ---------- */
-function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
-function loadProg(name){return ls("kd_prog_"+name.toLowerCase())||{u:1,b:{}};}
-function saveProg(name,p){ls("kd_prog_"+name.toLowerCase(),p);}
-function mastered(p,pk){let n=0;for(let i=(pk-1)*PKG;i<Math.min(pk*PKG,WORDS.length);i++)if((p.b[i]||0)>=3)n++;return n;}
-function totalMastered(p){return Object.values(p.b).filter(x=>x>=3).length;}
-function applyResult(p,idx,ok){
-  const box=p.b[idx]||0; p.b[idx]= ok?Math.min(5,box+1):0;
-  if(p.u<PKGS && mastered(p,p.u)>=80) p.u++;   // pakette 80 kelime öğrenilince yenisi açılır
-  return p;
+/* ================= VERİTABANI ================= */
+let DB=null;
+async function initDB(){
+  if(location.hash.includes("mock")){DB=window.MOCKDB;return;}
+  const V="10.12.2", B="https://www.gstatic.com/firebasejs/"+V+"/";
+  const A=await import(B+"firebase-app.js"), AU=await import(B+"firebase-auth.js"), D=await import(B+"firebase-database.js");
+  const app=A.initializeApp(FB_CONFIG); await AU.signInAnonymously(AU.getAuth(app));
+  const db=D.getDatabase(app); let off=0;
+  D.onValue(D.ref(db,".info/serverTimeOffset"),s=>off=s.val()||0);
+  D.onValue(D.ref(db,".info/connected"),s=>net(s.val()?"":"Bağlantı yok…"));
+  const R=p=>D.ref(db,p);
+  DB={
+    get:async p=>(await D.get(R(p))).val(),
+    set:(p,v)=>D.set(R(p),v), update:(p,o)=>D.update(R(p),o), remove:p=>D.remove(R(p)),
+    on:(p,cb)=>D.onValue(R(p),s=>cb(s.val())),
+    tx:async(p,fn)=>(await D.runTransaction(R(p),fn)).committed,
+    presence:p=>{const r=R(p);const go=()=>{D.onDisconnect(r).remove();D.set(r,true);};go();
+      const u=D.onValue(R(".info/connected"),s=>{if(s.val())go();});return ()=>{u();D.onDisconnect(r).cancel();D.remove(r);};},
+    now:()=>Date.now()+off
+  };
 }
-function pickWord(p,used){
-  const max=Math.min(p.u*PKG,WORDS.length), pool=[];let tot=0;
-  for(let i=0;i<max;i++){if(used.includes(i))continue;const w=6-(p.b[i]||0)+(p.b[i]===undefined?1:0);pool.push([i,w]);tot+=w;}
-  let r=Math.random()*tot;for(const [i,w] of pool){r-=w;if(r<=0)return i;}
-  return pool.length?pool[0][0]:0;
-}
-
-/* ---------- speech (British English) ---------- */
-let voice=null;
-function pickVoice(){const vs=speechSynthesis.getVoices();const gb=vs.filter(v=>/en[-_]GB/i.test(v.lang));
-  voice=gb.find(v=>/Google UK English (Female|Male)/i.test(v.name))||gb.find(v=>/Serena|Daniel|Kate|Arthur|Martha|Libby|Sonia|Ryan/i.test(v.name))||gb[0]||null;}
-if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function say(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u);}
-
-/* ---------- state ---------- */
-let mode=null;          // "host" | "guest" | "local"
-let me=0;               // live: 0 host, 1 guest
-let myName=ls("kd_name")||"";
-let peer=null, conn=null, S=null, revealLocal=false, guestProg=null, lastSpoken="", showDetail=false, detailKey="";
-
-/* ---------- sayaç + ting sesi ---------- */
-let actx=null, tKey="", tEnd=0, tInt=null, lastBeep=99, tDone="";
-function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();}catch(e){}}
-document.addEventListener("pointerdown",unlockAudio);
-function ting(freq,dur){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=freq;
-  const n=actx.currentTime;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.5,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+dur);
-  o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+dur+.05);}catch(e){}}
-function stopTimer(){if(tInt){clearInterval(tInt);tInt=null;}tKey="";}
-function syncTimer(){
-  const running = S && S.phase==="card" && S.timer && !(mode==="local"&&revealLocal);
-  const key = running ? S.turn+"-"+S.card.i : "";
-  if(!running){stopTimer();return;}
-  if(key===tDone){showDone();return;}
-  if(key===tKey){tick();return;}
-  stopTimer(); tKey=key; tEnd=Date.now()+TIME*1000; lastBeep=99;
-  tInt=setInterval(tick,100); tick();
-}
-function tick(){
-  const left=Math.max(0,(tEnd-Date.now())/1000), sec=Math.ceil(left);
-  const el=document.querySelector(".timer");
-  if(el){el.querySelector("i").style.width=(left/TIME*100)+"%";el.querySelector("b").textContent=sec;el.classList.toggle("warn",left<=3);}
-  if(sec<=3&&sec>=1&&sec<lastBeep){lastBeep=sec;ting(1320,.18);}     // ting ting ting
-  if(left<=0){tDone=tKey;stopTimer();ting(660,.6);showDone();}   // sadece bilgi verir, kartı açmaz
-}
-function showDone(){const el=document.querySelector(".timer");if(!el)return;
-  el.querySelector("i").style.width="0%";el.classList.add("warn");el.querySelector("b").textContent="⏱ Süre doldu";}
-
-function newGame(names){
-  return {phase:"lobby",players:names.map(n=>({name:n,score:0})),turn:0,card:null,used:[[],[]],missed:[],lastOk:null};
-}
-function askerIdx(s){return s.turn%2;}
-function answererIdx(s){return 1-askerIdx(s);}
-function progOf(i){
-  if(mode==="local") return loadProg(S.players[i].name);
-  return i===0?loadProg(S.players[0].name):(guestProg||{u:1,b:{}});
-}
-function dealCard(){
-  const a=answererIdx(S), p=progOf(a), idx=pickWord(p,S.used[a]);
-  S.used[a].push(idx);
-  S.card={i:idx,en:WORDS[idx].en,tr:WORDS[idx].tr,dir:Math.random()<.5?"en":"tr"};
-  S.phase="card"; S.lastOk=null; S.timer=false; S.timeout=false; revealLocal=false;
-}
-function judge(ok){
-  if(S.phase!=="card")return;
-  const a=answererIdx(S);
-  if(ok)S.players[a].score++; else S.missed.push({en:S.card.en,tr:S.card.tr,who:S.players[a].name});
-  S.lastOk=ok; S.phase="reveal";
-  // ilerlemeyi kaydet
-  if(mode==="local"){const p=applyResult(loadProg(S.players[a].name),S.card.i,ok);saveProg(S.players[a].name,p);}
-  else if(a===0){const p=applyResult(loadProg(S.players[0].name),S.card.i,ok);saveProg(S.players[0].name,p);}
-  else{guestProg=applyResult(guestProg||{u:1,b:{}},S.card.i,ok);send({t:"prog",prog:guestProg});}
-}
-function nextCard(){
-  if(S.phase!=="reveal")return;
-  S.turn++;
-  if(S.turn>=ROUND){S.phase="end";}else dealCard();
-}
-function startRound(){S.players.forEach(p=>p.score=0);S.turn=0;S.used=[[],[]];S.missed=[];dealCard();}
-
-/* host/local: run action then sync */
-function act(a){
-  if(mode==="guest"){send({t:"act",a});return;}
-  if(a==="start")startRound(); else if(a==="timer"){if(S.phase==="card")S.timer=true;} else if(a==="ok")judge(true); else if(a==="no")judge(false); else if(a==="next")nextCard();
-  sync();
-}
-function sync(){if(mode==="host")send({t:"state",s:S});render();}
-function send(m){if(conn&&conn.open)conn.send(m);}
-
-/* ---------- networking ---------- */
 function net(t){$("#netinfo").textContent=t;}
-function hostRoom(){
-  if(typeof Peer==="undefined"){alert("Canlı bağlantı kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya Tek telefon modunu kullanın.");return;}
-  mode="host";me=0;const code=String(Math.floor(1000+Math.random()*9000));
-  S=newGame([myName,"…"]);S.code=code;render();
-  peer=new Peer(PREFIX+code);
-  peer.on("open",()=>net("Oda hazır"));
-  peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();hostRoom();}else net("Bağlantı hatası");});
-  peer.on("connection",c=>{
-    if(conn&&conn.open){c.on("open",()=>{c.send({t:"full"});setTimeout(()=>c.close(),500);});return;}
-    conn=c;
-    c.on("data",m=>{
-      if(m.t==="hello"){S.players[1].name=m.name;guestProg=m.prog||{u:1,b:{}};net("Bağlandı ✓");sync();}
-      else if(m.t==="act"){
-        // misafir sadece kendi rolüne uygun hareket yapabilir
-        const guestAsks=askerIdx(S)===1;
-        if(m.a==="start"&&S.phase!=="lobby"&&S.phase!=="end")return;
-        if((m.a==="ok"||m.a==="no"||m.a==="timer")&&!guestAsks)return;
-        act(m.a);
-      }
-    });
-    c.on("close",()=>{conn=null;net("Bağlantı koptu");S.players[1].name="…";S.phase="lobby";render();});
-  });
+
+/* ================= SES ================= */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/en[-_]GB/i.test(v.lang));voice=vs.find(v=>/Google UK English Male|Daniel|Arthur|Ryan/i.test(v.name))||vs[0]||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function tts(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u);}
+let curAudio=null;
+function play(i,sentence){
+  const w=WORDS[i], text=sentence?w.ex:w.en; let done=false; const fb=()=>{if(!done){done=true;tts(text);}};
+  try{if(curAudio)curAudio.pause();curAudio=new Audio("audio/"+(sentence?"s/":"w/")+slug(w.en)+".mp3");curAudio.onerror=fb;curAudio.play().catch(fb);}catch(e){fb();}
 }
-function joinRoom(code){
-  if(typeof Peer==="undefined"){alert("Canlı bağlantı kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.");return;}
-  mode="guest";me=1;S=null;render();net("Bağlanıyor…");
-  peer=new Peer();
-  peer.on("open",()=>{
-    conn=peer.connect(PREFIX+code,{reliable:true});
-    conn.on("open",()=>{net("Bağlandı ✓");conn.send({t:"hello",name:myName,prog:loadProg(myName)});});
-    conn.on("data",m=>{
-      if(m.t==="state"){S=m.s;render();}
-      else if(m.t==="prog"){saveProg(myName,m.prog);}
-      else if(m.t==="full"){alert("Bu odada zaten iki kişi var.");location.reload();}
-    });
-    conn.on("close",()=>{stopTimer();net("Bağlantı koptu");S=null;mode=null;renderHome("Bağlantı koptu. Tekrar katılabilirsiniz.");});
-  });
-  peer.on("error",e=>{net("");renderHome(e.type==="peer-unavailable"?"Bu kodla bir oda bulunamadı. Kodu kontrol edin.":"Bağlantı kurulamadı.");mode=null;});
+let actx=null;
+document.addEventListener("pointerdown",()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();}catch(e){}});
+function ting(f,d){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.5,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.05);}catch(e){}}
+const beeped={};
+function updateTimer(left,key){
+  const el=$(".timer"); if(!el)return; left=Math.max(0,left); const sec=Math.ceil(left);
+  el.querySelector("i").style.width=(left/TIME*100)+"%"; el.querySelector("b").textContent=left>0?sec:"⏱";
+  el.classList.toggle("warn",left<=3);
+  const k=key+"-"+sec;
+  if(sec>=1&&sec<=3&&!beeped[k]){beeped[k]=1;ting(1320,.18);}
+  if(left<=0&&!beeped[key+"-end"]){beeped[key+"-end"]=1;ting(660,.6);}
 }
 
-/* ---------- views ---------- */
+/* ================= CEVAP KONTROLÜ (esnek) ================= */
+function normT(s,lang){
+  s=String(s).replace(/\(.*?\)/g," ").replace(/[’`´]/g,"'");
+  s=s.toLocaleLowerCase(lang==="tr"?"tr-TR":"en-US"); if(lang==="en")s=s.replace(/ı/g,"i");
+  return s.replace(/[^\p{L}\p{N}\s'-]/gu," ").replace(/(^|\s)-+/g,"$1").replace(/\s+/g," ").trim();
+}
+function accepted(w,dir){ // dir "e": soru İngilizce → cevap Türkçe
+  const set=new Set(), lang=dir==="e"?"tr":"en", src=(dir==="e"?w.tr:w.en).replace(/\(.*?\)/g," ");
+  set.add(normT(src,lang)); src.split(",").forEach(p=>{set.add(normT(p,lang));p.split("/").forEach(q=>set.add(normT(q,lang)));});
+  set.delete(""); return set;
+}
+const isCorrect=(inp,i,dir)=>accepted(WORDS[i],dir).has(normT(inp,dir==="e"?"tr":"en"));
+const qText=(i,d)=>d==="e"?WORDS[i].en:WORDS[i].tr, aText=(i,d)=>d==="e"?WORDS[i].tr:WORDS[i].en;
+const dirLbl=d=>d==="e"?"İngilizce → Türkçe yazın":"Türkçe → İngilizce yazın";
+
+/* ================= SEÇİM ================= */
+function pickN(n,pool,boxOf){
+  const items=pool.map(i=>{const x=boxOf(i);return [i,x?6-(x.b||0):7];}); const out=[];
+  while(out.length<n&&items.length){let tot=items.reduce((a,b)=>a+b[1],0),r=Math.random()*tot,k=0;
+    for(;k<items.length;k++){r-=items[k][1];if(r<=0)break;} k=Math.min(k,items.length-1); out.push(items[k][0]); items.splice(k,1);}
+  return out;
+}
+const mastered=(W,u)=>{let c=0;for(let i=(u-1)*PKG;i<Math.min(u*PKG,N);i++)if(W&&W[i]&&W[i].b>=3)c++;return c;};
+
+/* ================= KULLANICI ================= */
+const SFX=location.hash.includes("mock")?location.hash:"";
+let ME=LS("kd_user"+SFX); // {key,name}
+let P={u:1,w:{}};      // kişisel ilerleme
+const keyOf=n=>n.trim().toLocaleLowerCase("tr-TR").replace(/[.#$\[\]\/]/g,"_");
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function loadP(){const v=await DB.get("progress/"+ME.key);P={u:(v&&v.u)||1,w:(v&&v.w)||{}};}
+function applyP(i,ok){
+  const c=P.w[i]||{b:0,m:0}; const n=ok?{b:Math.min(5,(c.b||0)+1),m:c.m||0}:{b:0,m:(c.m||0)+1};
+  P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
+  if(P.u<PKGS&&mastered(P.w,P.u)>=80){P.u++;DB.set(`progress/${ME.key}/u`,P.u);}
+}
+const missedList=()=>Object.entries(P.w).filter(([i,x])=>x.m>0&&x.b<3).map(([i,x])=>({i:+i,...x})).sort((a,b)=>b.m-a.m);
+
+/* ================= GÖRÜNÜMLER ================= */
+let VIEW="login";
+const app=()=>$("#app");
+function detailHTML(i){const w=WORDS[i];return `<div class="detail"><span class="t">${esc(w.t)}</span>
+  <div class="ex"><span>${esc(w.ex)}</span><button data-act="playS" data-i="${i}">🔊</button></div>
+  <div class="ext">${esc(w.ext)}</div><div class="nt">💡 ${esc(w.nt)}</div></div>`;}
+
+function renderLogin(err){
+  VIEW="login";
+  app().innerHTML=`<div class="box"><h2>Giriş</h2>
+   <p class="muted">İlk girişte adınızı ve kendinize 4 haneli bir PIN belirleyin. Sonraki girişlerde aynı PIN'i kullanın.</p>
+   <input id="nm" placeholder="Adınız" maxlength="16" autocomplete="off">
+   <input id="pin" placeholder="4 haneli PIN" inputmode="numeric" maxlength="4" type="password">
+   ${err?`<p class="err">${esc(err)}</p>`:""}
+   <button data-act="login">Giriş yap</button></div>`;
+}
+async function doLogin(){
+  const name=$("#nm").value.trim(), pin=$("#pin").value.trim();
+  if(!name)return renderLogin("Adınızı yazın."); if(!/^\d{4}$/.test(pin))return renderLogin("PIN 4 rakam olmalı.");
+  const key=keyOf(name), h=await hash("kd|"+key+"|"+pin);
+  const u=await DB.get("users/"+key);
+  if(!u) await DB.set("users/"+key,{name,pin:h,created:DB.now()});
+  else if(u.pin!==h) return renderLogin("Bu isim kayıtlı ve PIN yanlış.");
+  ME={key,name:u?u.name:name}; LS("kd_user"+SFX,ME); await afterLogin();
+}
+async function afterLogin(){
+  await loadP();
+  const r=await DB.get(`users/${ME.key}/room`);
+  if(r){const m=await DB.get(`rooms/${r}/members/${ME.key}`); if(m)return enterRoom(r); DB.remove(`users/${ME.key}/room`);}
+  renderHome();
+}
 function renderHome(err){
-  const p=myName?loadProg(myName):null;
-  $("#app").innerHTML=`
-  <div class="box">
-    <h2>Adınız</h2>
-    <input id="nm" placeholder="Örn. Ahmet" value="${esc(myName)}" maxlength="16">
-    ${p?`<p class="muted">Öğrenilen: <b>${totalMastered(p)}</b> / ${WORDS.length} kelime · Açık paket: <b>${p.u}</b> / ${PKGS}</p>
-    <div class="prog"><i style="width:${Math.round(mastered(p,p.u)/PKG*100)}%"></i></div>
-    <p class="muted">Paket ${p.u}: ${mastered(p,p.u)} / 80 öğrenildiğinde sonraki paket açılır.</p>`:""}
-  </div>
-  <div class="box">
-    <h2>📱📱 İki telefon (canlı)</h2>
-    <button id="host">Oda kur</button>
-    <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="4"><button id="join" class="sec" style="margin-top:6px">Katıl</button></div>
-    ${err?`<p class="err">${esc(err)}</p>`:""}
-  </div>
-  <div class="box">
-    <h2>📱 Tek telefon</h2>
-    <p class="muted">Telefonu sırayla elden ele verin.</p>
-    <input id="nm2" placeholder="İkinci oyuncunun adı" value="${esc(ls("kd_name2")||"")}" maxlength="16">
-    <button id="local" class="sec">Başlat</button>
-  </div>
-  <p class="muted" style="text-align:center">Kural: Soran kişi kartı görür ve sorar; diğeri sesli cevap verir. Soran “Bildi / Bilemedi” der. Tur ${ROUND} kart.</p>`;
-  const getName=()=>{const n=$("#nm").value.trim();if(!n){alert("Önce adınızı yazın.");return null;}myName=n;ls("kd_name",n);return n;};
-  $("#host").onclick=()=>{if(getName())hostRoom();};
-  $("#join").onclick=()=>{const c=$("#cd").value.trim();if(!getName())return;if(!/^\d{4}$/.test(c)){alert("4 haneli oda kodunu yazın.");return;}joinRoom(c);};
-  $("#local").onclick=()=>{const n=getName();if(!n)return;const n2=$("#nm2").value.trim();if(!n2){alert("İkinci oyuncunun adını yazın.");return;}
-    if(n2.toLowerCase()===n.toLowerCase()){alert("İki farklı isim yazın.");return;}
-    ls("kd_name2",n2);mode="local";S=newGame([n,n2]);startRound();render();};
+  VIEW="home"; const ml=missedList().length;
+  app().innerHTML=`<div class="box"><h2>Merhaba ${esc(ME.name)} 👋</h2>
+    <p class="muted">Öğrenilen: <b>${Object.values(P.w).filter(x=>x.b>=3).length}</b> / ${N} kelime · Açık paket: <b>${P.u}</b> / ${PKGS}</p>
+    <div class="prog"><i style="width:${Math.round(mastered(P.w,P.u)/80*100)}%"></i></div>
+    <p class="muted">Paket ${P.u}: ${mastered(P.w,P.u)} / 80 öğrenilince sonraki paket açılır. (Bir kelime 3 kez üst üste bilinince öğrenilmiş sayılır.)</p></div>
+   <div class="box"><h2>👥 Oda oyunu</h2>
+    <button data-act="create">Oda kur</button>
+    <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="5"><button class="sec" data-act="join" style="margin-top:6px">Katıl</button></div>
+    ${err?`<p class="err">${esc(err)}</p>`:""}</div>
+   <div class="box"><h2>🙋 Bireysel</h2>
+    <button data-act="solo">Bireysel oyun</button>
+    <button class="sec" data-act="missed">❌ Bilemediklerim (${ml})</button></div>
+   <div class="box"><h2>🗣️ Sesli mod</h2><p class="muted">Biri sorar, diğeri sesli cevaplar. Konuşma pratiği için.</p>
+    <button class="sec" data-act="sesli">Sesli moda geç</button></div>
+   <button class="link" data-act="logout">Çıkış yap (${esc(ME.name)})</button>`;
 }
 
-function scoreBar(){
-  const ai=answererIdx(S);
-  return `<div class="score">${S.players.map((p,i)=>`<div class="${S.phase!=="lobby"&&S.phase!=="end"&&i===ai?"on":""}"><small>${esc(p.name)}${mode!=="local"&&i===me?" (siz)":""}</small><b>${p.score}</b></div>`).join("")}</div>
-  ${S.phase==="card"||S.phase==="reveal"?`<div class="prog"><i style="width:${(S.turn+(S.phase==="reveal"?1:0))/ROUND*100}%"></i></div><p class="status">Kart ${S.turn+1} / ${ROUND}</p>`:""}`;
+/* ================= ODA ================= */
+let ROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={};
+async function createRoom(){
+  let code; for(let k=0;k<10;k++){code=String(10000+Math.floor(Math.random()*90000)); if(!(await DB.get(`rooms/${code}/owner`)))break;}
+  await DB.set(`rooms/${code}`,{owner:ME.key,created:DB.now(),u:1,members:{[ME.key]:{name:ME.name}}});
+  enterRoom(code,true);
 }
-
-function render(){renderInner();syncTimer();}
-function renderInner(){
-  if(!mode){stopTimer();renderHome();return;}
-  if(!S){$("#app").innerHTML=`<div class="box"><p>Odaya bağlanılıyor…</p></div>`;return;}
-  const app=$("#app");
-  if(S.phase==="lobby"){
-    const ready=S.players[1].name!=="…";
-    app.innerHTML=`<div class="box" style="text-align:center">
-      <h2>Oda kodu</h2><div class="code">${esc(S.code||"")}</div>
-      <p class="muted">Eşiniz aynı sayfayı açıp bu kodla katılsın.</p>
-      <p>${ready?`✅ <b>${esc(S.players[1].name)}</b> katıldı`:"⏳ İkinci oyuncu bekleniyor…"}</p>
-      ${mode==="host"?`<button id="go" ${ready?"":"disabled"}>Oyunu başlat</button>`:`<p class="muted">Oda sahibi oyunu başlatacak.</p>`}
-      <button class="sec" id="quit">Çık</button></div>`;
-    if($("#go"))$("#go").onclick=()=>act("start");
-    $("#quit").onclick=()=>location.reload();
+async function joinRoom(code){
+  if(!/^\d{5}$/.test(code))return renderHome("5 haneli oda kodunu yazın.");
+  if(!(await DB.get(`rooms/${code}/owner`)))return renderHome("Bu kodla bir oda bulunamadı.");
+  await DB.set(`rooms/${code}/members/${ME.key}`,{name:ME.name}); enterRoom(code,true);
+}
+function enterRoom(code){
+  ROOM=code; R={members:{},online:{},game:null,board:{},ans:{}}; VIEW="room"; lastKey="";
+  DB.set(`users/${ME.key}/room`,code);
+  const p=`rooms/${code}/`; let ansUnsub=null, ansRid=null;
+  unsubs=[
+    DB.on(p+"members",v=>{R.members=v||{};renderRoom();}),
+    DB.on(p+"online",v=>{R.online=v||{};renderRoom();}),
+    DB.on(p+"board",v=>{R.board=v||{};renderRoom();}),
+    DB.on(p+"game",v=>{R.game=v; if(v&&v.rid!==ansRid){if(ansUnsub)ansUnsub();ansRid=v.rid;R.ans={};ansUnsub=DB.on(p+"ans/"+v.rid,a=>{R.ans=a||{};renderRoom();});} renderRoom();}),
+    DB.presence(p+"online/"+ME.key),
+    ()=>{if(ansUnsub)ansUnsub();}
+  ];
+  clearInterval(loopT); loopT=setInterval(roomLoop,200); renderRoom(true);
+}
+function leaveRoom(){
+  clearInterval(loopT); unsubs.forEach(f=>{try{f&&f();}catch(e){}}); unsubs=[];
+  DB.remove(`rooms/${ROOM}/members/${ME.key}`); DB.remove(`users/${ME.key}/room`); ROOM=null; renderHome();
+}
+async function startRound(){
+  const p=`rooms/${ROOM}/`, W=(await DB.get(p+"words"))||{}, u=(await DB.get(p+"u"))||1;
+  const list=pickN(ROUND,range(Math.min(u*PKG,N)),i=>W[i]);
+  const dirs=list.map(()=>Math.random()<.5?"e":"t").join(""), rid=Date.now().toString(36);
+  await DB.remove(p+"ans");
+  await DB.tx(p+"game",g=>{if(g&&g.phase!=="end")return; return {rid,list,dirs,phase:"q",qi:0,t:DB.now()};});
+}
+function submitAnswer(){
+  const g=R.game, inp=$("#ans"); if(!g||g.phase!=="q"||!inp)return;
+  const A=(R.ans[g.qi])||{}; if(A[ME.key])return;
+  const el=DB.now()-g.t; if(el>TIME*1000)return;
+  const i=g.list[g.qi], d=g.dirs[g.qi], txt=inp.value.trim(); if(!txt)return;
+  const ok=isCorrect(txt,i,d);
+  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,40),ok,ms:Math.round(el)});
+  applyP(i,ok); inp.disabled=true; $("#send").disabled=true;
+}
+function roomLoop(){
+  const g=R.game; if(!g||VIEW!=="room")return;
+  const el=(DB.now()-g.t)/1000, now=Date.now(), p=`rooms/${ROOM}/game`;
+  if(g.phase==="q"){
+    updateTimer(TIME-el,g.rid+g.qi);
+    if(el>=TIME){const inp=$("#ans");if(inp&&!inp.disabled){inp.disabled=true;$("#send").disabled=true;}}
+    const A=R.ans[g.qi]||{}, on=Object.keys(R.online||{}), all=on.length>0&&on.every(k=>A[k]);
+    if((el>=TIME||all)&&now-busy>800){busy=now;
+      DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="q"||c.qi!==g.qi)return; return {...c,phase:"rev",t:DB.now()};})
+        .then(ok=>{if(ok)revealBook(g);});}
+  }else if(g.phase==="rev"){
+    const k=g.rid+"-"+g.qi;
+    if(!seenRev[k]){seenRev[k]=1; const A=R.ans[g.qi]||{}; if(!A[ME.key]&&R.members[ME.key])applyP(g.list[g.qi],false); play(g.list[g.qi]);}
+    if(el>=REVEAL&&now-busy>800){busy=now;
+      DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="rev"||c.qi!==g.qi)return;
+        return c.qi+1>=c.list.length?{...c,phase:"end",t:DB.now()}:{...c,phase:"q",qi:c.qi+1,t:DB.now()};})
+        .then(ok=>{if(ok&&g.qi+1>=g.list.length)endBook(g);});}
+  }
+}
+async function revealBook(g){ // odanın kelime hafızası
+  const p=`rooms/${ROOM}/`, i=g.list[g.qi], A=(await DB.get(`${p}ans/${g.rid}/${g.qi}`))||{};
+  const parts=[...new Set([...Object.keys(A),...Object.keys(R.online||{})])];
+  const allOk=parts.length>0&&parts.every(k=>A[k]&&A[k].ok), wrong=parts.filter(k=>!(A[k]&&A[k].ok)).length;
+  await DB.tx(`${p}words/${i}`,c=>{c=c||{b:0,m:0};return {b:allOk?Math.min(5,(c.b||0)+1):0,m:(c.m||0)+wrong};});
+  const W=(await DB.get(p+"words"))||{}, u=(await DB.get(p+"u"))||1;
+  if(u<PKGS&&mastered(W,u)>=80)DB.set(p+"u",u+1);
+}
+function roundScores(ans){
+  const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms;}}));
+  return Object.entries(S).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
+}
+async function endBook(g){ // genel tablo
+  const p=`rooms/${ROOM}/`, ans=(await DB.get(`${p}ans/${g.rid}`))||{}, sc=roundScores(ans);
+  const win=sc.length&&sc[0][1].c>0?sc[0][0]:null, M=(await DB.get(p+"members"))||{};
+  for(const [k,s] of sc) await DB.tx(`${p}board/${k}`,c=>{c=c||{c:0,ms:0,rounds:0,wins:0};
+    return {name:(M[k]&&M[k].name)||c.name||k,c:c.c+s.c,ms:c.ms+s.ms,rounds:c.rounds+1,wins:c.wins+(k===win?1:0)};});
+}
+const nameOf=k=>(R.members[k]&&R.members[k].name)||(R.board[k]&&R.board[k].name)||k;
+const sec=ms=>(ms/1000).toFixed(1)+" sn";
+function boardHTML(){
+  const rows=Object.entries(R.board||{}).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
+  if(!rows.length)return `<p class="muted">Henüz tur oynanmadı.</p>`;
+  return `<table><tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Ort. süre</th><th class="r">🏆</th></tr>${rows.map(([k,s],n)=>
+    `<tr><td>${n+1}</td><td>${esc(s.name)}</td><td class="r">${s.c}</td><td class="r">${s.c?sec(s.ms/s.c):"-"}</td><td class="r">${s.wins}</td></tr>`).join("")}</table>`;
+}
+function membersHTML(){
+  return `<div class="chips">${Object.entries(R.members||{}).map(([k,m])=>`<span class="chip"><span class="dot ${R.online[k]?"on":""}"></span>${esc(m.name)}${k===ME.key?" (siz)":""}</span>`).join("")}</div>`;
+}
+let showDet=false;
+function renderRoom(force){
+  if(VIEW!=="room")return;
+  const g=R.game, phase=g?g.phase:"idle", key=phase+(g?g.rid+g.qi:"");
+  if(phase==="q"&&key===lastKey&&!force){ // sadece değişen kısımlar (yazılan cevap silinmesin)
+    const A=R.ans[g.qi]||{}; const st=$("#who"); if(st)st.innerHTML=whoHTML(A); return;
+  }
+  if(key!==lastKey)showDet=false;
+  lastKey=key;
+  const head=`<div class="box"><div class="row" style="align-items:center"><div><span class="muted">Oda kodu</span><div class="code" style="text-align:left;font-size:30px">${ROOM}</div></div>
+    <button class="sec" data-act="leave" style="flex:0 0 auto;width:auto;padding:10px 14px">Odadan çık</button></div>${membersHTML()}</div>`;
+  if(phase==="idle"||phase==="end"){
+    let res="";
+    if(phase==="end"){const sc=roundScores(R.ans);
+      res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Tur kazananı: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2><table>
+        <tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Süre</th></tr>
+        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c} / ${g.list.length}</td><td class="r">${s.c?sec(s.ms):"-"}</td></tr>`).join("")}</table>
+        <p class="muted">Eşitlikte doğru cevapların toplam süresi az olan öne geçer.</p></div>`;}
+    app().innerHTML=head+res+`<div class="box"><button data-act="start">${phase==="end"?"Yeni tur başlat":"Turu başlat"} (${ROUND} soru)</button>
+      <p class="muted">Herkese aynı soru gelir. Cevabı yazın, ${TIME} saniyeniz var.</p></div>
+      <div class="box"><h2>📊 Odanın genel tablosu</h2>${boardHTML()}</div>`;
     return;
   }
-  if(S.phase==="end"){
-    const [a,b]=S.players;const w=a.score===b.score?"Berabere! 🤝":`🏆 Kazanan: ${esc((a.score>b.score?a:b).name)}`;
-    app.innerHTML=scoreBar()+`<div class="box" style="text-align:center"><h2>${w}</h2>
-      ${mode==="local"||mode==="host"?`<button id="again">Yeni tur</button>`:`<p class="muted">Oda sahibi yeni turu başlatabilir.</p>`}
-      <button class="sec" id="quit">Ana sayfa</button></div>
-      ${S.missed.length?`<div class="box"><h2>Tekrar edilecek kelimeler</h2><ul class="miss">${S.missed.map((m,i)=>`<li><span><b>${esc(m.en)}</b> — ${esc(m.tr)} <small class="muted">(${esc(m.who)})</small></span><button data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
-    if($("#again"))$("#again").onclick=()=>act("start");
-    $("#quit").onclick=()=>location.reload();
-    app.querySelectorAll("ul.miss button").forEach(b=>b.onclick=()=>say(S.missed[+b.dataset.i].en));
+  const i=g.list[g.qi], d=g.dirs[g.qi], A=R.ans[g.qi]||{};
+  const top=`<div class="prog"><i style="width:${(g.qi+(phase==="rev"?1:0))/g.list.length*100}%"></i></div><p class="muted" style="text-align:center">Soru ${g.qi+1} / ${g.list.length} · Oda ${ROOM}</p>`;
+  if(phase==="q"){
+    const mine=A[ME.key];
+    app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(i,d))}</div>
+      ${d==="e"?`<button class="say" data-act="playW" data-i="${i}">🔊</button>`:""}
+      <div class="timer"><div class="bar"><i></i></div><b>${TIME}</b></div>
+      <form data-form="ans"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabınız" ${mine?"disabled":""} value="${mine?esc(mine.a):""}">
+      <button id="send" ${mine?"disabled":""}>Gönder</button></form>
+      <div id="who" class="muted">${whoHTML(A)}</div></div>`;
+    if(!mine)setTimeout(()=>{const x=$("#ans");if(x)x.focus();},50);
     return;
   }
-  const c=S.card, asker=askerIdx(S), answerer=answererIdx(S), W=WORDS[c.i];
-  const qText=c.dir==="en"?c.en:c.tr, aText=c.dir==="en"?c.tr:c.en;
-  const dirLbl=c.dir==="en"?"İngilizce → Türkçe":"Türkçe → İngilizce";
-  const iAsk = mode==="local" || me===asker;
-  const timerBox=`<div class="timer"><div class="bar"><i style="width:100%"></i></div><b>${TIME}</b></div>`;
-  const sayBtn=c.dir==="en"?`<button class="say" id="sp">🔊</button>`:"";
-  let body="";
-  if(S.phase==="card"){
-    if(mode==="local"){
-      body=`<span class="role">${esc(S.players[asker].name)} soruyor → ${esc(S.players[answerer].name)} cevaplıyor</span>
-      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>${sayBtn}`;
-      if(!S.timer) body+=`<button class="big" id="tm">⏱ Süreyi başlat</button>`;
-      else if(!revealLocal) body+=timerBox+`<button class="sec" id="rv">Cevabı göster</button>`;
-      else body+=`<div class="a">${esc(aText)}</div>${c.dir==="tr"?`<button class="say" id="sp2">🔊</button>`:""}
-        <div class="row"><button class="no" id="no">❌ Bilemedi</button><button class="ok" id="ok">✅ Bildi</button></div>`;
-    }else if(iAsk){
-      body=`<span class="role">Siz soruyorsunuz</span>
-      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>
-      <div class="a">Doğru cevap: <b>${esc(aText)}</b></div>${sayBtn}`;
-      if(!S.timer) body+=`<p class="muted">Kelimeyi sesli sorun, sonra süreyi başlatın.</p><button class="big" id="tm">⏱ Süreyi başlat</button>`;
-      else body+=timerBox+`<div class="row"><button class="no" id="no">❌ Bilemedi</button><button class="ok" id="ok">✅ Bildi</button></div>`;
-    }else{
-      body=`<span class="role">Siz cevaplıyorsunuz</span>
-      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>${sayBtn}`;
-      body+= S.timer ? timerBox+`<p class="muted">Cevabı sesli söyleyin!</p>`
-                     : `<p class="muted">⏳ ${esc(S.players[asker].name)} süreyi başlatınca cevaplayın.</p>`;
-    }
-  }else{ // reveal
-    const canNext = mode==="local" || me===asker;
-    const dk=S.turn+"-"+c.i; if(detailKey!==dk){detailKey=dk;showDetail=false;}
-    body=`<div class="res ${S.lastOk?"ok":"no"}">${S.lastOk?"✅ Bildi!":"❌ Bilemedi"}</div>
-      <div class="q">${esc(c.en)}</div><div class="a">${esc(c.tr)}</div>
-      <div class="row" style="align-items:center"><button class="say" id="sp" style="flex:0 0 56px">🔊</button><button class="sec" id="dt">${showDetail?"Detayı gizle":"ℹ️ Detay"}</button></div>
-      ${showDetail?`<div class="detail"><span class="t">${esc(W.t)}</span>
-        <div class="ex"><span>${esc(W.ex)}</span><button id="spx">🔊</button></div>
-        <div class="ext">${esc(W.ext)}</div>
-        <div class="nt">💡 ${esc(W.nt)}</div></div>`:""}
-      ${canNext?`<button id="nx">${S.turn+1>=ROUND?"Sonuçları gör":"Sonraki kart →"}</button>`:`<p class="muted">${esc(S.players[asker].name)} sonraki karta geçecek.</p>`}`;
-    const key=S.turn+"-"+c.i;
-    if(lastSpoken!==key){lastSpoken=key;setTimeout(()=>say(c.en),250);}  // cevap açılınca otomatik okur
+  // rev
+  const rows=Object.keys(R.members).map(k=>{const a=A[k];return `<tr><td>${esc(nameOf(k))}</td><td>${a?esc(a.a):"<span class='tag'>cevap yok</span>"}</td><td class="r">${a?(a.ok?"✅":"❌"):"⏱"}</td><td class="r">${a&&a.ok?sec(a.ms):""}</td></tr>`;}).join("");
+  app().innerHTML=top+`<div class="box flash"><div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
+    <div class="row" style="align-items:center"><button class="say" data-act="playW" data-i="${i}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"Detayı gizle":"ℹ️ Detay"}</button></div>
+    ${showDet?detailHTML(i):""}
+    <table class="answers" style="margin-top:12px">${rows}</table><p class="muted">Sonraki soru birazdan…</p></div>`;
+}
+function whoHTML(A){return Object.keys(R.members).map(k=>`${A[k]?"✔️":"⌛"} ${esc(nameOf(k))}`).join(" · ");}
+
+/* ================= BİREYSEL ================= */
+let SO=null, soloT=null;
+function startSolo(onlyMissed){
+  let list;
+  if(onlyMissed){const m=missedList(); if(!m.length)return renderMissed(); list=pickN(Math.min(ROUND,m.length),m.map(x=>x.i),i=>P.w[i]);}
+  else list=pickN(ROUND,range(Math.min(P.u*PKG,N)),i=>P.w[i]);
+  SO={list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],missed:onlyMissed};
+  VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
+}
+function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return; const left=TIME-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0)soloAnswer(true);}
+function soloAnswer(timeout){
+  if(SO.phase!=="q")return; const i=SO.list[SO.qi], d=SO.dirs[SO.qi], inp=$("#ans"), txt=timeout?"":(inp?inp.value.trim():"");
+  if(!timeout&&!txt)return;
+  const ok=!!txt&&isCorrect(txt,i,d); applyP(i,ok); SO.res.push({i,txt,ok,ms:Date.now()-SO.t}); SO.phase="rev"; showDet=false; renderSolo(); play(i);
+}
+function soloNext(){SO.qi++; if(SO.qi>=SO.list.length){SO.phase="end";}else{SO.phase="q";SO.t=Date.now();} renderSolo();}
+function renderSolo(){
+  const i=SO.list[SO.qi], d=SO.dirs[SO.qi], top=`<div class="row" style="align-items:center"><p class="muted">${SO.missed?"❌ Bilemediklerim testi":"🙋 Bireysel oyun"} · Soru ${Math.min(SO.qi+1,SO.list.length)} / ${SO.list.length}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
+    <div class="prog"><i style="width:${(SO.qi+(SO.phase!=="q"?1:0))/SO.list.length*100}%"></i></div>`;
+  if(SO.phase==="q"){
+    app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(i,d))}</div>
+      ${d==="e"?`<button class="say" data-act="playW" data-i="${i}">🔊</button>`:""}
+      <div class="timer"><div class="bar"><i></i></div><b>${TIME}</b></div>
+      <form data-form="solo"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabınız"><button>Gönder</button></form></div>`;
+    setTimeout(()=>{const x=$("#ans");if(x)x.focus();},50); return;
   }
-  app.innerHTML=scoreBar()+`<div class="box flash">${body}</div>`;
-  const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f;};
-  on("sp",()=>say(c.en));
-  on("sp2",()=>say(c.en));
-  on("spx",()=>say(W.ex));
-  on("dt",()=>{showDetail=!showDetail;render();});
-  on("tm",()=>act("timer"));
-  on("rv",()=>{revealLocal=true;render();});
-  on("ok",()=>act("ok"));on("no",()=>act("no"));on("nx",()=>act("next"));
+  if(SO.phase==="rev"){
+    const r=SO.res[SO.res.length-1];
+    app().innerHTML=top+`<div class="box flash"><div class="res ${r.ok?"ok":"no"}">${r.ok?"✅ Doğru!":(r.txt?"❌ Yanlış":"⏱ Süre doldu")}</div>
+      ${r.txt&&!r.ok?`<p class="muted">Sizin cevabınız: ${esc(r.txt)}</p>`:""}
+      <div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
+      <div class="row" style="align-items:center"><button class="say" data-act="playW" data-i="${i}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"Detayı gizle":"ℹ️ Detay"}</button></div>
+      ${showDet?detailHTML(i):""}
+      <button data-act="soloNext">${SO.qi+1>=SO.list.length?"Sonuçları gör":"Sonraki →"}</button></div>`;
+    return;
+  }
+  clearInterval(soloT);
+  const c=SO.res.filter(r=>r.ok).length, wrong=SO.res.filter(r=>!r.ok);
+  app().innerHTML=`<div class="box" style="text-align:center"><h2>${c} / ${SO.res.length} doğru</h2>
+     <button data-act="solo">Yeni bireysel tur</button><button class="sec" data-act="missed">❌ Bilemediklerim (${missedList().length})</button><button class="link" data-act="home">Ana sayfa</button></div>
+     ${wrong.length?`<div class="box"><h2>Bu turda bilinemeyenler</h2><ul class="list">${wrong.map(r=>`<li><span><b>${esc(WORDS[r.i].en)}</b> — ${esc(WORDS[r.i].tr)}</span><button data-act="playW" data-i="${r.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
+}
+function renderMissed(){
+  VIEW="missed"; const m=missedList();
+  app().innerHTML=`<div class="box"><div class="row" style="align-items:center"><h2>❌ Bilemediklerim (${m.length})</h2><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Geri</button></div>
+    <p class="muted">Bir kelime 3 kez üst üste bilinince bu listeden çıkar.</p>
+    ${m.length?`<button data-act="missedTest">Bunlardan test yap</button>`:`<p>Listeniz boş 🎉</p>`}</div>
+    ${m.length?`<div class="box"><ul class="list">${m.map(x=>`<li><span><b>${esc(WORDS[x.i].en)}</b> — ${esc(WORDS[x.i].tr)}<br><span class="tag">${x.m} kez bilinemedi · seri ${x.b}/3</span></span><button data-act="playW" data-i="${x.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
 }
 
-/* Türkçe kart görünürken cevaplayan tarafta 🔊 gizli; soran tarafta İngilizcesini okur */
-renderHome();
+/* ================= OLAYLAR ================= */
+const ACT={
+  login:doLogin, logout:()=>{LS("kd_user"+SFX,null);ME=null;renderLogin();},
+  create:createRoom, join:()=>joinRoom($("#cd").value.trim()), leave:leaveRoom, start:startRound,
+  solo:()=>startSolo(false), missed:renderMissed, missedTest:()=>startSolo(true), soloNext,
+  home:()=>{clearInterval(soloT);renderHome();}, sesli:()=>location.href="sesli.html",
+  playW:d=>play(+d.i), playS:d=>play(+d.i,true),
+  det:()=>{showDet=!showDet; VIEW==="solo"?renderSolo():(lastKey="",renderRoom(true));}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b.dataset);});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.dataset.form;if(f==="ans")submitAnswer();if(f==="solo")soloAnswer(false);});
+
+(async()=>{
+  try{await initDB();}catch(e){app().innerHTML=`<div class="box"><p class="err">Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p><p class="muted">${esc(e.message||e)}</p></div>`;return;}
+  if(ME){try{await afterLogin();}catch(e){renderLogin();}} else renderLogin();
+})();
 </script>
 </body>
 </html>
