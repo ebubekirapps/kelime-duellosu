@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#1f3a5f">
+<title>Kelime Düellosu</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2433;--muted:#6b7280;--navy:#1f3a5f;--red:#c8102e;--ok:#1f8a4c;--no:#c8102e;--line:#e5e1d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header h1{font-size:20px;margin:0;color:var(--navy)}
+header h1 span{color:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 10px}
+p{line-height:1.45;margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+input{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;background:#fff}
+button{font:inherit;font-size:17px;font-weight:600;border:0;border-radius:12px;padding:14px;width:100%;cursor:pointer;margin:5px 0;background:var(--navy);color:#fff}
+button.sec{background:#e9e5dc;color:var(--ink)}
+button.ok{background:var(--ok)}
+button.no{background:var(--no)}
+button:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.code{font-size:44px;font-weight:800;letter-spacing:8px;text-align:center;color:var(--navy);margin:8px 0}
+.score{display:flex;gap:10px;margin-bottom:14px}
+.score div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.score div.on{border:2px solid var(--red)}
+.score b{display:block;font-size:24px}
+.score small{color:var(--muted)}
+.flash{text-align:center;padding:28px 16px}
+.flash .dir{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.flash .q{font-size:40px;font-weight:800;margin:14px 0 6px;word-break:break-word}
+.flash .a{font-size:22px;color:var(--navy);margin:10px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.role{display:inline-block;background:#fdf0f2;color:var(--red);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:600;margin-bottom:6px}
+.say{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fdf0f2;font-size:26px;padding:0;margin:6px auto}
+.res{font-size:22px;font-weight:700;margin:6px 0}
+.res.ok{color:var(--ok)}.res.no{color:var(--no)}
+.prog{height:8px;background:#e9e5dc;border-radius:6px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--red)}
+ul.miss{list-style:none;padding:0;margin:0}
+ul.miss li{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.miss li button{width:auto;padding:6px 12px;font-size:16px;margin:0;background:#fdf0f2;color:var(--ink)}
+.status{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.err{color:var(--red);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Kelime <span>Düellosu</span> 🇬🇧</h1><span class="muted" id="netinfo"></span></header>
+<div id="app"></div>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const RAW = `I|ben
+you|sen, siz
+he|o (erkek)
+she|o (kadın)
+it|o (nesne, hayvan)
+we|biz
+they|onlar
+my|benim
+your|senin, sizin
+this|bu
+that|şu, o
+here|burada, buraya
+there|orada, oraya
+what|ne
+who|kim
+where|nerede, nereye
+when|ne zaman
+why|neden, niçin
+how|nasıl
+yes|evet
+no|hayır, yok
+not|değil
+and|ve
+but|ama, fakat
+or|veya, ya da
+because|çünkü
+if|eğer
+with|ile, birlikte
+for|için
+from|-den, -dan
+about|hakkında
+all|hepsi, bütün
+some|biraz, bazı
+many|çok (sayılabilen)
+more|daha, daha fazla
+very|çok
+good|iyi
+bad|kötü
+big|büyük
+small|küçük
+new|yeni
+old|eski, yaşlı
+man|adam, erkek
+woman|kadın
+child|çocuk
+people|insanlar
+friend|arkadaş
+family|aile
+mum|anne
+dad|baba
+day|gün
+night|gece
+time|zaman, saat, kez
+year|yıl
+today|bugün
+tomorrow|yarın
+yesterday|dün
+now|şimdi
+home|ev, yuva
+house|ev (bina)
+water|su
+food|yemek, yiyecek
+be|olmak
+have|sahip olmak
+do|yapmak
+go|gitmek
+come|gelmek
+get|almak, elde etmek
+make|yapmak, üretmek
+say|söylemek, demek
+know|bilmek, tanımak
+think|düşünmek
+see|görmek
+look|bakmak
+want|istemek
+like|sevmek, hoşlanmak
+love|sevmek, aşk
+give|vermek
+take|almak, götürmek
+need|ihtiyaç duymak
+eat|yemek yemek
+drink|içmek, içecek
+can|-ebilmek
+will|-ecek (gelecek zaman)
+thank you|teşekkür ederim
+please|lütfen
+sorry|özür dilerim, üzgünüm
+hello|merhaba
+okay|tamam
+really|gerçekten
+also|ayrıca, de/da
+just|sadece, az önce
+again|tekrar, yine
+always|her zaman
+never|asla, hiç
+one|bir
+two|iki
+three|üç
+four|dört
+five|beş
+ten|on
+hundred|yüz (sayı)
+first|ilk, birinci
+last|son, geçen
+next|sonraki, gelecek
+other|diğer, başka
+same|aynı
+different|farklı
+right|doğru, sağ
+wrong|yanlış
+left|sol
+long|uzun
+short|kısa
+high|yüksek
+low|alçak, düşük
+great|harika, büyük
+little|küçük, biraz
+young|genç
+happy|mutlu
+sad|üzgün
+nice|hoş, güzel
+beautiful|güzel
+easy|kolay
+hard|zor, sert
+important|önemli
+real|gerçek
+sure|emin
+free|özgür, ücretsiz
+hot|sıcak
+cold|soğuk
+work|çalışmak, iş
+tell|anlatmak, söylemek
+ask|sormak
+try|denemek
+call|aramak, çağırmak
+feel|hissetmek
+leave|ayrılmak, bırakmak
+put|koymak
+mean|anlamına gelmek, kastetmek
+keep|tutmak, saklamak
+let|izin vermek
+help|yardım etmek, yardım
+talk|konuşmak
+start|başlamak
+show|göstermek, gösteri
+hear|duymak
+play|oynamak, çalmak
+run|koşmak
+live|yaşamak, oturmak
+bring|getirmek
+write|yazmak
+read|okumak
+sit|oturmak
+stand|ayakta durmak
+meet|tanışmak, buluşmak
+pay|ödemek
+learn|öğrenmek
+understand|anlamak
+watch|izlemek, kol saati
+listen|dinlemek
+speak|konuşmak
+open|açmak, açık
+close|kapatmak, yakın
+buy|satın almak
+sell|satmak
+wait|beklemek
+stop|durmak, durdurmak
+walk|yürümek
+sleep|uyumak
+wake up|uyanmak
+remember|hatırlamak
+forget|unutmak
+find|bulmak
+lose|kaybetmek
+win|kazanmak
+send|göndermek
+use|kullanmak
+change|değiştirmek, değişim
+turn|dönmek, sıra
+happen|olmak, meydana gelmek
+believe|inanmak
+hope|ummak, umut
+cook|yemek pişirmek
+wash|yıkamak
+clean|temizlemek, temiz
+name|isim, ad
+thing|şey
+way|yol, yöntem
+place|yer
+world|dünya
+life|hayat
+hand|el
+eye|göz
+head|baş, kafa
+face|yüz
+room|oda
+door|kapı
+car|araba
+money|para
+book|kitap
+phone|telefon
+school|okul
+job|iş, meslek
+city|şehir
+country|ülke
+street|sokak
+shop|dükkan, mağaza
+market|pazar, piyasa
+office|ofis
+hospital|hastane
+doctor|doktor
+teacher|öğretmen
+student|öğrenci
+boy|erkek çocuk
+girl|kız
+baby|bebek
+brother|erkek kardeş, abi
+sister|kız kardeş, abla
+son|oğul
+daughter|kız evlat
+husband|koca, eş
+wife|karı, eş
+parent|ebeveyn
+morning|sabah
+afternoon|öğleden sonra
+evening|akşam
+week|hafta
+month|ay
+hour|saat (süre)
+minute|dakika
+weekend|hafta sonu
+holiday|tatil
+birthday|doğum günü
+breakfast|kahvaltı
+lunch|öğle yemeği
+dinner|akşam yemeği
+tea|çay
+coffee|kahve
+milk|süt
+bread|ekmek
+egg|yumurta
+meat|et
+chicken|tavuk
+fish|balık
+fruit|meyve
+apple|elma
+sugar|şeker
+salt|tuz
+table|masa
+chair|sandalye
+bed|yatak
+window|pencere
+kitchen|mutfak
+bathroom|banyo
+garden|bahçe
+flat|daire (ev), düz
+bus|otobüs
+train|tren
+road|yol
+shoe|ayakkabı
+clothes|kıyafetler
+bag|çanta
+key|anahtar
+box|kutu
+picture|resim, fotoğraf
+music|müzik
+song|şarkı
+film|film
+game|oyun
+story|hikaye
+news|haberler
+question|soru
+answer|cevap, cevaplamak
+problem|sorun
+idea|fikir
+word|kelime
+language|dil (lisan)
+English|İngilizce, İngiliz
+letter|mektup, harf
+number|sayı, numara
+colour|renk
+red|kırmızı
+blue|mavi
+green|yeşil
+black|siyah
+white|beyaz
+yellow|sarı
+dog|köpek
+cat|kedi
+tree|ağaç
+flower|çiçek
+sun|güneş
+rain|yağmur
+weather|hava (durumu)
+sea|deniz
+body|vücut
+heart|kalp
+hair|saç
+foot|ayak
+arm|kol
+leg|bacak
+mouth|ağız
+become|olmak, haline gelmek
+begin|başlamak
+seem|gibi görünmek
+grow|büyümek, yetiştirmek
+move|hareket etmek, taşınmak
+follow|takip etmek
+lead|liderlik etmek, yol açmak
+spend|harcamak, geçirmek
+offer|teklif etmek, teklif
+consider|düşünmek, göz önüne almak
+appear|ortaya çıkmak, görünmek
+expect|beklemek, ummak
+build|inşa etmek
+stay|kalmak
+fall|düşmek
+cut|kesmek
+reach|ulaşmak
+decide|karar vermek
+explain|açıklamak
+choose|seçmek
+carry|taşımak
+catch|yakalamak
+drive|araba sürmek
+fly|uçmak
+travel|seyahat etmek
+visit|ziyaret etmek
+arrive|varmak, ulaşmak
+return|geri dönmek
+enter|girmek
+fill|doldurmak
+finish|bitirmek
+fix|tamir etmek, düzeltmek
+break|kırmak, mola
+hold|tutmak
+throw|atmak, fırlatmak
+pull|çekmek
+push|itmek
+draw|çizmek
+sing|şarkı söylemek
+dance|dans etmek
+smile|gülümsemek
+laugh|gülmek
+cry|ağlamak
+worry|endişelenmek
+agree|aynı fikirde olmak
+allow|izin vermek
+add|eklemek
+count|saymak
+check|kontrol etmek
+plan|plan, planlamak
+prepare|hazırlamak
+share|paylaşmak
+save|kurtarmak, biriktirmek
+cost|mal olmak, maliyet
+borrow|ödünç almak
+lend|ödünç vermek
+miss|özlemek, kaçırmak
+die|ölmek
+marry|evlenmek
+rich|zengin
+poor|fakir, zavallı
+cheap|ucuz
+expensive|pahalı
+fast|hızlı
+slow|yavaş
+early|erken
+late|geç
+full|dolu, tok
+empty|boş
+quiet|sessiz
+loud|yüksek sesli
+safe|güvenli
+dangerous|tehlikeli
+strong|güçlü
+weak|zayıf
+tired|yorgun
+hungry|aç
+thirsty|susamış
+ill|hasta
+busy|meşgul
+ready|hazır
+possible|mümkün
+difficult|zor
+simple|basit
+clear|açık, net
+dark|karanlık, koyu
+light|ışık, hafif
+heavy|ağır
+warm|ılık, sıcak
+lovely|çok hoş, sevimli
+funny|komik
+interesting|ilginç
+boring|sıkıcı
+favourite|en sevilen, favori
+special|özel
+popular|popüler
+famous|ünlü
+whole|bütün, tüm
+own|kendi, sahip olmak
+best|en iyi
+better|daha iyi
+worse|daha kötü
+after|-den sonra
+before|-den önce
+during|sırasında
+until|-e kadar
+since|-den beri
+between|arasında
+under|altında
+over|üzerinde, bitmiş
+into|içine
+out|dışarı
+up|yukarı
+down|aşağı
+near|yakınında
+far|uzak
+behind|arkasında
+next to|yanında
+inside|içeride
+outside|dışarıda
+through|içinden, boyunca
+around|etrafında, civarında
+across|karşısında, karşıya
+against|karşı
+without|-sız, olmadan
+only|sadece, yalnızca
+still|hâlâ
+already|zaten, çoktan
+yet|henüz
+soon|yakında
+often|sık sık
+sometimes|bazen
+usually|genellikle
+maybe|belki
+probably|muhtemelen
+almost|neredeyse
+enough|yeterli
+too|de/da, fazla
+quite|oldukça
+so|öyle, bu yüzden
+then|sonra, o zaman
+well|iyi, peki
+actually|aslında
+together|birlikte
+alone|yalnız
+everyone|herkes
+everything|her şey
+something|bir şey
+nothing|hiçbir şey
+someone|birisi
+anything|herhangi bir şey
+every|her
+each|her bir
+both|her ikisi
+few|az, birkaç
+less|daha az
+most|çoğu, en
+half|yarım, yarı
+a lot|çok, epey
+part|parça, bölüm
+end|son, bitirmek
+side|taraf, yan
+top|üst, tepe
+back|arka, geri
+middle|orta
+group|grup
+team|takım
+company|şirket
+business|iş, ticaret
+price|fiyat
+bank|banka
+card|kart
+party|parti
+gift|hediye
+trip|gezi, yolculuk
+ticket|bilet
+plane|uçak
+airport|havalimanı
+hotel|otel
+restaurant|restoran
+bill|hesap, fatura
+fun|eğlence
+reason|sebep
+example|örnek
+fact|gerçek, olgu
+moment|an
+point|nokta, puan
+age|yaş, çağ
+health|sağlık
+mind|akıl, zihin
+dream|rüya, hayal
+peace|barış
+truth|gerçek, doğruluk
+mistake|hata
+chance|şans, fırsat
+luck|şans
+kind|nazik, tür
+rest|dinlenmek, geri kalan`;
+const WORDS = RAW.trim().split("\n").map(l=>{const [en,tr]=l.split("|");return {en,tr};});
+const PKG = 100, PKGS = Math.ceil(WORDS.length/PKG), ROUND = 20, PREFIX = "kelimeduellosu-v1-";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- storage ---------- */
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+function loadProg(name){return ls("kd_prog_"+name.toLowerCase())||{u:1,b:{}};}
+function saveProg(name,p){ls("kd_prog_"+name.toLowerCase(),p);}
+function mastered(p,pk){let n=0;for(let i=(pk-1)*PKG;i<Math.min(pk*PKG,WORDS.length);i++)if((p.b[i]||0)>=3)n++;return n;}
+function totalMastered(p){return Object.values(p.b).filter(x=>x>=3).length;}
+function applyResult(p,idx,ok){
+  const box=p.b[idx]||0; p.b[idx]= ok?Math.min(5,box+1):0;
+  if(p.u<PKGS && mastered(p,p.u)>=80) p.u++;   // pakette 80 kelime öğrenilince yenisi açılır
+  return p;
+}
+function pickWord(p,used){
+  const max=Math.min(p.u*PKG,WORDS.length), pool=[];let tot=0;
+  for(let i=0;i<max;i++){if(used.includes(i))continue;const w=6-(p.b[i]||0)+(p.b[i]===undefined?1:0);pool.push([i,w]);tot+=w;}
+  let r=Math.random()*tot;for(const [i,w] of pool){r-=w;if(r<=0)return i;}
+  return pool.length?pool[0][0]:0;
+}
+
+/* ---------- speech (British English) ---------- */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();const gb=vs.filter(v=>/en[-_]GB/i.test(v.lang));
+  voice=gb.find(v=>/Google UK English (Female|Male)/i.test(v.name))||gb.find(v=>/Serena|Daniel|Kate|Arthur|Martha|Libby|Sonia|Ryan/i.test(v.name))||gb[0]||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u);}
+
+/* ---------- state ---------- */
+let mode=null;          // "host" | "guest" | "local"
+let me=0;               // live: 0 host, 1 guest
+let myName=ls("kd_name")||"";
+let peer=null, conn=null, S=null, revealLocal=false, guestProg=null, lastSpoken="";
+
+function newGame(names){
+  return {phase:"lobby",players:names.map(n=>({name:n,score:0})),turn:0,card:null,used:[[],[]],missed:[],lastOk:null};
+}
+function askerIdx(s){return s.turn%2;}
+function answererIdx(s){return 1-askerIdx(s);}
+function progOf(i){
+  if(mode==="local") return loadProg(S.players[i].name);
+  return i===0?loadProg(S.players[0].name):(guestProg||{u:1,b:{}});
+}
+function dealCard(){
+  const a=answererIdx(S), p=progOf(a), idx=pickWord(p,S.used[a]);
+  S.used[a].push(idx);
+  S.card={i:idx,en:WORDS[idx].en,tr:WORDS[idx].tr,dir:Math.random()<.5?"en":"tr"};
+  S.phase="card"; S.lastOk=null; revealLocal=false;
+}
+function judge(ok){
+  if(S.phase!=="card")return;
+  const a=answererIdx(S);
+  if(ok)S.players[a].score++; else S.missed.push({en:S.card.en,tr:S.card.tr,who:S.players[a].name});
+  S.lastOk=ok; S.phase="reveal";
+  // ilerlemeyi kaydet
+  if(mode==="local"){const p=applyResult(loadProg(S.players[a].name),S.card.i,ok);saveProg(S.players[a].name,p);}
+  else if(a===0){const p=applyResult(loadProg(S.players[0].name),S.card.i,ok);saveProg(S.players[0].name,p);}
+  else{guestProg=applyResult(guestProg||{u:1,b:{}},S.card.i,ok);send({t:"prog",prog:guestProg});}
+}
+function nextCard(){
+  if(S.phase!=="reveal")return;
+  S.turn++;
+  if(S.turn>=ROUND){S.phase="end";}else dealCard();
+}
+function startRound(){S.players.forEach(p=>p.score=0);S.turn=0;S.used=[[],[]];S.missed=[];dealCard();}
+
+/* host/local: run action then sync */
+function act(a){
+  if(mode==="guest"){send({t:"act",a});return;}
+  if(a==="start")startRound(); else if(a==="ok")judge(true); else if(a==="no")judge(false); else if(a==="next")nextCard();
+  sync();
+}
+function sync(){if(mode==="host")send({t:"state",s:S});render();}
+function send(m){if(conn&&conn.open)conn.send(m);}
+
+/* ---------- networking ---------- */
+function net(t){$("#netinfo").textContent=t;}
+function hostRoom(){
+  if(typeof Peer==="undefined"){alert("Canlı bağlantı kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya Tek telefon modunu kullanın.");return;}
+  mode="host";me=0;const code=String(Math.floor(1000+Math.random()*9000));
+  S=newGame([myName,"…"]);S.code=code;render();
+  peer=new Peer(PREFIX+code);
+  peer.on("open",()=>net("Oda hazır"));
+  peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();hostRoom();}else net("Bağlantı hatası");});
+  peer.on("connection",c=>{
+    if(conn&&conn.open){c.on("open",()=>{c.send({t:"full"});setTimeout(()=>c.close(),500);});return;}
+    conn=c;
+    c.on("data",m=>{
+      if(m.t==="hello"){S.players[1].name=m.name;guestProg=m.prog||{u:1,b:{}};net("Bağlandı ✓");sync();}
+      else if(m.t==="act"){
+        // misafir sadece kendi rolüne uygun hareket yapabilir
+        const guestAsks=askerIdx(S)===1;
+        if(m.a==="start"&&S.phase!=="lobby"&&S.phase!=="end")return;
+        if((m.a==="ok"||m.a==="no")&&!guestAsks)return;
+        act(m.a);
+      }
+    });
+    c.on("close",()=>{conn=null;net("Bağlantı koptu");S.players[1].name="…";S.phase="lobby";render();});
+  });
+}
+function joinRoom(code){
+  if(typeof Peer==="undefined"){alert("Canlı bağlantı kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.");return;}
+  mode="guest";me=1;S=null;render();net("Bağlanıyor…");
+  peer=new Peer();
+  peer.on("open",()=>{
+    conn=peer.connect(PREFIX+code,{reliable:true});
+    conn.on("open",()=>{net("Bağlandı ✓");conn.send({t:"hello",name:myName,prog:loadProg(myName)});});
+    conn.on("data",m=>{
+      if(m.t==="state"){S=m.s;render();}
+      else if(m.t==="prog"){saveProg(myName,m.prog);}
+      else if(m.t==="full"){alert("Bu odada zaten iki kişi var.");location.reload();}
+    });
+    conn.on("close",()=>{net("Bağlantı koptu");S=null;mode=null;renderHome("Bağlantı koptu. Tekrar katılabilirsiniz.");});
+  });
+  peer.on("error",e=>{net("");renderHome(e.type==="peer-unavailable"?"Bu kodla bir oda bulunamadı. Kodu kontrol edin.":"Bağlantı kurulamadı.");mode=null;});
+}
+
+/* ---------- views ---------- */
+function renderHome(err){
+  const p=myName?loadProg(myName):null;
+  $("#app").innerHTML=`
+  <div class="box">
+    <h2>Adınız</h2>
+    <input id="nm" placeholder="Örn. Ahmet" value="${esc(myName)}" maxlength="16">
+    ${p?`<p class="muted">Öğrenilen: <b>${totalMastered(p)}</b> / ${WORDS.length} kelime · Açık paket: <b>${p.u}</b> / ${PKGS}</p>
+    <div class="prog"><i style="width:${Math.round(mastered(p,p.u)/PKG*100)}%"></i></div>
+    <p class="muted">Paket ${p.u}: ${mastered(p,p.u)} / 80 öğrenildiğinde sonraki paket açılır.</p>`:""}
+  </div>
+  <div class="box">
+    <h2>📱📱 İki telefon (canlı)</h2>
+    <button id="host">Oda kur</button>
+    <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="4"><button id="join" class="sec" style="margin-top:6px">Katıl</button></div>
+    ${err?`<p class="err">${esc(err)}</p>`:""}
+  </div>
+  <div class="box">
+    <h2>📱 Tek telefon</h2>
+    <p class="muted">Telefonu sırayla elden ele verin.</p>
+    <input id="nm2" placeholder="İkinci oyuncunun adı" value="${esc(ls("kd_name2")||"")}" maxlength="16">
+    <button id="local" class="sec">Başlat</button>
+  </div>
+  <p class="muted" style="text-align:center">Kural: Soran kişi kartı görür ve sorar; diğeri sesli cevap verir. Soran “Bildi / Bilemedi” der. Tur ${ROUND} kart.</p>`;
+  const getName=()=>{const n=$("#nm").value.trim();if(!n){alert("Önce adınızı yazın.");return null;}myName=n;ls("kd_name",n);return n;};
+  $("#host").onclick=()=>{if(getName())hostRoom();};
+  $("#join").onclick=()=>{const c=$("#cd").value.trim();if(!getName())return;if(!/^\d{4}$/.test(c)){alert("4 haneli oda kodunu yazın.");return;}joinRoom(c);};
+  $("#local").onclick=()=>{const n=getName();if(!n)return;const n2=$("#nm2").value.trim();if(!n2){alert("İkinci oyuncunun adını yazın.");return;}
+    if(n2.toLowerCase()===n.toLowerCase()){alert("İki farklı isim yazın.");return;}
+    ls("kd_name2",n2);mode="local";S=newGame([n,n2]);startRound();render();};
+}
+
+function scoreBar(){
+  const ai=answererIdx(S);
+  return `<div class="score">${S.players.map((p,i)=>`<div class="${S.phase!=="lobby"&&S.phase!=="end"&&i===ai?"on":""}"><small>${esc(p.name)}${mode!=="local"&&i===me?" (siz)":""}</small><b>${p.score}</b></div>`).join("")}</div>
+  ${S.phase==="card"||S.phase==="reveal"?`<div class="prog"><i style="width:${(S.turn+(S.phase==="reveal"?1:0))/ROUND*100}%"></i></div><p class="status">Kart ${S.turn+1} / ${ROUND}</p>`:""}`;
+}
+
+function render(){
+  if(!mode){renderHome();return;}
+  if(!S){$("#app").innerHTML=`<div class="box"><p>Odaya bağlanılıyor…</p></div>`;return;}
+  const app=$("#app");
+  if(S.phase==="lobby"){
+    const ready=S.players[1].name!=="…";
+    app.innerHTML=`<div class="box" style="text-align:center">
+      <h2>Oda kodu</h2><div class="code">${esc(S.code||"")}</div>
+      <p class="muted">Eşiniz aynı sayfayı açıp bu kodla katılsın.</p>
+      <p>${ready?`✅ <b>${esc(S.players[1].name)}</b> katıldı`:"⏳ İkinci oyuncu bekleniyor…"}</p>
+      ${mode==="host"?`<button id="go" ${ready?"":"disabled"}>Oyunu başlat</button>`:`<p class="muted">Oda sahibi oyunu başlatacak.</p>`}
+      <button class="sec" id="quit">Çık</button></div>`;
+    if($("#go"))$("#go").onclick=()=>act("start");
+    $("#quit").onclick=()=>location.reload();
+    return;
+  }
+  if(S.phase==="end"){
+    const [a,b]=S.players;const w=a.score===b.score?"Berabere! 🤝":`🏆 Kazanan: ${esc((a.score>b.score?a:b).name)}`;
+    app.innerHTML=scoreBar()+`<div class="box" style="text-align:center"><h2>${w}</h2>
+      ${mode==="local"||mode==="host"?`<button id="again">Yeni tur</button>`:`<p class="muted">Oda sahibi yeni turu başlatabilir.</p>`}
+      <button class="sec" id="quit">Ana sayfa</button></div>
+      ${S.missed.length?`<div class="box"><h2>Tekrar edilecek kelimeler</h2><ul class="miss">${S.missed.map((m,i)=>`<li><span><b>${esc(m.en)}</b> — ${esc(m.tr)} <small class="muted">(${esc(m.who)})</small></span><button data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
+    if($("#again"))$("#again").onclick=()=>act("start");
+    $("#quit").onclick=()=>location.reload();
+    app.querySelectorAll("ul.miss button").forEach(b=>b.onclick=()=>say(S.missed[+b.dataset.i].en));
+    return;
+  }
+  const c=S.card, asker=askerIdx(S), answerer=answererIdx(S);
+  const qText=c.dir==="en"?c.en:c.tr, aText=c.dir==="en"?c.tr:c.en;
+  const dirLbl=c.dir==="en"?"İngilizce → Türkçe":"Türkçe → İngilizce";
+  const iAsk = mode==="local" || me===asker;
+  let body="";
+  if(S.phase==="card"){
+    if(mode==="local"){
+      body=`<span class="role">${esc(S.players[asker].name)} soruyor → ${esc(S.players[answerer].name)} cevaplıyor</span>
+      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>
+      ${c.dir==="en"?`<button class="say" id="sp">🔊</button>`:""}
+      ${revealLocal?`<div class="a">${esc(aText)}</div>${c.dir==="tr"?`<button class="say" id="sp2">🔊</button>`:""}
+        <div class="row"><button class="no" id="no">❌ Bilemedi</button><button class="ok" id="ok">✅ Bildi</button></div>`
+        :`<button class="sec" id="rv">Cevabı göster</button>`}`;
+    }else if(iAsk){
+      body=`<span class="role">Siz soruyorsunuz</span>
+      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>
+      <div class="a">Doğru cevap: <b>${esc(aText)}</b></div>
+      ${c.dir==="en"?`<button class="say" id="sp">🔊</button>`:""}
+      <p class="muted">${esc(S.players[answerer].name)} cevabı sesli söylesin.</p>
+      <div class="row"><button class="no" id="no">❌ Bilemedi</button><button class="ok" id="ok">✅ Bildi</button></div>`;
+    }else{
+      body=`<span class="role">Siz cevaplıyorsunuz</span>
+      <div class="dir">${dirLbl}</div><div class="q">${esc(qText)}</div>
+      ${c.dir==="en"?`<button class="say" id="sp">🔊</button>`:""}
+      <p class="muted">Cevabı sesli söyleyin. ${esc(S.players[asker].name)} değerlendirecek.</p>`;
+    }
+  }else{ // reveal
+    const canNext = mode==="local" || me===asker;
+    body=`<div class="res ${S.lastOk?"ok":"no"}">${S.lastOk?"✅ Bildi!":"❌ Bilemedi"}</div>
+      <div class="q">${esc(c.en)}</div><div class="a">${esc(c.tr)}</div>
+      <button class="say" id="sp">🔊</button>
+      ${canNext?`<button id="nx">${S.turn+1>=ROUND?"Sonuçları gör":"Sonraki kart →"}</button>`:`<p class="muted">${esc(S.players[asker].name)} sonraki karta geçecek.</p>`}`;
+    const key=S.turn+"-"+c.i;
+    if(lastSpoken!==key){lastSpoken=key;setTimeout(()=>say(c.en),250);}  // cevap açılınca otomatik okur
+  }
+  app.innerHTML=scoreBar()+`<div class="box flash">${body}</div>`;
+  const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f;};
+  on("sp",()=>say(c.en));
+  on("sp2",()=>say(c.en));
+  on("rv",()=>{revealLocal=true;render();});
+  on("ok",()=>act("ok"));on("no",()=>act("no"));on("nx",()=>act("next"));
+}
+
+renderHome();
+</script>
+</body>
+</html>
