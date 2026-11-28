@@ -605,7 +605,7 @@ let myName=ls("kd_name")||"";
 let peer=null, conn=null, S=null, revealLocal=false, guestProg=null, lastSpoken="", showDetail=false, detailKey="";
 
 /* ---------- sayaç + ting sesi ---------- */
-let actx=null, tKey="", tEnd=0, tInt=null, lastBeep=99;
+let actx=null, tKey="", tEnd=0, tInt=null, lastBeep=99, tDone="";
 function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();}catch(e){}}
 document.addEventListener("pointerdown",unlockAudio);
 function ting(freq,dur){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=freq;
@@ -616,6 +616,7 @@ function syncTimer(){
   const running = S && S.phase==="card" && S.timer && !(mode==="local"&&revealLocal);
   const key = running ? S.turn+"-"+S.card.i : "";
   if(!running){stopTimer();return;}
+  if(key===tDone){showDone();return;}
   if(key===tKey){tick();return;}
   stopTimer(); tKey=key; tEnd=Date.now()+TIME*1000; lastBeep=99;
   tInt=setInterval(tick,100); tick();
@@ -625,9 +626,10 @@ function tick(){
   const el=document.querySelector(".timer");
   if(el){el.querySelector("i").style.width=(left/TIME*100)+"%";el.querySelector("b").textContent=sec;el.classList.toggle("warn",left<=3);}
   if(sec<=3&&sec>=1&&sec<lastBeep){lastBeep=sec;ting(1320,.18);}     // ting ting ting
-  if(left<=0){stopTimer();ting(660,.6);
-    if(mode==="host"||mode==="local"){S.timeout=true;act("no");}}
+  if(left<=0){tDone=tKey;stopTimer();ting(660,.6);showDone();}   // sadece bilgi verir, kartı açmaz
 }
+function showDone(){const el=document.querySelector(".timer");if(!el)return;
+  el.querySelector("i").style.width="0%";el.classList.add("warn");el.querySelector("b").textContent="⏱ Süre doldu";}
 
 function newGame(names){
   return {phase:"lobby",players:names.map(n=>({name:n,score:0})),turn:0,card:null,used:[[],[]],missed:[],lastOk:null};
@@ -808,7 +810,7 @@ function renderInner(){
   }else{ // reveal
     const canNext = mode==="local" || me===asker;
     const dk=S.turn+"-"+c.i; if(detailKey!==dk){detailKey=dk;showDetail=false;}
-    body=`<div class="res ${S.lastOk?"ok":"no"}">${S.lastOk?"✅ Bildi!":(S.timeout?"⏱ Süre doldu":"❌ Bilemedi")}</div>
+    body=`<div class="res ${S.lastOk?"ok":"no"}">${S.lastOk?"✅ Bildi!":"❌ Bilemedi"}</div>
       <div class="q">${esc(c.en)}</div><div class="a">${esc(c.tr)}</div>
       <div class="row" style="align-items:center"><button class="say" id="sp" style="flex:0 0 56px">🔊</button><button class="sec" id="dt">${showDetail?"Detayı gizle":"ℹ️ Detay"}</button></div>
       ${showDetail?`<div class="detail"><span class="t">${esc(W.t)}</span>
