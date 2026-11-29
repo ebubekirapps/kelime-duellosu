@@ -710,11 +710,14 @@ const whenTxt=due=>{const d=Math.ceil((due-Date.now())/DAY);return d<=0?"bugün"
 /* ================= KULLANICI ================= */
 const SFX=location.hash.includes("mock")?location.hash:"";
 let ME=LS("kd_user"+SFX); // {key,name}
-let P={w:{}};      // kişisel ilerleme
+let P={w:{},c:{}};      // kişisel ilerleme
 const keyOf=n=>n.trim().toLocaleLowerCase("tr-TR").replace(/[.#$\[\]\/]/g,"_");
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
-async function loadP(){const v=await DB.get("progress/"+ME.key);P={w:(v&&v.w)||{}};}
+async function loadP(){const v=await DB.get("progress/"+ME.key);P={w:(v&&v.w)||{},c:(v&&v.c)||{}};}
 const PREV={};
+const PREVC={};
+function applyC(k,ok){const id=SENTS[k].id;PREVC[k]=P.c[id];const n=srs(P.c[id],ok,DB.now());P.c[id]=n;DB.set(`progress/${ME.key}/c/${id}`,n);}
+function fixC(k){const id=SENTS[k].id;const n=srs(PREVC[k],true,DB.now());P.c[id]=n;DB.set(`progress/${ME.key}/c/${id}`,n);}
 function fixP(i){const n=srs(PREV[i],true,DB.now());P.w[i]=n;DB.set(`progress/${ME.key}/w/${i}`,n);}
 function applyP(i,ok){ PREV[i]=P.w[i];
   const n=srs(P.w[i],ok,DB.now()); P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
@@ -753,39 +756,399 @@ async function afterLogin(){
   if(r){const m=await DB.get(`rooms/${r}/members/${ME.key}`); if(m){MYROOM=r;return enterRoom(r);} DB.remove(`users/${ME.key}/room`);}
   renderHome();
 }
+/* ================= CÜMLELER ================= */
+const SRAW = `c001|I am happy today.|Bugün mutluyum.|0,54,118
+c002|You are my best friend.|Sen benim en iyi arkadaşımsın.|1,7,46,401
+c003|We live in a big house.|Büyük bir evde yaşıyoruz.|5,38,59,148
+c004|They have two children.|İki çocukları var.|6,44,63,96
+c005|My mum makes tea every morning.|Annem her sabah çay yapar.|7,48,68,223,236,453
+c006|My dad works in an office.|Babam bir ofiste çalışır.|7,49,130,208
+c007|This is my new phone.|Bu benim yeni telefonum.|7,9,40,200
+c008|That car is very old.|O araba çok eski.|10,35,41,197
+c009|Where do you live?|Nerede yaşıyorsun?|1,15,64,148
+c010|What is your name?|Adın ne?|8,13,185
+c011|How are you today?|Bugün nasılsın?|1,18,54
+c012|Why are you sad?|Neden üzgünsün?|1,17,119
+c013|When does the film start?|Film ne zaman başlıyor?|16,143,267
+c014|Who is that man?|O adam kim?|10,14,42
+c015|I want some water.|Biraz su istiyorum.|0,32,60,74
+c016|Can I have a coffee, please?|Bir kahve alabilir miyim, lütfen?|0,63,82,85,237
+c017|Thank you for the gift.|Hediye için teşekkür ederim.|28,84,475
+c018|Sorry, I am late.|Özür dilerim, geç kaldım.|0,86,368
+c019|Please close the door.|Lütfen kapıyı kapat.|85,162,196
+c020|Open the window, please.|Pencereyi aç, lütfen.|85,161,251
+c021|I do not understand.|Anlamıyorum.|0,21,64,157
+c022|Can you help me?|Bana yardım edebilir misin?|1,82,141
+c023|I need your help.|Senin yardımına ihtiyacım var.|0,8,79,141
+c024|We watch a film every night.|Her gece bir film izleriz.|5,51,158,267,453
+c025|She reads a book before bed.|Yatmadan önce bir kitap okur.|3,151,199,250,405
+c026|He drinks coffee with milk.|Sütlü kahve içer.|2,27,81,237,238
+c027|I eat an egg for breakfast.|Kahvaltıda bir yumurta yerim.|0,28,80,233,240
+c028|The children play in the garden.|Çocuklar bahçede oynuyor.|44,146,254
+c029|The cat is under the table.|Kedi masanın altında.|248,288,410
+c030|The dog is behind the door.|Köpek kapının arkasında.|196,287,418
+c031|My bag is on the chair.|Çantam sandalyenin üstünde.|7,249,261
+c032|The bank is next to the shop.|Banka dükkanın yanında.|206,419,472
+c033|The school is near my house.|Okul evimin yakınında.|7,59,201,416
+c034|The hospital is far from here.|Hastane buradan uzak.|11,29,209,417
+c035|I go to work by bus.|İşe otobüsle giderim.|0,65,130,256
+c036|We go to school by car.|Okula arabayla gideriz.|5,65,197,201
+c037|I walk to work every day.|Her gün işe yürüyerek giderim.|0,50,130,167,453
+c038|It is very cold today.|Bugün hava çok soğuk.|4,35,54,129
+c039|It is hot and sunny.|Hava sıcak ve güneşli.|4,22,128
+c040|The weather is lovely today.|Bugün hava çok güzel.|54,293,391
+c041|It is raining again.|Yine yağmur yağıyor.|4,92,292
+c042|I like this song.|Bu şarkıyı seviyorum.|0,9,75,266
+c043|I love my family.|Ailemi seviyorum.|0,7,47,76
+c044|I do not like boring films.|Sıkıcı filmleri sevmem.|0,21,64,75,267,394
+c045|This book is very interesting.|Bu kitap çok ilginç.|9,35,199,393
+c046|This game is easy.|Bu oyun kolay.|9,122,268
+c047|English is not difficult.|İngilizce zor değil.|21,277,384
+c048|I am learning English.|İngilizce öğreniyorum.|0,156,277
+c049|We learn English together.|Birlikte İngilizce öğreniyoruz.|5,156,277,445
+c050|Do you speak English?|İngilizce konuşuyor musun?|1,64,160,277
+c051|I speak a little English.|Biraz İngilizce konuşurum.|0,116,160,277
+c052|Say it again, please.|Tekrar söyle, lütfen.|4,69,85,92
+c053|What does this word mean?|Bu kelime ne demek?|9,13,138,275
+c054|I know the answer.|Cevabı biliyorum.|0,70,272
+c055|I do not know.|Bilmiyorum.|0,21,64,70
+c056|I think it is a good idea.|Bence bu iyi bir fikir.|0,4,36,71,274
+c057|That is a great idea.|Bu harika bir fikir.|10,115,274
+c058|I have a question.|Bir sorum var.|0,63,271
+c059|Can I ask a question?|Bir soru sorabilir miyim?|0,82,132,271
+c060|Tell me a story.|Bana bir hikaye anlat.|131,269
+c061|Listen to me.|Beni dinle.|159
+c062|Look at this picture.|Şu resme bak.|9,73,264
+c063|I can see the sea.|Denizi görebiliyorum.|0,72,82,294
+c064|I can hear the music.|Müziği duyabiliyorum.|0,82,145,265
+c065|We are ready.|Hazırız.|5,382
+c066|Are you ready?|Hazır mısın?|1,382
+c067|I am very tired.|Çok yorgunum.|0,35,377
+c068|Are you hungry?|Aç mısın?|1,378
+c069|I am thirsty.|Susadım.|0,379
+c070|She is ill today.|O bugün hasta.|3,54,380
+c071|He is busy now.|O şimdi meşgul.|2,57,381
+c072|I am not busy today.|Bugün meşgul değilim.|0,21,54,381
+c073|The shop is open.|Dükkan açık.|161,206
+c074|The bank is closed.|Banka kapalı.|162,472
+c075|The bus is full.|Otobüs dolu.|256,369
+c076|The room is empty.|Oda boş.|195,370
+c077|This bag is heavy.|Bu çanta ağır.|9,261,389
+c078|This box is light.|Bu kutu hafif.|9,263,388
+c079|The coffee is too hot.|Kahve çok sıcak.|128,237,439
+c080|The tea is cold.|Çay soğuk.|129,236
+c081|London is very expensive.|Londra çok pahalı.|35,364
+c082|This shop is cheap.|Bu dükkan ucuz.|9,206,363
+c083|My car is fast.|Arabam hızlı.|7,197,365
+c084|The internet is slow.|İnternet yavaş.|366
+c085|I get up early.|Erken kalkarım.|0,67,367,414
+c086|Sorry, I am late again.|Özür dilerim, yine geç kaldım.|0,86,92,368
+c087|I wake up at seven.|Yedide uyanırım.|0,169
+c088|I go to bed at ten.|Onda yatarım.|0,65,100,250
+c089|We have dinner at home.|Akşam yemeğini evde yeriz.|5,58,63,235
+c090|Let us have lunch together.|Birlikte öğle yemeği yiyelim.|63,140,234,445
+c091|Dinner is ready.|Akşam yemeği hazır.|235,382
+c092|I want to buy a new car.|Yeni bir araba almak istiyorum.|0,40,74,163,197
+c093|How much is this bag?|Bu çanta ne kadar?|9,18,261
+c094|I want to pay by card.|Kartla ödemek istiyorum.|0,74,155,473
+c095|Can we have the bill, please?|Hesabı alabilir miyiz, lütfen?|5,63,82,85,482
+c096|The price is too high.|Fiyat çok yüksek.|113,439,471
+c097|I do not have much money.|Çok param yok.|0,21,63,64,198
+c098|I save money every month.|Her ay para biriktiririm.|0,198,227,354,453
+c099|I spend too much money.|Çok fazla para harcıyorum.|0,198,309,439
+c100|My brother lives in London.|Erkek kardeşim Londra'da yaşıyor.|7,148,216
+c101|My sister is a teacher.|Kız kardeşim bir öğretmen.|7,211,217
+c102|Her husband is a doctor.|Kocası bir doktor.|210,220
+c103|My wife loves flowers.|Eşim çiçekleri çok sever.|7,76,221,290
+c104|Our son is five.|Oğlumuz beş yaşında.|99,218
+c105|They have a daughter.|Bir kızları var.|6,63,219
+c106|My parents live in Sakarya.|Annem ve babam Sakarya'da yaşıyor.|7,148,222
+c107|I call my mum every day.|Annemi her gün ararım.|0,7,48,50,134,453
+c108|I miss my family.|Ailemi özledim.|0,7,47,358
+c109|I miss you.|Seni özledim.|0,1,358
+c110|See you tomorrow.|Yarın görüşürüz.|1,55,72
+c111|See you next week.|Haftaya görüşürüz.|1,72,104,226
+c112|Have a nice day.|İyi günler.|50,63,120
+c113|Happy birthday!|Doğum günün kutlu olsun!|118,232
+c114|Good luck!|Bol şans!|36,497
+c115|Nice to meet you.|Tanıştığıma memnun oldum.|1,120,154
+c116|I am from Turkey.|Türkiyeliyim.|0,29
+c117|Where are you from?|Nerelisin?|1,15,29
+c118|What time is it?|Saat kaç?|4,13,52
+c119|What is the time?|Saat kaç?|13,52
+c120|I have no time.|Hiç vaktim yok.|0,20,52,63
+c121|Wait a minute.|Bir dakika bekle.|165,229
+c122|Wait for me.|Beni bekle.|28,165
+c123|Come here, please.|Buraya gel, lütfen.|11,66,85
+c124|Come with me.|Benimle gel.|27,66
+c125|Sit down, please.|Oturun, lütfen.|85,152,415
+c126|Stand up.|Ayağa kalk.|153,414
+c127|Do not worry.|Merak etme.|21,64,345
+c128|Do not forget your key.|Anahtarını unutma.|8,21,64,171,262
+c129|I cannot find my phone.|Telefonumu bulamıyorum.|0,7,82,172,200
+c130|I lost my bag.|Çantamı kaybettim.|0,7,173,261
+c131|I remember your face.|Yüzünü hatırlıyorum.|0,8,170,194
+c132|I forget his name.|Onun adını unutuyorum.|0,171,185
+c133|She is a famous singer.|O ünlü bir şarkıcı.|3,398
+c134|He is a good man.|O iyi bir adam.|2,36,42
+c135|She is very kind.|O çok nazik.|3,35,498
+c136|You are right.|Haklısın.|1,108
+c137|You are wrong.|Yanılıyorsun.|1,109
+c138|That is not true.|Bu doğru değil.|10,21
+c139|Tell me the truth.|Bana doğruyu söyle.|131,494
+c140|It is my mistake.|Benim hatam.|4,7,495
+c141|Everything is fine.|Her şey yolunda.|448
+c142|Everyone is here.|Herkes burada.|11,447
+c143|Nothing is in the box.|Kutuda hiçbir şey yok.|263,450
+c144|Someone is at the door.|Kapıda biri var.|196,451
+c145|Do you need anything?|Bir şeye ihtiyacın var mı?|1,64,79,452
+c146|I want something to eat.|Yiyecek bir şey istiyorum.|0,74,80,449
+c147|I am at home now.|Şimdi evdeyim.|0,57,58
+c148|I am still at work.|Hâlâ işteyim.|0,130,428
+c149|I have already eaten.|Zaten yedim.|0,63,80,429
+c150|I have not finished yet.|Henüz bitirmedim.|0,21,63,332,430
+c151|I will call you later.|Seni sonra arayacağım.|0,1,83,134
+c152|I will be back soon.|Birazdan döneceğim.|0,62,83,431,465
+c153|We will visit my parents.|Ailemi ziyaret edeceğiz.|5,7,83,222,327
+c154|We often watch films.|Sık sık film izleriz.|5,158,267,432
+c155|I sometimes cook dinner.|Bazen akşam yemeğini ben pişiririm.|0,182,235,433
+c156|I usually drink tea.|Genellikle çay içerim.|0,81,236,434
+c157|I never eat meat.|Asla et yemem.|0,80,94,241
+c158|I always drink water.|Her zaman su içerim.|0,60,81,93
+c159|Maybe tomorrow.|Belki yarın.|55,435
+c160|It will probably rain.|Muhtemelen yağmur yağacak.|4,83,292,436
+c161|I am almost ready.|Neredeyse hazırım.|0,382,437
+c162|I have enough money.|Yeterince param var.|0,63,198,438
+c163|It is quite cold today.|Bugün oldukça soğuk.|4,54,129,440
+c164|I like it too.|Ben de onu seviyorum.|0,4,75,439
+c165|I was tired, so I slept.|Yorgundum, bu yüzden uyudum.|0,168,377,441
+c166|First eat, then sleep.|Önce ye, sonra uyu.|80,102,168,442
+c167|Actually, I do not like coffee.|Aslında kahveyi sevmem.|0,21,64,75,237,444
+c168|I live alone.|Yalnız yaşıyorum.|0,148,446
+c169|We both like tea.|İkimiz de çayı severiz.|5,75,236,455
+c170|I have a few friends here.|Burada birkaç arkadaşım var.|0,11,46,63,456
+c171|Eat less sugar.|Daha az şeker ye.|80,246,457
+c172|Most people like music.|Çoğu insan müziği sever.|45,75,265,458
+c173|Half an hour.|Yarım saat.|228,459
+c174|Thanks a lot.|Çok teşekkürler.|460
+c175|This is the best part.|Bu en iyi kısım.|9,401,461
+c176|Our team won the game.|Takımımız oyunu kazandı.|174,268,468
+c177|I work for a big company.|Büyük bir şirkette çalışıyorum.|0,28,38,130,469
+c178|How is business?|İşler nasıl?|18,470
+c179|I work in a bank.|Bir bankada çalışıyorum.|0,130,472
+c180|Come to my party.|Partime gel.|7,66,474
+c181|This gift is for you.|Bu hediye senin için.|1,9,28,475
+c182|We had a great trip.|Harika bir gezi yaptık.|5,115,476
+c183|Two tickets, please.|İki bilet, lütfen.|85,96,477
+c184|The plane is late.|Uçak rötarlı.|368,478
+c185|I will meet you at the airport.|Seni havalimanında karşılayacağım.|0,1,83,154,479
+c186|Our hotel is near the sea.|Otelimiz denize yakın.|294,416,480
+c187|Let us go to a restaurant.|Hadi bir restorana gidelim.|65,140,481
+c188|Have fun!|İyi eğlenceler!|63,483
+c189|There is a reason for this.|Bunun bir sebebi var.|9,12,28,484
+c190|Can you give an example?|Bir örnek verebilir misin?|1,77,82,485
+c191|Wait a moment, please.|Bir dakika bekleyin, lütfen.|85,165,487
+c192|That is a good point.|Bu iyi bir nokta.|10,36,488
+c193|Health is very important.|Sağlık çok önemli.|35,124,490
+c194|I had a strange dream.|Garip bir rüya gördüm.|0,492
+c195|We want peace.|Barış istiyoruz.|5,74,493
+c196|Give me a chance.|Bana bir şans ver.|77,496
+c197|You need some rest.|Biraz dinlenmeye ihtiyacın var.|1,32,79,499
+c198|Do you want to dance?|Dans etmek ister misin?|1,64,74,341
+c199|She sings very well.|Çok güzel şarkı söylüyor.|3,35,340,443
+c200|Friends makes me laugh.|Friends beni güldürüyor.|46,68,343
+c201|The baby is crying.|Bebek ağlıyor.|215,344
+c202|Smile for the picture!|Fotoğraf için gülümse!|28,264,342
+c203|I agree with you.|Sana katılıyorum.|0,1,27,346
+c204|Add some salt.|Biraz tuz ekle.|32,247,348
+c205|Count to ten.|Ona kadar say.|100,349
+c206|Check your phone.|Telefonunu kontrol et.|8,200,350
+c207|What is the plan for today?|Bugünün planı ne?|13,28,54,351
+c208|I am preparing dinner.|Akşam yemeğini hazırlıyorum.|0,235,352
+c209|Let us share the bread.|Ekmeği paylaşalım.|140,239,353
+c210|Can I borrow your book?|Kitabını ödünç alabilir miyim?|0,8,82,199,356
+c211|Can you lend me some money?|Bana biraz borç verebilir misin?|1,32,82,198,357
+c212|I missed the bus.|Otobüsü kaçırdım.|0,256,358
+c213|They want to marry next year.|Gelecek yıl evlenmek istiyorlar.|6,53,74,104,360
+c214|He is rich but not happy.|Zengin ama mutlu değil.|2,21,23,118,361
+c215|The music is too loud.|Müzik çok yüksek.|265,372,439
+c216|Be quiet, please.|Sessiz ol, lütfen.|62,85,371
+c217|Is it safe here?|Burası güvenli mi?|4,11,373
+c218|This road is dangerous.|Bu yol tehlikeli.|9,258,374
+c219|This coffee is very strong.|Bu kahve çok sert.|9,35,237,375
+c220|I feel weak today.|Bugün kendimi halsiz hissediyorum.|0,54,135,376
+c221|Is it possible?|Mümkün mü?|4,383
+c222|The answer is simple.|Cevap basit.|272,385
+c223|Is that clear?|Anlaşıldı mı?|10,386
+c224|It gets dark early.|Hava erken kararıyor.|4,67,367,387
+c225|Turn on the light.|Işığı aç.|178,388
+c226|It is warm today.|Bugün hava ılık.|4,54,390
+c227|What a lovely day!|Ne güzel bir gün!|13,50,391
+c228|Joey is very funny.|Joey çok komik.|35,392
+c229|What is your favourite food?|En sevdiğin yemek ne?|8,13,61,395
+c230|Today is a special day.|Bugün özel bir gün.|50,54,396
+c231|I ate the whole cake.|Bütün keki yedim.|0,80,399
+c232|I have my own car.|Kendi arabam var.|0,7,63,197,400
+c233|I feel better today.|Bugün kendimi daha iyi hissediyorum.|0,54,135,402
+c234|The weather is getting worse.|Hava kötüleşiyor.|67,293,403
+c235|Let us walk after dinner.|Yemekten sonra yürüyelim.|140,167,235,404
+c236|Wash your hands before lunch.|Öğle yemeğinden önce ellerini yıka.|8,183,191,234,405
+c237|I slept during the film.|Film sırasında uyudum.|0,168,267,406
+c238|Wait until six.|Altıya kadar bekle.|165,407
+c239|I have lived here since 2020.|2020'den beri burada yaşıyorum.|0,11,63,148,408
+c240|Come into the kitchen.|Mutfağa gel.|66,252,412
+c241|Let us go out tonight.|Bu akşam dışarı çıkalım.|65,140,413
+c242|Let us go inside.|Hadi içeri girelim.|65,140,420
+c243|The children are outside.|Çocuklar dışarıda.|44,421
+c244|We walked through the park.|Parkın içinden yürüdük.|5,167,422
+c245|The shop is across the road.|Dükkan yolun karşısında.|206,258,424
+c246|Tea without sugar, please.|Şekersiz çay, lütfen.|85,236,246,426
+c247|I only have five pounds.|Sadece beş poundum var.|0,63,99,427
+c248|The meeting is at four.|Toplantı saat dörtte.|98
+c249|I work five days a week.|Haftada beş gün çalışırım.|0,50,99,130,226
+c250|This is my first time in London.|Londra'ya ilk gelişim.|7,9,52,102
+c251|I saw him last week.|Onu geçen hafta gördüm.|0,72,103,226
+c252|The other shop is cheaper.|Diğer dükkan daha ucuz.|105,206,363
+c253|We have the same phone.|Aynı telefona sahibiz.|5,63,106,200
+c254|London is different from Istanbul.|Londra İstanbul'dan farklı.|29,107
+c255|Turn left at the bank.|Bankadan sola dön.|110,178,472
+c256|It was a long day.|Uzun bir gündü.|4,50,111
+c257|She has short hair.|Kısa saçları var.|3,112,297
+c258|My brother is very young.|Erkek kardeşim çok genç.|7,35,117,216
+c259|What a beautiful day!|Ne güzel bir gün!|13,50,121
+c260|Family is very important.|Aile çok önemli.|35,47,124
+c261|Are you sure?|Emin misin?|1,126
+c262|The museum is free.|Müze ücretsiz.|127
+c263|Try this cake.|Bu keki dene.|9,133
+c264|I feel tired.|Yorgun hissediyorum.|0,135,377
+c265|I leave home at eight.|Sekizde evden çıkarım.|0,58,136
+c266|Put your bag on the table.|Çantanı masaya koy.|8,137,248,261
+c267|Keep the change.|Para üstü kalsın.|139,177
+c268|Let me help you.|Sana yardım edeyim.|1,140,141
+c269|We need to talk.|Konuşmamız lazım.|5,79,142
+c270|Show me your photos.|Bana fotoğraflarını göster.|8,144,264
+c271|I run every morning.|Her sabah koşarım.|0,147,223,453
+c272|Bring your wife to dinner.|Eşini yemeğe getir.|8,149,221,235
+c273|Write your name here.|Adını buraya yaz.|8,11,150,185
+c274|Nice to meet you too.|Ben de tanıştığıma memnun oldum.|1,120,154,439
+c275|I learn a new word every day.|Her gün yeni bir kelime öğrenirim.|0,40,50,156,275,453
+c276|We watch the news every night.|Her akşam haberleri izleriz.|5,51,158,270,453
+c277|They sell fresh bread.|Taze ekmek satıyorlar.|6,164,239
+c278|Stop the car!|Arabayı durdur!|166,197
+c279|I sleep eight hours.|Sekiz saat uyurum.|0,168,228
+c280|Send me a message.|Bana bir mesaj gönder.|175
+c281|Can I use your phone?|Telefonunu kullanabilir miyim?|0,8,82,176,200
+c282|I want to change my job.|İşimi değiştirmek istiyorum.|0,7,74,177,202
+c283|What happened?|Ne oldu?|13,179
+c284|I believe you.|Sana inanıyorum.|0,1,180
+c285|I hope you are well.|Umarım iyisindir.|0,1,181,443
+c286|My wife cooks very well.|Eşim çok iyi yemek yapar.|7,35,182,221,443
+c287|I clean the house on Sunday.|Pazar günü evi temizlerim.|0,59,184
+c288|This is a nice place.|Burası güzel bir yer.|9,120,188
+c289|Life is beautiful.|Hayat güzel.|121,190
+c290|Give me your hand.|Elini ver.|8,77,191
+c291|She has blue eyes.|Mavi gözleri var.|3,192,282
+c292|My head hurts.|Başım ağrıyor.|7,193
+c293|This room is very big.|Bu oda çok büyük.|9,35,38,195
+c294|I drive my car to work.|İşe arabamla giderim.|0,7,130,197,324
+c295|I want to become a doctor.|Doktor olmak istiyorum.|0,74,210,302
+c296|The lesson begins at ten.|Ders onda başlıyor.|100,303
+c297|You seem tired.|Yorgun görünüyorsun.|1,304,377
+c298|Children grow fast.|Çocuklar hızlı büyür.|44,305,365
+c299|We moved to a new house.|Yeni bir eve taşındık.|5,40,59,306
+c300|Follow me, please.|Beni takip edin, lütfen.|85,307
+c301|Stay with us tonight.|Bu gece bizde kal.|27,315
+c302|Do not fall!|Düşme!|21,64,316
+c303|Cut the bread, please.|Ekmeği kes, lütfen.|85,239,317
+c304|I cannot decide.|Karar veremiyorum.|0,82,319
+c305|Can you explain this word?|Bu kelimeyi açıklayabilir misin?|1,9,82,275,320
+c306|Choose a card.|Bir kart seç.|321,473
+c307|Can you carry this bag?|Bu çantayı taşıyabilir misin?|1,9,82,261,322
+c308|Catch the ball!|Topu yakala!|323
+c309|I love to travel.|Seyahat etmeyi seviyorum.|0,76,326
+c310|The train arrives at five.|Tren beşte varıyor.|99,257,328
+c311|I will return on Monday.|Pazartesi döneceğim.|0,83,329
+c312|I finish work at five.|İşi beşte bitiririm.|0,99,130,332
+c313|Can you fix my phone?|Telefonumu tamir edebilir misin?|1,7,82,200,333
+c314|Do not break the window.|Pencereyi kırma.|21,64,251,334
+c315|Hold my hand.|Elimi tut.|7,191,335
+c316|Throw the ball to me.|Topu bana at.|336
+c317|My son likes to draw.|Oğlum resim çizmeyi sever.|7,75,218,339
+c318|Do not cry.|Ağlama.|21,64,344
+c319|How much does it cost?|Bu ne kadar?|4,18,355
+c320|My phone died.|Telefonumun şarjı bitti.|7,200,359
+c321|Turn right after the hotel.|Otelden sonra sağa dön.|108,178,404,480`;
+const SENTS = SRAW.trim().split("\n").map(l=>{const [id,en,tr,ws]=l.split("|");return {id,en,tr,ws:ws?ws.split(",").map(Number):[]};});
+const TIME_C = 30, ROUND_C = 10, CLV = 2;   // cümle: 30 sn, 10 soru, kelimeler en az 2 kez bilinmiş (3 gün basamağı)
+function eligibleSents(states){ // states: her oyuncunun kelime durumu; cümledeki her kelime herkes için lv>=2 olmalı
+  const out=[]; SENTS.forEach((s,k)=>{ if(s.ws.every(i=>states.every(W=>{const c=mig(W&&W[i]);return c&&c.lv>=CLV;})))out.push(k); }); return out;
+}
+const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","that's":"that is",
+  "what's":"what is","there's":"there is","don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","can't":"cannot",
+  "won't":"will not","i'll":"i will","i've":"i have","let's":"let us","haven't":"have not","wasn't":"was not","we'll":"we will","you'll":"you will"};
+function normS(s){s=String(s).replace(/[’`´]/g,"'").toLowerCase().replace(/ı/g,"i").replace(/[^a-z0-9'\s]/g," ").replace(/\s+/g," ").trim();
+  return s.split(" ").map(w=>CONTR[w]||w).join(" ").replace(/\bcan not\b/g,"cannot");}
+function synEq(x,y){for(const w of WORDS){if(normT(w.en,"en")===y&&enForms(w).has(x))return true;}return false;}
+function judgeS(inp,k){ // 1 doğru, 2 küçük yazım hatası, 0 yanlış
+  const a=normS(inp), b=normS(SENTS[k].en); if(!a)return 0; if(a===b)return 1;
+  const A=a.split(" "), B=b.split(" "); if(A.length!==B.length)return 0; let ty=0;
+  for(let j=0;j<A.length;j++){ if(A[j]===B[j]||synEq(A[j],B[j]))continue;
+    if(B[j].length>=4&&osa(A[j],B[j])<=1&&!allAns("en").has(A[j])){ty++;continue;} return 0; }
+  return ty?2:1;
+}
+const tilesOf=k=>SENTS[k].en.replace(/[.!?,]/g,"").split(" ").filter(Boolean);
+function playC(k){const s=SENTS[k];let done=false;const fb=()=>{if(!done){done=true;tts(s.en);}};
+  try{if(curAudio)curAudio.pause();curAudio=new Audio("audio/c/"+s.id+".mp3");curAudio.onerror=fb;curAudio.play().catch(fb);}catch(e){fb();}}
+function sentWordsHTML(k){return `<div class="detail"><span class="t">Cümledeki kelimeler</span><ul class="list">${SENTS[k].ws.map(i=>
+  `<li><span><b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span><button data-act="playW" data-i="${i}">🔊</button></li>`).join("")}</ul></div>`;}
+// kart dizme durumu (sayfada yerel)
+let TL={key:"",order:[],picked:[]};
+function tilesInit(key,k){if(TL.key!==key){TL={key,k,order:shuffle(tilesOf(k).map((w,j)=>j)),picked:[]};}}
+function tilesHTML(locked){const w=tilesOf(TL.k);
+  return `<div id="built" class="chips" style="min-height:44px;border-bottom:2px solid var(--line);padding-bottom:8px;justify-content:center">${TL.picked.map((j,n)=>`<button class="chip" ${locked?"disabled":""} data-act="tileOut" data-n="${n}" style="width:auto;margin:0;font-size:17px;background:#e8eef6;color:var(--ink)">${esc(w[j])}</button>`).join("")}</div>
+  <div class="chips" style="justify-content:center;margin:10px 0">${TL.order.map(j=>TL.picked.includes(j)?`<span class="chip" style="opacity:.25;font-size:17px">${esc(w[j])}</span>`:`<button class="chip" ${locked?"disabled":""} data-act="tileIn" data-j="${j}" style="width:auto;margin:0;font-size:17px;background:#f1eee6;color:var(--ink)">${esc(w[j])}</button>`).join("")}</div>`;}
+const tilesText=()=>TL.picked.map(j=>tilesOf(TL.k)[j]).join(" ");
+function redrawTiles(){const el=$("#tiles");if(el)el.innerHTML=tilesHTML(false);}
+
+/* ================= ANA SAYFA ================= */
 function renderHome(err){
-  VIEW="home"; const ml=missedList().length, st=stats(P.w);
+  VIEW="home"; const ml=missedList().length, st=stats(P.w), ce=eligibleSents([P.w]).length;
   app().innerHTML=`<div class="box"><h2>Merhaba ${esc(ME.name)} 👋</h2>
     <p class="muted">✅ Öğrenilen: <b>${st.learned}</b> · 🔄 Öğreniliyor: <b>${st.learning}</b> · 🆕 Yeni: <b>${st.fresh}</b></p>
     <div class="prog"><i style="width:${Math.round(st.learned/N*100)}%"></i></div>
     <p class="muted">Bildiğiniz kelimeler gittikçe seyrek gelir: 1 gün → 3 gün → 1 hafta (öğrenildi) → 2 hafta → 1 ay → 3 ay → 6 ay. Unutunca iki basamak geri iner.</p></div>
    <div class="box"><h2>👥 Oda oyunu</h2>
+    <p class="muted">Odada mod seçilir: ✍️ Kelime yaz · 🗣️ Kelime seslendir · 🧩 Cümle çevir</p>
     ${MYROOM?`<p>Odanız: <b>${esc(MYROOM)}</b></p><button data-act="backRoom">🚪 Odana dön</button><button class="link" data-act="leave">Odadan çık</button>`
     :`<button data-act="create">Oda kur</button>
     <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="5"><button class="sec" data-act="join" style="margin-top:6px">Katıl</button></div>`}
     ${err?`<p class="err">${esc(err)}</p>`:""}</div>
    <div class="box"><h2>🙋 Bireysel</h2>
-    <button data-act="solo">Bireysel oyun</button>
+    <button data-act="solo">✍️ Kelime oyunu</button>
     <button class="sec" data-act="missed">❌ Bilemediklerim (${ml})</button></div>
-   <div class="box"><h2>🗣️ Sesli mod</h2><p class="muted">Biri sorar, diğeri sesli cevaplar. Konuşma pratiği için.</p>
-    <button class="sec" data-act="sesli">Sesli moda geç</button></div>
+   <div class="box"><h2>🧩 Cümle alıştırması</h2>
+    <p class="muted">Açık cümle: <b>${ce}</b> / ${SENTS.length}. Bir cümle, içindeki her kelimeyi en az 2 kez (farklı günlerde) bildiğinizde açılır.</p>
+    ${ce?`<div class="row"><button class="sec" data-act="soloC" data-f="kart">Kartla</button><button class="sec" data-act="soloC" data-f="yaz">Yazarak</button><button class="sec" data-act="soloC" data-f="karisik">Karışık</button></div>`
+      :`<p class="muted">Kelime oyunu oynadıkça cümleler açılacak.</p>`}</div>
    <button class="link" data-act="logout">Çıkış yap (${esc(ME.name)})</button>`;
 }
 
 /* ================= ODA ================= */
-let ROOM=null, MYROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={};
+let ROOM=null, MYROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={}, ROOMERR="";
+const MODES={yazili:"✍️ Kelime yaz",sesli:"🗣️ Kelime seslendir",cumle:"🧩 Cümle çevir"}, FMTS={kart:"Kartla dizme",yaz:"Yazarak",karisik:"Karışık"}, SRCS={normal:"Normal",missed:"Bilemediklerim"};
+const cfgOf=()=>({mode:"yazili",fmt:"karisik",src:"normal",...(R.cfg||{})});
 async function createRoom(){
   let code; for(let k=0;k<10;k++){code=String(10000+Math.floor(Math.random()*90000)); if(!(await DB.get(`rooms/${code}/owner`)))break;}
-  await DB.set(`rooms/${code}`,{owner:ME.key,created:DB.now(),members:{[ME.key]:{name:ME.name}}});
-  enterRoom(code,true);
+  await DB.set(`rooms/${code}`,{owner:ME.key,created:DB.now(),cfg:{mode:"yazili",fmt:"karisik",src:"normal"},members:{[ME.key]:{name:ME.name}}});
+  enterRoom(code);
 }
 async function joinRoom(code){
   if(!/^\d{5}$/.test(code))return renderHome("5 haneli oda kodunu yazın.");
   if(!(await DB.get(`rooms/${code}/owner`)))return renderHome("Bu kodla bir oda bulunamadı.");
-  await DB.set(`rooms/${code}/members/${ME.key}`,{name:ME.name}); enterRoom(code,true);
+  await DB.set(`rooms/${code}/members/${ME.key}`,{name:ME.name}); enterRoom(code);
 }
 function enterRoom(code){
-  ROOM=code; MYROOM=code; R={members:{},online:{},game:null,board:{},ans:{},hold:{}}; VIEW="room"; lastKey="";
+  ROOM=code; MYROOM=code; R={members:{},online:{},game:null,board:{},ans:{},hold:{},cfg:null,owner:null}; VIEW="room"; lastKey=""; ROOMERR="";
   DB.set(`users/${ME.key}/room`,code);
   const p=`rooms/${code}/`; let ansUnsub=null, ansRid=null;
   unsubs=[
@@ -793,6 +1156,8 @@ function enterRoom(code){
     DB.on(p+"online",v=>{R.online=v||{};renderRoom();}),
     DB.on(p+"board",v=>{R.board=v||{};renderRoom();}),
     DB.on(p+"hold",v=>{R.hold=v||{};renderRoom();}),
+    DB.on(p+"cfg",v=>{R.cfg=v;renderRoom();}),
+    DB.on(p+"owner",v=>{R.owner=v;renderRoom();}),
     DB.on(p+"game",v=>{R.game=v; if(v&&v.rid!==ansRid){if(ansUnsub)ansUnsub();ansRid=v.rid;R.ans={};ansUnsub=DB.on(p+"ans/"+v.rid,a=>{R.ans=a||{};renderRoom();});} renderRoom();}),
     DB.presence(p+"online/"+ME.key),
     ()=>{if(ansUnsub)ansUnsub();}
@@ -800,64 +1165,105 @@ function enterRoom(code){
   clearInterval(loopT); loopT=setInterval(roomLoop,200); renderRoom(true);
 }
 function closeRoomView(){setHold(false);clearInterval(loopT); unsubs.forEach(f=>{try{f&&f();}catch(e){}}); unsubs=[]; ROOM=null;}
-function roomHome(){closeRoomView(); renderHome();}          // odadan çıkmadan ana sayfaya
+function roomHome(){closeRoomView(); renderHome();}
 function leaveRoom(){
   const r=ROOM||MYROOM; closeRoomView();
   if(r)DB.remove(`rooms/${r}/members/${ME.key}`); DB.remove(`users/${ME.key}/room`); MYROOM=null; renderHome();
 }
+function setCfg(d){ if(R.owner!==ME.key)return; DB.set(`rooms/${ROOM}/cfg/${d.k}`,d.v); }
+const onlineMembers=()=>Object.keys(R.members).filter(k=>R.online[k]).sort((a,b)=>nameOf(a).localeCompare(nameOf(b),"tr"));
+async function statesOf(keys){const out={};for(const k of keys)out[k]=(await DB.get(`progress/${k}/w`))||{};return out;}
+const missedOf=W=>Object.entries(W||{}).map(([i,x])=>({i:+i,...mig(x)})).filter(x=>x.m>0&&x.lv<LEARNED).map(x=>x.i);
+function roomErr(t){ROOMERR=t;lastKey="";renderRoom(true);}
 async function startRound(){
-  const p=`rooms/${ROOM}/`, W=(await DB.get(p+"words"))||{};
-  const list=pickRound(W,ROUND,DB.now());
-  const dirs=list.map(()=>Math.random()<.5?"e":"t").join(""), rid=Date.now().toString(36);
+  const p=`rooms/${ROOM}/`, cfg=cfgOf(), now=DB.now(), on=onlineMembers(); ROOMERR="";
+  if(!on.length)return roomErr("Odada çevrimiçi kimse görünmüyor.");
+  let game={rid:Date.now().toString(36),mode:cfg.mode,phase:"q",qi:0,t:now};
+  if(cfg.mode==="yazili"){
+    let list;
+    if(cfg.src==="missed"){const S=await statesOf(on);const pool=[...new Set(on.flatMap(k=>missedOf(S[k])))];
+      if(!pool.length)return roomErr("Çevrimiçi oyuncuların 'Bilemediklerim' listesi boş.");
+      list=shuffle(pool).slice(0,ROUND);}
+    else list=pickRound((await DB.get(p+"words"))||{},ROUND,now);
+    game={...game,list,dirs:list.map(()=>Math.random()<.5?"e":"t").join("")};
+  }else if(cfg.mode==="cumle"){
+    const S=await statesOf(on), el=eligibleSents(on.map(k=>S[k]));
+    if(!el.length)return roomErr("Henüz herkes için açılmış cümle yok. Cümledeki her kelimeyi herkesin en az 2 kez (farklı günlerde) bilmesi gerekiyor. Kelime oyunu oynadıkça açılacak.");
+    const list=pickRound((await DB.get(p+"csent"))||{},Math.min(ROUND_C,el.length),now,shuffle(el));
+    const f=cfg.fmt; game={...game,list,fmts:list.map(()=>f==="kart"?"k":f==="yaz"?"y":(Math.random()<.5?"k":"y")).join("")};
+  }else{ // sesli
+    if(on.length<2)return roomErr("Sesli düello için en az 2 kişinin odada olması gerekiyor.");
+    const S=await statesOf(on), n=ROUND, ask=[], ansr=[], list=[];
+    for(let q=0;q<n;q++){ask.push(on[q%on.length]);ansr.push(on[(q+1)%on.length]);}
+    const need={}; ansr.forEach(k=>need[k]=(need[k]||0)+1); const picks={};
+    for(const k of on){ if(!need[k])continue; let l=cfg.src==="missed"?shuffle(missedOf(S[k])).slice(0,need[k]):[];
+      if(l.length<need[k])l=l.concat(pickRound(S[k],need[k],now).filter(i=>!l.includes(i))).slice(0,need[k]); picks[k]=l; }
+    ansr.forEach(k=>list.push(picks[k].shift()));
+    game={...game,list,dirs:list.map(()=>Math.random()<.5?"e":"t").join(""),ask,ansr,ts:0};
+  }
   await DB.remove(p+"ans");
-  await DB.tx(p+"game",g=>{if(g&&g.phase!=="end")return; return {rid,list,dirs,phase:"q",qi:0,t:DB.now()};});
+  await DB.tx(p+"game",g=>{if(g&&g.phase!=="end")return; return game;});
 }
+const qTime=g=>g.mode==="cumle"?TIME_C:TIME;
 function submitAnswer(){
-  const g=R.game, inp=$("#ans"); if(!g||g.phase!=="q"||!inp)return;
+  const g=R.game; if(!g||g.phase!=="q"||g.mode==="sesli")return;
   const A=(R.ans[g.qi])||{}; if(A[ME.key])return;
-  const el=DB.now()-g.t; if(el>TIME*1000)return;
-  const i=g.list[g.qi], d=g.dirs[g.qi], txt=inp.value.trim(); if(!txt)return;
-  const r=judge(txt,i,d), ok=r>0;
-  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,40),ok,ty:r===2,ms:Math.round(el)});
-  applyP(i,ok); inp.disabled=true; $("#send").disabled=true;
+  const el=DB.now()-g.t; if(el>qTime(g)*1000)return;
+  let txt, r;
+  if(g.mode==="cumle"){ const k=g.list[g.qi]; txt=g.fmts[g.qi]==="k"?tilesText():(($("#ans")||{}).value||"").trim(); if(!txt)return; r=judgeS(txt,k); applyC(k,r>0); }
+  else { const inp=$("#ans"); if(!inp)return; const i=g.list[g.qi], d=g.dirs[g.qi]; txt=inp.value.trim(); if(!txt)return; r=judge(txt,i,d); applyP(i,r>0); }
+  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,80),ok:r>0,ty:r===2,ms:Math.round(el)});
+  lastKey=""; renderRoom(true);
 }
+function seslJudge(ok){
+  const g=R.game; if(!g||g.mode!=="sesli"||g.phase!=="q"||g.ask[g.qi]!==ME.key)return;
+  const who=g.ansr[g.qi], ms=g.ts?Math.round(DB.now()-g.ts):0;
+  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${who}`,{a:ok?"✔":"✘",ok,ms});
+  DB.tx(`rooms/${ROOM}/game`,c=>{if(!c||c.rid!==g.rid||c.phase!=="q"||c.qi!==g.qi)return; return {...c,phase:"rev",t:DB.now()};});
+}
+function seslTimer(){const g=R.game; if(!g||g.mode!=="sesli"||g.phase!=="q"||g.ask[g.qi]!==ME.key||g.ts)return; DB.set(`rooms/${ROOM}/game/ts`,DB.now());}
+function nextQ(){const g=R.game; if(!g||g.phase!=="rev")return;
+  DB.tx(`rooms/${ROOM}/game`,c=>{if(!c||c.rid!==g.rid||c.phase!=="rev"||c.qi!==g.qi)return;
+    return c.qi+1>=c.list.length?{...c,phase:"end",t:DB.now()}:{...c,phase:"q",qi:c.qi+1,t:DB.now(),ts:0};})
+   .then(ok=>{if(ok&&g.qi+1>=g.list.length)endBook(g);});}
 function roomLoop(){
   const g=R.game; if(!g||VIEW!=="room")return;
-  const el=(DB.now()-g.t)/1000, now=Date.now(), p=`rooms/${ROOM}/game`;
+  const el=(DB.now()-g.t)/1000, now=Date.now(), p=`rooms/${ROOM}/game`, T=qTime(g);
   if(g.phase==="q"){
-    updateTimer(TIME-el,g.rid+g.qi);
-    if(el>=TIME){const inp=$("#ans");if(inp&&!inp.disabled){inp.disabled=true;$("#send").disabled=true;}}
+    if(g.mode==="sesli"){ if(g.ts)updateTimer(TIME-(DB.now()-g.ts)/1000,g.rid+g.qi); return; }
+    updateTimer(T-el,g.rid+g.qi);
+    if(el>=T){const inp=$("#ans");if(inp&&!inp.disabled)inp.disabled=true;const s=$("#send");if(s)s.disabled=true;}
     const A=R.ans[g.qi]||{}, on=Object.keys(R.online||{}), all=on.length>0&&on.every(k=>A[k]);
-    if((el>=TIME||all)&&now-busy>800){busy=now;
+    if((el>=T||all)&&now-busy>800){busy=now;
       DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="q"||c.qi!==g.qi)return; return {...c,phase:"rev",t:DB.now()};})
         .then(ok=>{if(ok)revealBook(g);});}
   }else if(g.phase==="rev"){
-    const k=g.rid+"-"+g.qi;
-    if(!seenRev[k]){seenRev[k]=1; const A=R.ans[g.qi]||{}; if(!A[ME.key]&&R.members[ME.key])applyP(g.list[g.qi],false); play(g.list[g.qi]);}
-    if(el>=REVEAL&&!activeHolds(g).length&&now-busy>800){busy=now;
-      DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="rev"||c.qi!==g.qi)return;
-        return c.qi+1>=c.list.length?{...c,phase:"end",t:DB.now()}:{...c,phase:"q",qi:c.qi+1,t:DB.now()};})
-        .then(ok=>{if(ok&&g.qi+1>=g.list.length)endBook(g);});}
+    const k=g.rid+"-"+g.qi, A=R.ans[g.qi]||{};
+    if(!seenRev[k]){seenRev[k]=1; const x=g.list[g.qi];
+      if(g.mode==="sesli"){ if(g.ansr[g.qi]===ME.key&&A[ME.key])applyP(x,A[ME.key].ok); play(x); }
+      else if(g.mode==="cumle"){ if(!A[ME.key]&&R.members[ME.key])applyC(x,false); playC(x); }
+      else { if(!A[ME.key]&&R.members[ME.key])applyP(x,false); play(x); } }
+    if(g.mode!=="sesli"&&el>=REVEAL&&!activeHolds(g).length&&now-busy>800){busy=now; nextQ();}
   }
 }
-async function revealBook(g){ // odanın kelime hafızası
-  const p=`rooms/${ROOM}/`, i=g.list[g.qi], A=(await DB.get(`${p}ans/${g.rid}/${g.qi}`))||{};
-  const parts=[...new Set([...Object.keys(A),...Object.keys(R.online||{})])];
-  if(!parts.length)return;
-  const okN=parts.filter(k=>A[k]&&A[k].ok).length, groupOk=okN*2>=parts.length;   // çoğunluk bildiyse oda için biliniyor
-  const now=DB.now(); await DB.tx(`${p}words/${i}`,c=>srs(c,groupOk,now));
+async function revealBook(g){ // odanın hafızası (çoğunluk bildiyse biliniyor)
+  const p=`rooms/${ROOM}/`, x=g.list[g.qi], A=(await DB.get(`${p}ans/${g.rid}/${g.qi}`))||{};
+  const parts=[...new Set([...Object.keys(A),...Object.keys(R.online||{})])]; if(!parts.length)return;
+  const okN=parts.filter(k=>A[k]&&A[k].ok).length, groupOk=okN*2>=parts.length, now=DB.now();
+  if(g.mode==="cumle") await DB.tx(`${p}csent/${SENTS[x].id}`,c=>srs(c,groupOk,now));
+  else if(g.mode==="yazili") await DB.tx(`${p}words/${x}`,c=>srs(c,groupOk,now));
 }
 function roundScores(ans){
-  const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms;}}));
+  const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms||0;}}));
   return Object.entries(S).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
 }
-async function endBook(g){ // genel tablo
+async function endBook(g){
   const p=`rooms/${ROOM}/`, ans=(await DB.get(`${p}ans/${g.rid}`))||{}, sc=roundScores(ans);
   const win=sc.length&&sc[0][1].c>0?sc[0][0]:null, M=(await DB.get(p+"members"))||{};
   for(const [k,s] of sc) await DB.tx(`${p}board/${k}`,c=>{c=c||{c:0,ms:0,rounds:0,wins:0};
     return {name:(M[k]&&M[k].name)||c.name||k,c:c.c+s.c,ms:c.ms+s.ms,rounds:c.rounds+1,wins:c.wins+(k===win?1:0)};});
 }
-const nameOf=k=>(R.members[k]&&R.members[k].name)||(R.board[k]&&R.board[k].name)||k;
+const nameOf=k=>(R.members&&R.members[k]&&R.members[k].name)||(R.board&&R.board[k]&&R.board[k].name)||k;
 const sec=ms=>(ms/1000).toFixed(1)+" sn";
 function boardHTML(){
   const rows=Object.entries(R.board||{}).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
@@ -866,49 +1272,109 @@ function boardHTML(){
     `<tr><td>${n+1}</td><td>${esc(s.name)}</td><td class="r">${s.c}</td><td class="r">${s.c?sec(s.ms/s.c):"-"}</td><td class="r">${s.wins}</td></tr>`).join("")}</table>`;
 }
 function membersHTML(){
-  return `<div class="chips">${Object.entries(R.members||{}).map(([k,m])=>`<span class="chip"><span class="dot ${R.online[k]?"on":""}"></span>${esc(m.name)}${k===ME.key?" (siz)":""}</span>`).join("")}</div>`;
+  return `<div class="chips">${Object.entries(R.members||{}).map(([k,m])=>`<span class="chip"><span class="dot ${R.online[k]?"on":""}"></span>${esc(m.name)}${k===ME.key?" (siz)":""}${k===R.owner?" 👑":""}</span>`).join("")}</div>`;
+}
+function cfgHTML(){
+  const c=cfgOf(), own=R.owner===ME.key;
+  const opt=(k,map,show=true)=>show?`<div style="margin:8px 0"><span class="muted">${{mode:"Mod",fmt:"Cümle formatı",src:"Kelime kaynağı"}[k]}:</span>
+    <div class="chips">${Object.entries(map).map(([v,l])=>own?`<button class="chip" data-act="cfg" data-k="${k}" data-v="${v}" style="width:auto;margin:0;font-size:15px;${c[k]===v?"background:var(--navy);color:#fff":"background:#f1eee6;color:var(--ink)"}">${l}</button>`
+      :(c[k]===v?`<span class="chip" style="background:var(--navy);color:#fff">${l}</span>`:"")).join("")}</div></div>`:"";
+  return `<div class="box"><h2>⚙️ Oda ayarları</h2>${opt("mode",MODES)}${opt("fmt",FMTS,c.mode==="cumle")}${opt("src",SRCS,c.mode!=="cumle")}
+    ${own?"":`<p class="muted">Ayarları oda sahibi (👑) belirler.</p>`}
+    <p class="muted">${c.mode==="yazili"?`Herkese aynı kelime gelir, cevabı yazarsınız. ${TIME} sn, ${ROUND} soru.`
+      :c.mode==="cumle"?`Herkese aynı Türkçe cümle gelir; İngilizcesini ${c.fmt==="kart"?"kartlarla dizersiniz":c.fmt==="yaz"?"yazarsınız":"bazen kartla dizer, bazen yazarsınız"}. ${TIME_C} sn, ${ROUND_C} soru. Sadece herkesin en az 2 kez bildiği kelimelerden oluşan cümleler gelir.`
+      :`Sırayla biriniz sorar, diğeri sesli cevaplar; soran Bildi/Bilemedi der. Cevaplayanın kendi kelimelerinden (${c.src==="missed"?"Bilemediklerim listesinden":"aralıklı tekrar sırasıyla"}) sorulur. ${ROUND} soru.`}</p></div>`;
 }
 let showDet=false;
 function renderRoom(force){
   if(VIEW!=="room")return;
-  const g=R.game, phase=g?g.phase:"idle", key=phase+(g?g.rid+g.qi:"");
-  if(phase==="q"&&key===lastKey&&!force){ // sadece değişen kısımlar (yazılan cevap silinmesin)
-    const A=R.ans[g.qi]||{}; const st=$("#who"); if(st)st.innerHTML=whoHTML(A); return;
-  }
+  const g=R.game, phase=g?g.phase:"idle", key=phase+(g?g.rid+g.qi+(g.ts?"t":""):"");
+  if(phase==="q"&&key===lastKey&&!force){ const A=R.ans[g.qi]||{}; const st=$("#who"); if(st)st.innerHTML=whoHTML(A); return; }
   if(key!==detKey){detKey=key;showDet=false;setHold(false);}
   lastKey=key;
   const head=`<div class="box"><div class="row" style="align-items:center"><div><span class="muted">Oda kodu</span><div class="code" style="text-align:left;font-size:30px">${ROOM}</div></div>
     <div style="flex:0 0 auto"><button class="sec" data-act="roomHome" style="width:auto;padding:10px 14px">🏠 Ana sayfa</button><br><button class="link" data-act="leave" style="width:auto;padding:4px 14px">Odadan çık</button></div></div>${membersHTML()}</div>`;
   if(phase==="idle"||phase==="end"){
     let res="";
-    if(phase==="end"){const sc=roundScores(R.ans);
+    if(phase==="end"){const sc=roundScores(R.ans), C=g.mode==="cumle";
       res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Tur kazananı: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2><table>
         <tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Süre</th></tr>
-        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c} / ${g.list.length}</td><td class="r">${s.c?sec(s.ms):"-"}</td></tr>`).join("")}</table>
-        <p class="muted">Eşitlikte doğru cevapların toplam süresi az olan öne geçer.</p></div>
-      <div class="box"><h2>📖 Bu turun kelimeleri</h2><ul class="list">${g.list.map((i,q)=>{const a=(R.ans[q]||{})[ME.key];
-        return `<li style="flex-wrap:wrap"><span>${a?(a.ok?"✅":"❌"):"⏱"} <b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span>
-          <span style="display:flex;gap:6px"><button data-act="playW" data-i="${i}">🔊</button><button data-act="revDet" data-i="${i}">ℹ️</button></span>
-          ${OPEN[i]?`<div style="flex-basis:100%">${detailHTML(i)}</div>`:""}</li>`;}).join("")}</ul></div>`;}
-    app().innerHTML=head+res+`<div class="box"><button data-act="start">${phase==="end"?"Yeni tur başlat":"Turu başlat"} (${ROUND} soru)</button>
-      <p class="muted">Herkese aynı soru gelir. Cevabı yazın, ${TIME} saniyeniz var.</p></div>
+        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c} / ${s.n}</td><td class="r">${s.c&&g.mode!=="sesli"?sec(s.ms):"-"}</td></tr>`).join("")}</table>
+        ${g.mode==="sesli"?"":`<p class="muted">Eşitlikte doğru cevapların toplam süresi az olan öne geçer.</p>`}</div>
+      <div class="box"><h2>📖 Bu turun ${C?"cümleleri":"kelimeleri"}</h2><ul class="list">${g.list.map((x,q)=>{
+        const who=g.mode==="sesli"?g.ansr[q]:ME.key, a=(R.ans[q]||{})[who], mark=a?(a.ok?"✅":"❌"):"⏱";
+        if(C)return `<li style="flex-wrap:wrap"><span>${mark} <b>${esc(SENTS[x].en)}</b><br><span class="tag">${esc(SENTS[x].tr)}</span></span>
+          <span style="display:flex;gap:6px"><button data-act="playCs" data-k="${x}">🔊</button><button data-act="revDet" data-i="c${x}">ℹ️</button></span>
+          ${OPEN["c"+x]?`<div style="flex-basis:100%">${sentWordsHTML(x)}</div>`:""}</li>`;
+        return `<li style="flex-wrap:wrap"><span>${mark} <b>${esc(WORDS[x].en)}</b> — ${esc(WORDS[x].tr)}${g.mode==="sesli"?` <span class="tag">(${esc(nameOf(who))})</span>`:""}</span>
+          <span style="display:flex;gap:6px"><button data-act="playW" data-i="${x}">🔊</button><button data-act="revDet" data-i="${x}">ℹ️</button></span>
+          ${OPEN[x]?`<div style="flex-basis:100%">${detailHTML(x)}</div>`:""}</li>`;}).join("")}</ul></div>`;}
+    app().innerHTML=head+res+cfgHTML()+`<div class="box"><button data-act="start">${phase==="end"?"Yeni tur başlat":"Turu başlat"} — ${MODES[cfgOf().mode]}</button>
+      ${ROOMERR?`<p class="err">${esc(ROOMERR)}</p>`:""}</div>
       <div class="box"><h2>📊 Odanın genel tablosu</h2>${boardHTML()}</div>`;
     return;
   }
-  const i=g.list[g.qi], d=g.dirs[g.qi], A=R.ans[g.qi]||{};
-  const top=`<div class="prog"><i style="width:${(g.qi+(phase==="rev"?1:0))/g.list.length*100}%"></i></div><div class="row" style="align-items:center"><p class="muted">Soru ${g.qi+1} / ${g.list.length} · Oda ${ROOM}</p><button class="link" data-act="roomHome" style="flex:0 0 auto;width:auto">🏠 Ana sayfa</button></div>`;
+  const x=g.list[g.qi], A=R.ans[g.qi]||{};
+  const top=`<div class="prog"><i style="width:${(g.qi+(phase==="rev"?1:0))/g.list.length*100}%"></i></div><div class="row" style="align-items:center"><p class="muted">${MODES[g.mode||"yazili"]} · Soru ${g.qi+1} / ${g.list.length} · Oda ${ROOM}</p><button class="link" data-act="roomHome" style="flex:0 0 auto;width:auto">🏠 Ana sayfa</button></div>`;
+  const holdP=()=>{const h=activeHolds(g);return h.length?`<p class="muted">⏸ ${h.map(k=>esc(k===ME.key?"Siz":nameOf(k))).join(", ")} bekletiyor${h.includes(ME.key)?" — ▶ Devam'a basınca sürer":""} (en fazla ${HOLD} sn)</p>`:`<p class="muted">Sonraki soru birazdan…</p>`;};
+  const timerBox=t=>`<div class="timer"><div class="bar"><i></i></div><b>${t}</b></div>`;
+  /* ---- SESLİ ---- */
+  if(g.mode==="sesli"){
+    const d=g.dirs[g.qi], asker=g.ask[g.qi], ansr=g.ansr[g.qi], iAsk=asker===ME.key, iAns=ansr===ME.key;
+    if(phase==="q"){
+      let body=`<span class="role chip" style="background:#fdf0f2;color:var(--red)">${esc(nameOf(asker))} soruyor → ${esc(nameOf(ansr))} cevaplıyor</span>
+        <div class="dir" style="margin-top:8px">${d==="e"?"İngilizce → Türkçe":"Türkçe → İngilizce"}</div><div class="q">${esc(qText(x,d))}</div>`;
+      if(iAsk) body+=`<div class="a">Doğru cevap: <b>${esc(aText(x,d))}</b></div>
+          ${g.ts?timerBox(TIME):`<p class="muted">Kelimeyi sesli sorun, sonra süreyi başlatın.</p><button class="big" data-act="seslTimer">⏱ Süreyi başlat</button>`}
+          <div class="row"><button class="no" data-act="seslNo">❌ Bilemedi</button><button class="ok" data-act="seslOk">✅ Bildi</button></div>`;
+      else if(iAns) body+=`${d==="e"?`<button class="say" data-act="playW" data-i="${x}">🔊</button>`:""}${g.ts?timerBox(TIME)+`<p class="muted">Cevabı sesli söyleyin!</p>`:`<p class="muted">⏳ ${esc(nameOf(asker))} süreyi başlatınca cevaplayın.</p>`}`;
+      else body+=`${g.ts?timerBox(TIME):""}<p class="muted">İzliyorsunuz.</p>`;
+      app().innerHTML=top+`<div class="box flash">${body}</div>`; return;
+    }
+    const a=A[ansr];
+    app().innerHTML=top+`<div class="box flash"><div class="res ${a&&a.ok?"ok":"no"}">${esc(nameOf(ansr))}: ${a&&a.ok?"✅ Bildi":"❌ Bilemedi"}</div>
+      <div class="q">${esc(WORDS[x].en)}</div><div class="a">${esc(WORDS[x].tr)}</div><button class="say" data-act="playW" data-i="${x}">🔊</button>
+      ${detailHTML(x)}
+      ${iAsk||DB.now()-g.t>20000?`<button data-act="nextQ">${g.qi+1>=g.list.length?"Sonuçları gör":"Sonraki kelime →"}</button>`:`<p class="muted">${esc(nameOf(asker))} sonraki kelimeye geçecek.</p>`}</div>`;
+    return;
+  }
+  /* ---- CÜMLE ---- */
+  if(g.mode==="cumle"){
+    const f=g.fmts[g.qi], s=SENTS[x], mine=A[ME.key];
+    if(phase==="q"){
+      tilesInit(g.rid+g.qi,x);
+      app().innerHTML=top+`<div class="box flash"><div class="dir">${f==="k"?"Kartları doğru sıraya dizin":"İngilizcesini yazın"}</div>
+        <div class="q" style="font-size:26px">${esc(s.tr)}</div>${timerBox(TIME_C)}
+        ${mine?`<p class="res">✔️ Gönderildi</p><p class="muted">${esc(mine.a)}</p>`
+          :f==="k"?`<div id="tiles">${tilesHTML(false)}</div><div class="row"><button class="sec" data-act="tileClear">Temizle</button><button id="send" data-act="sendTiles">Gönder</button></div>`
+          :`<form data-form="ans"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizce cümle"><button id="send">Gönder</button></form>`}
+        <div id="who" class="muted">${whoHTML(A)}</div></div>`;
+      if(!mine&&f==="y")setTimeout(()=>{const e=$("#ans");if(e)e.focus();},50);
+      return;
+    }
+    const rows=Object.keys(R.members).map(k=>{const a=A[k];return `<tr><td>${esc(nameOf(k))}</td><td>${a?esc(a.a):"<span class='tag'>cevap yok</span>"}</td><td class="r">${a?(a.ok?(a.ty?"✅✏️":"✅"):(k===ME.key&&FIXED[g.rid+g.qi]?"❌→✏️":"❌")):"⏱"}</td><td class="r">${a&&a.ok?sec(a.ms):""}</td></tr>`;}).join("");
+    app().innerHTML=top+`<div class="box flash"><div class="q" style="font-size:24px">${esc(s.en)}</div><div class="a">${esc(s.tr)}</div>
+      <table class="answers" style="margin-top:8px">${rows}</table>
+      <div class="row" style="align-items:center;margin-top:8px"><button class="say" data-act="playCs" data-k="${x}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"▶ Devam":"⏸ Bekle"}</button></div>
+      ${sentWordsHTML(x)}
+      ${mine&&!mine.ok&&!FIXED[g.rid+g.qi]?`<button class="sec" data-act="typoRoomC">✏️ Yazım hatasıydı, biliyordum</button>`:""}
+      ${FIXED[g.rid+g.qi]?`<p class="muted">✏️ Kişisel listenizde doğru sayıldı (oda puanı değişmedi).</p>`:""}
+      ${holdP()}</div>`;
+    return;
+  }
+  /* ---- YAZILI ---- */
+  const i=x, d=g.dirs[g.qi];
   if(phase==="q"){
     const mine=A[ME.key];
     app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(i,d))}</div>
       ${d==="e"?`<button class="say" data-act="playW" data-i="${i}">🔊</button>`:""}
-      <div class="timer"><div class="bar"><i></i></div><b>${TIME}</b></div>
+      ${timerBox(TIME)}
       <form data-form="ans"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabınız" ${mine?"disabled":""} value="${mine?esc(mine.a):""}">
       <button id="send" ${mine?"disabled":""}>Gönder</button></form>
       <div id="who" class="muted">${whoHTML(A)}</div></div>`;
-    if(!mine)setTimeout(()=>{const x=$("#ans");if(x)x.focus();},50);
+    if(!mine)setTimeout(()=>{const e=$("#ans");if(e)e.focus();},50);
     return;
   }
-  // rev
   const rows=Object.keys(R.members).map(k=>{const a=A[k];return `<tr><td>${esc(nameOf(k))}</td><td>${a?esc(a.a):"<span class='tag'>cevap yok</span>"}</td><td class="r">${a?(a.ok?(a.ty?"✅✏️":"✅"):(k===ME.key&&FIXED[g.rid+g.qi]?"❌→✏️":"❌")):"⏱"}</td><td class="r">${a&&a.ok?sec(a.ms):""}</td></tr>`;}).join("");
   app().innerHTML=top+`<div class="box flash"><div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
     <table class="answers" style="margin-top:8px">${rows}</table>
@@ -916,16 +1382,16 @@ function renderRoom(force){
     ${detailHTML(i)}
     ${A[ME.key]&&!A[ME.key].ok&&!FIXED[g.rid+g.qi]?`<button class="sec" data-act="typoRoom">✏️ Yazım hatasıydı, biliyordum</button>`:""}
     ${FIXED[g.rid+g.qi]?`<p class="muted">✏️ Kişisel listenizde doğru sayıldı (oda puanı değişmedi).</p>`:""}
-    ${(()=>{const h=activeHolds(g);return h.length?`<p class="muted">⏸ ${h.map(k=>esc(k===ME.key?"Siz":nameOf(k))).join(", ")} bekletiyor${h.includes(ME.key)?" — ▶ Devam'a basınca sürer":""} (en fazla ${HOLD} sn)</p>`:`<p class="muted">Sonraki soru birazdan…</p>`;})()}</div>`;
+    ${holdP()}</div>`;
 }
 const FIXED={};
-function typoRoom(){const g=R.game;if(!g||g.phase!=="rev")return;const k=g.rid+g.qi;if(FIXED[k])return;FIXED[k]=1;fixP(g.list[g.qi]);lastKey="";renderRoom(true);}
-// Detay açıkken oyunu bekletme (en fazla HOLD sn)
+function typoRoom(){const g=R.game;if(!g||g.phase!=="rev")return;const k=g.rid+g.qi;if(FIXED[k])return;FIXED[k]=1;
+  if(g.mode==="cumle")fixC(g.list[g.qi]);else fixP(g.list[g.qi]);lastKey="";renderRoom(true);}
 const HOLD=30; let myHold=false, detKey="";
 function setHold(on){if(!ROOM||on===myHold)return;myHold=on;const p=`rooms/${ROOM}/hold/${ME.key}`;on?DB.set(p,DB.now()):DB.remove(p);}
 function activeHolds(g){const n=DB.now();return Object.entries(R.hold||{}).filter(([k,ts])=>g&&ts>=g.t&&n-ts<HOLD*1000&&R.online[k]).map(([k])=>k);}
 const OPEN={};
-function whoHTML(A){return Object.keys(R.members).map(k=>`${A[k]?"✔️":"⌛"} ${esc(nameOf(k))}`).join(" · ");}
+function whoHTML(A){return Object.keys(R.members).filter(k=>R.online[k]||A[k]).map(k=>`${A[k]?"✔️":"⌛"} ${esc(nameOf(k))}`).join(" · ");}
 
 /* ================= BİREYSEL ================= */
 let SO=null, soloT=null;
@@ -933,61 +1399,88 @@ function startSolo(onlyMissed){
   let list;
   if(onlyMissed){const m=missedList(); if(!m.length)return renderMissed(); list=shuffle(m.map(x=>x.i)).slice(0,ROUND);}
   else list=pickRound(P.w,ROUND,DB.now());
-  SO={list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],missed:onlyMissed};
+  SO={kind:"w",list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],missed:onlyMissed};
   VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
 }
-function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return; const left=TIME-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0)soloAnswer(true);}
+function startSoloC(fmt){
+  const el=eligibleSents([P.w]); if(!el.length)return renderHome("Henüz açık cümle yok.");
+  const list=pickRound(P.c,Math.min(ROUND_C,el.length),DB.now(),shuffle(el));
+  SO={kind:"c",fmt,list,fmts:list.map(()=>fmt==="kart"?"k":fmt==="yaz"?"y":(Math.random()<.5?"k":"y")),qi:0,phase:"q",t:Date.now(),res:[]};
+  VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
+}
+const soloT0=()=>SO.kind==="c"?TIME_C:TIME;
+function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return; const left=soloT0()-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0)soloAnswer(true);}
 function soloAnswer(timeout){
-  if(SO.phase!=="q")return; const i=SO.list[SO.qi], d=SO.dirs[SO.qi], inp=$("#ans"), txt=timeout?"":(inp?inp.value.trim():"");
-  if(!timeout&&!txt)return;
-  const jr=txt?judge(txt,i,d):0, ok=jr>0; applyP(i,ok); SO.res.push({i,txt,ok,ty:jr===2,ms:Date.now()-SO.t}); SO.phase="rev"; showDet=false; renderSolo(); play(i);
+  if(SO.phase!=="q")return; const x=SO.list[SO.qi];
+  let txt=""; if(!timeout){txt=SO.kind==="c"&&SO.fmts[SO.qi]==="k"?tilesText():(($("#ans")||{}).value||"").trim(); if(!txt)return;}
+  let jr;
+  if(SO.kind==="c"){jr=txt?judgeS(txt,x):0; applyC(x,jr>0); playC(x);}
+  else {const d=SO.dirs[SO.qi]; jr=txt?judge(txt,x,d):0; applyP(x,jr>0); play(x);}
+  SO.res.push({x,txt,ok:jr>0,ty:jr===2,ms:Date.now()-SO.t}); SO.phase="rev"; renderSolo();
 }
 function soloNext(){SO.qi++; if(SO.qi>=SO.list.length){SO.phase="end";}else{SO.phase="q";SO.t=Date.now();} renderSolo();}
 function renderSolo(){
-  const i=SO.list[SO.qi], d=SO.dirs[SO.qi], top=`<div class="row" style="align-items:center"><p class="muted">${SO.missed?"❌ Bilemediklerim testi":"🙋 Bireysel oyun"} · Soru ${Math.min(SO.qi+1,SO.list.length)} / ${SO.list.length}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
+  const C=SO.kind==="c", x=SO.list[SO.qi];
+  const top=`<div class="row" style="align-items:center"><p class="muted">${C?"🧩 Cümle alıştırması":SO.missed?"❌ Bilemediklerim testi":"✍️ Kelime oyunu"} · Soru ${Math.min(SO.qi+1,SO.list.length)} / ${SO.list.length}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
     <div class="prog"><i style="width:${(SO.qi+(SO.phase!=="q"?1:0))/SO.list.length*100}%"></i></div>`;
   if(SO.phase==="q"){
-    app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(i,d))}</div>
-      ${d==="e"?`<button class="say" data-act="playW" data-i="${i}">🔊</button>`:""}
+    if(C){const f=SO.fmts[SO.qi]; tilesInit("s"+SO.t,x);
+      app().innerHTML=top+`<div class="box flash"><div class="dir">${f==="k"?"Kartları doğru sıraya dizin":"İngilizcesini yazın"}</div>
+        <div class="q" style="font-size:26px">${esc(SENTS[x].tr)}</div><div class="timer"><div class="bar"><i></i></div><b>${TIME_C}</b></div>
+        ${f==="k"?`<div id="tiles">${tilesHTML(false)}</div><div class="row"><button class="sec" data-act="tileClear">Temizle</button><button data-act="sendTiles">Gönder</button></div>`
+          :`<form data-form="solo"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizce cümle"><button>Gönder</button></form>`}</div>`;
+      if(f==="y")setTimeout(()=>{const e=$("#ans");if(e)e.focus();},50); return;}
+    const d=SO.dirs[SO.qi];
+    app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(x,d))}</div>
+      ${d==="e"?`<button class="say" data-act="playW" data-i="${x}">🔊</button>`:""}
       <div class="timer"><div class="bar"><i></i></div><b>${TIME}</b></div>
       <form data-form="solo"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabınız"><button>Gönder</button></form></div>`;
-    setTimeout(()=>{const x=$("#ans");if(x)x.focus();},50); return;
+    setTimeout(()=>{const e=$("#ans");if(e)e.focus();},50); return;
   }
   if(SO.phase==="rev"){
     const r=SO.res[SO.res.length-1];
-    app().innerHTML=top+`<div class="box flash"><div class="res ${r.ok?"ok":"no"}">${r.fix?"✏️ Yazım hatası olarak doğru sayıldı":r.ok?(r.ty?"✅ Doğru! (✏️ küçük yazım hatası)":"✅ Doğru!"):(r.txt?"❌ Yanlış":"⏱ Süre doldu")}</div>
+    const head=`<div class="res ${r.ok?"ok":"no"}">${r.fix?"✏️ Yazım hatası olarak doğru sayıldı":r.ok?(r.ty?"✅ Doğru! (✏️ küçük yazım hatası)":"✅ Doğru!"):(r.txt?"❌ Yanlış":"⏱ Süre doldu")}</div>
       ${r.txt&&(!r.ok||r.ty||r.fix)?`<p class="muted">Sizin cevabınız: ${esc(r.txt)}</p>`:""}
-      ${r.txt&&!r.ok?`<button class="sec" data-act="typoSolo">✏️ Yazım hatasıydı, biliyordum</button>`:""}
-      <div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
-      <button class="say" data-act="playW" data-i="${i}">🔊</button>
-      ${detailHTML(i)}
+      ${r.txt&&!r.ok?`<button class="sec" data-act="typoSolo">✏️ Yazım hatasıydı, biliyordum</button>`:""}`;
+    app().innerHTML=top+`<div class="box flash">${head}
+      ${C?`<div class="q" style="font-size:24px">${esc(SENTS[x].en)}</div><div class="a">${esc(SENTS[x].tr)}</div><button class="say" data-act="playCs" data-k="${x}">🔊</button>${sentWordsHTML(x)}`
+         :`<div class="q">${esc(WORDS[x].en)}</div><div class="a">${esc(WORDS[x].tr)}</div><button class="say" data-act="playW" data-i="${x}">🔊</button>${detailHTML(x)}`}
       <button data-act="soloNext">${SO.qi+1>=SO.list.length?"Sonuçları gör":"Sonraki →"}</button></div>`;
     return;
   }
   clearInterval(soloT);
   const c=SO.res.filter(r=>r.ok).length, wrong=SO.res.filter(r=>!r.ok);
   app().innerHTML=`<div class="box" style="text-align:center"><h2>${c} / ${SO.res.length} doğru</h2>
-     <button data-act="solo">Yeni bireysel tur</button><button class="sec" data-act="missed">❌ Bilemediklerim (${missedList().length})</button><button class="link" data-act="home">Ana sayfa</button></div>
-     ${wrong.length?`<div class="box"><h2>Bu turda bilinemeyenler</h2><ul class="list">${wrong.map(r=>`<li><span><b>${esc(WORDS[r.i].en)}</b> — ${esc(WORDS[r.i].tr)}</span><button data-act="playW" data-i="${r.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
+     ${C?`<button data-act="soloC" data-f="${SO.fmt}">Yeni cümle turu</button>`:`<button data-act="solo">Yeni kelime turu</button><button class="sec" data-act="missed">❌ Bilemediklerim (${missedList().length})</button>`}
+     <button class="link" data-act="home">Ana sayfa</button></div>
+     ${wrong.length?`<div class="box"><h2>Bu turda bilinemeyenler</h2><ul class="list">${wrong.map(r=>C
+        ?`<li><span><b>${esc(SENTS[r.x].en)}</b><br><span class="tag">${esc(SENTS[r.x].tr)}</span></span><button data-act="playCs" data-k="${r.x}">🔊</button></li>`
+        :`<li><span><b>${esc(WORDS[r.x].en)}</b> — ${esc(WORDS[r.x].tr)}</span><button data-act="playW" data-i="${r.x}">🔊</button></li>`).join("")}</ul></div>`:""}`;
 }
 function renderMissed(){
   VIEW="missed"; const m=missedList();
   app().innerHTML=`<div class="box"><div class="row" style="align-items:center"><h2>❌ Bilemediklerim (${m.length})</h2><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Geri</button></div>
-    <p class="muted">Bir kelimeyi birkaç gün arayla doğru bildikçe (1 hafta basamağına ulaşınca) listeden çıkar.</p>
+    <p class="muted">Bir kelimeyi birkaç gün arayla doğru bildikçe (1 hafta basamağına ulaşınca) listeden çıkar. Odada "Bilemediklerim" kaynağıyla da çalışabilirsiniz.</p>
     ${m.length?`<button data-act="missedTest">Bunlardan test yap</button>`:`<p>Listeniz boş 🎉</p>`}</div>
     ${m.length?`<div class="box"><ul class="list">${m.map(x=>`<li><span><b>${esc(WORDS[x.i].en)}</b> — ${esc(WORDS[x.i].tr)}<br><span class="tag">${x.m} kez bilinemedi · basamak ${x.lv}/${LEARNED} · sıradaki tekrar: ${whenTxt(x.due)}</span></span><button data-act="playW" data-i="${x.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
 }
 
 /* ================= OLAYLAR ================= */
+const inTiles=()=>VIEW==="room"?R.game&&R.game.mode==="cumle"&&R.game.phase==="q":VIEW==="solo"&&SO&&SO.kind==="c"&&SO.phase==="q";
 const ACT={
   login:doLogin, logout:()=>{LS("kd_user"+SFX,null);ME=null;renderLogin();},
   create:createRoom, join:()=>joinRoom($("#cd").value.trim()), leave:leaveRoom, start:startRound, roomHome, backRoom:()=>{if(MYROOM)enterRoom(MYROOM);},
-  solo:()=>startSolo(false), missed:renderMissed, missedTest:()=>startSolo(true), soloNext,
-  home:()=>{clearInterval(soloT);renderHome();}, sesli:()=>location.href="sesli.html",
-  playW:d=>play(+d.i), typoRoom,
-  typoSolo:()=>{const r=SO.res[SO.res.length-1];if(!r||r.ok)return;fixP(r.i);r.ok=true;r.fix=true;renderSolo();}, playS:d=>play(+d.i,true),
-  det:()=>{showDet=!showDet; if(VIEW==="solo")return renderSolo(); setHold(showDet); lastKey=""; renderRoom(true);},
-  revDet:d=>{OPEN[d.i]=!OPEN[d.i]; lastKey=""; renderRoom(true);}
+  cfg:setCfg, seslOk:()=>seslJudge(true), seslNo:()=>seslJudge(false), seslTimer, nextQ,
+  solo:()=>startSolo(false), missed:renderMissed, missedTest:()=>startSolo(true), soloNext, soloC:d=>startSoloC(d.f),
+  home:()=>{clearInterval(soloT);renderHome();},
+  playW:d=>play(+d.i), playS:d=>play(+d.i,true), playCs:d=>playC(+d.k), typoRoom, typoRoomC:typoRoom,
+  typoSolo:()=>{const r=SO.res[SO.res.length-1];if(!r||r.ok)return;SO.kind==="c"?fixC(r.x):fixP(r.x);r.ok=true;r.fix=true;renderSolo();},
+  det:()=>{showDet=!showDet; setHold(showDet); lastKey=""; renderRoom(true);},
+  revDet:d=>{OPEN[d.i]=!OPEN[d.i]; lastKey=""; renderRoom(true);},
+  tileIn:d=>{if(!inTiles())return;TL.picked.push(+d.j);redrawTiles();},
+  tileOut:d=>{if(!inTiles())return;TL.picked.splice(+d.n,1);redrawTiles();},
+  tileClear:()=>{TL.picked=[];redrawTiles();},
+  sendTiles:()=>{if(!TL.picked.length)return; VIEW==="room"?submitAnswer():soloAnswer(false);}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b.dataset);});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.dataset.form;if(f==="ans")submitAnswer();if(f==="solo")soloAnswer(false);});
