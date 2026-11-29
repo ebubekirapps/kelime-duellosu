@@ -68,6 +68,11 @@ jobs:
                       tasks.append(job(r[0], f"audio/w/{slug(r[0])}.mp3"))
                       if len(r) >= 6 and r[3].strip():
                           tasks.append(job(r[3], f"audio/s/{slug(r[0])}.mp3"))
+                  m = re.search(r"const SRAW = `(.*?)`", html, re.S)
+                  if m:
+                      for l in m.group(1).strip().split("\n"):
+                          c = l.split("|")
+                          tasks.append(job(c[1], f"audio/c/{c[0]}.mp3"))
                   await asyncio.gather(*tasks)
                   open("audio/voice.txt", "w").write(VOICE)
           asyncio.run(main())
@@ -79,4 +84,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add audio
           git commit -m "Ses dosyalari (${{ inputs.mode }})" || echo "degisiklik yok"
+          git pull --rebase origin main
           git push
