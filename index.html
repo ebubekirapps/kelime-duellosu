@@ -70,509 +70,509 @@ ul.list li button{width:auto;padding:6px 12px;font-size:16px;margin:0;background
 </div>
 <script type="module">
 /* ================= VERİ ================= */
-const RAW = `I|ben|zamir|I live in Sakarya.|Sakarya'da yaşıyorum.|Her zaman büyük harfle yazılır, cümlenin neresinde olursa olsun.
-you|sen, siz|zamir|Are you ready?|Hazır mısın?|Hem tekil (sen) hem çoğul (siz) için aynıdır.
-he|o (erkek)|zamir|He is my brother.|O benim erkek kardeşim.|Sadece erkekler için kullanılır.
-she|o (kadın)|zamir|She works in a bank.|O bir bankada çalışıyor.|Sadece kadınlar için kullanılır.
-it|o (nesne, hayvan)|zamir|It is very cold today.|Bugün çok soğuk.|Eşya, hayvan, hava durumu ve saat için kullanılır: It's 5 o'clock.
-we|biz|zamir|We watch Friends every night.|Her gece Friends izliyoruz.|Konuşan kişi dahil bir grubu anlatır.
-they|onlar|zamir|They are at home.|Onlar evde.|Hem insanlar hem eşyalar için çoğul 'onlar'.
-my|benim|iyelik sıfatı|This is my car.|Bu benim arabam.|Hep bir ismin önüne gelir: my phone, my wife.
-your|senin, sizin|iyelik sıfatı|Is this your bag?|Bu senin çantan mı?|you're (you are) ile karıştırmayın.
-this|bu|işaret sıfatı/zamiri|This tea is lovely.|Bu çay çok güzel.|Yakındaki şey için; çoğulu these.
-that|şu, o|işaret sıfatı/zamiri|Who is that man?|Şu adam kim?|Uzaktaki şey için; çoğulu those. Bağlaç olarak 'ki' anlamı da var.
-here|burada, buraya|zarf|Come here, please.|Buraya gel lütfen.|Here you are: Buyurun (bir şey verirken).
-there|orada, oraya|zarf|There is a cat in the garden.|Bahçede bir kedi var.|There is / There are: '... var' demenin kalıbı.
-what|ne|soru zamiri|What is your name?|Adın ne?|What time...? = Saat kaçta...?
-who|kim|soru zamiri|Who is at the door?|Kapıdaki kim?|Kişiler için soru sorar.
-where|nerede, nereye|soru zarfı|Where do you live?|Nerede yaşıyorsun?|Yer sorar: nerede / nereye.
-when|ne zaman|soru zarfı|When does the film start?|Film ne zaman başlıyor?|Bağlaç olarak '-dığında' anlamı da var.
-why|neden, niçin|soru zarfı|Why are you late?|Neden geç kaldın?|Cevabı genelde because ile başlar.
-how|nasıl|soru zarfı|How are you?|Nasılsın?|How much = ne kadar (fiyat), How many = kaç tane.
-yes|evet|ünlem|Yes, I understand.|Evet, anlıyorum.|Günlük konuşmada yeah da çok kullanılır.
-no|hayır, yok|ünlem/sıfat|No, thank you.|Hayır, teşekkürler.|I have no money: hiç param yok.
-not|değil|zarf|I am not tired.|Yorgun değilim.|Kısaltmaları: isn't, don't, can't.
-and|ve|bağlaç|Tea and biscuits, please.|Çay ve bisküvi lütfen.|İki şeyi birbirine bağlar.
-but|ama, fakat|bağlaç|It is cheap but good.|Ucuz ama iyi.|Zıt fikirleri bağlar.
-or|veya, ya da|bağlaç|Tea or coffee?|Çay mı kahve mi?|Sorularda seçenek sunar.
-because|çünkü|bağlaç|I am happy because it is Friday.|Mutluyum çünkü bugün cuma.|Konuşmada kısaca 'cause diye söylenir.
-if|eğer|bağlaç|If it rains, we stay home.|Yağmur yağarsa evde kalırız.|Şart cümleleri kurar: -se/-sa.
-with|ile, birlikte|edat|I live with my wife.|Eşimle yaşıyorum.|Biriyle birlikte ya da bir araçla: with a pen.
-for|için|edat|This gift is for you.|Bu hediye senin için.|Süre için de: for two hours = iki saattir/iki saat boyunca.
-from|-den, -dan|edat|I am from Turkey.|Türkiye'denim.|Nereli olduğunu söylerken kullanılır.
-about|hakkında|edat|The film is about a family.|Film bir aile hakkında.|Yaklaşık anlamı da var: about ten people.
-all|hepsi, bütün|belirleyici|All my friends are here.|Bütün arkadaşlarım burada.|All day = bütün gün.
-some|biraz, bazı|belirleyici|I need some water.|Biraz suya ihtiyacım var.|Olumlu cümlelerde; soru ve olumsuzda genelde any.
-many|çok (sayılabilen)|belirleyici|How many children do you have?|Kaç çocuğun var?|Sayılabilen isimlerle: many books.
-more|daha, daha fazla|belirleyici/zarf|Can I have more tea?|Biraz daha çay alabilir miyim?|more beautiful = daha güzel (uzun sıfatlarda).
-very|çok|zarf|It is very hot.|Çok sıcak.|Sıfatın önüne gelir; fiille kullanılmaz (very love yanlış).
-good|iyi|sıfat|This is a good book.|Bu iyi bir kitap.|Good morning = Günaydın. Zarf hali well.
-bad|kötü|sıfat|The weather is bad today.|Bugün hava kötü.|Not bad = Fena değil.
-big|büyük|sıfat|They have a big house.|Büyük bir evleri var.|Boyut için; önemli anlamında big day.
-small|küçük|sıfat|I want a small coffee.|Küçük bir kahve istiyorum.|little daha sevimli/duygusal bir 'küçük'tür.
-new|yeni|sıfat|I have a new phone.|Yeni bir telefonum var.|Happy New Year = Mutlu yıllar.
-old|eski, yaşlı|sıfat|My car is old.|Arabam eski.|Yaş sorarken: How old are you?
-man|adam, erkek|isim|That man is a doctor.|O adam bir doktor.|Çoğulu düzensiz: men.
-woman|kadın|isim|The woman is very kind.|Kadın çok nazik.|Çoğulu: women (vimin diye okunur).
-child|çocuk|isim|The child is sleeping.|Çocuk uyuyor.|Çoğulu düzensiz: children.
-people|insanlar|isim|Many people live here.|Burada çok insan yaşıyor.|Zaten çoğuldur: people are.
-friend|arkadaş|isim|She is my best friend.|O benim en iyi arkadaşım.|make friends = arkadaş edinmek.
-family|aile|isim|My family is in Sakarya.|Ailem Sakarya'da.|İngiliz İngilizcesinde 'my family are' de denir.
-mum|anne|isim|I call my mum every day.|Annemi her gün ararım.|İngiliz İngilizcesi; Amerikan'da mom.
-dad|baba|isim|My dad likes football.|Babam futbolu sever.|father'ın günlük, samimi hali.
-day|gün|isim|Have a nice day!|İyi günler!|every day = her gün.
-night|gece|isim|Good night!|İyi geceler!|at night = geceleyin.
-time|zaman, saat, kez|isim|What time is it?|Saat kaç?|Kez anlamı: three times = üç kez.
-year|yıl|isim|I started work last year.|Geçen yıl işe başladım.|Yaş söylerken: 30 years old.
-today|bugün|zarf|I am busy today.|Bugün meşgulüm.|Cümlenin başında ya da sonunda olur.
-tomorrow|yarın|zarf|See you tomorrow!|Yarın görüşürüz!|tomorrow morning = yarın sabah.
-yesterday|dün|zarf|I was ill yesterday.|Dün hastaydım.|Geçmiş zamanla kullanılır.
-now|şimdi|zarf|I am at home now.|Şimdi evdeyim.|right now = hemen şimdi.
-home|ev, yuva|isim/zarf|I am going home.|Eve gidiyorum.|go home derken 'to' kullanılmaz.
-house|ev (bina)|isim|Their house has a garden.|Evlerinin bahçesi var.|Bina olarak ev; home ise yuva hissi verir.
-water|su|isim|Can I have some water?|Biraz su alabilir miyim?|Sayılamaz: a water değil, a glass of water.
-food|yemek, yiyecek|isim|Turkish food is delicious.|Türk yemekleri çok lezzetli.|Genel olarak yiyecek; tek bir yemek için dish.
-be|olmak|fiil|I am happy. She is a teacher.|Mutluyum. O bir öğretmen.|Halleri: am/is/are, was/were, been. En önemli fiil.
-have|sahip olmak|fiil|I have two children.|İki çocuğum var.|have breakfast = kahvaltı yapmak. Geçmişi: had.
-do|yapmak|fiil|What do you do?|Ne iş yapıyorsun?|Soru ve olumsuzda yardımcı fiil: Do you...? I don't...
-go|gitmek|fiil|We go to work by car.|İşe arabayla gideriz.|Geçmişi: went. go shopping = alışverişe gitmek.
-come|gelmek|fiil|Come with me.|Benimle gel.|Geçmişi: came. Come in! = Gir!
-get|almak, elde etmek|fiil|I get up at seven.|Yedide kalkarım.|Çok anlamlı: get up (kalkmak), get home (eve varmak), get tired (yorulmak).
-make|yapmak, üretmek|fiil|I make tea every morning.|Her sabah çay yaparım.|Üretmek için make, iş/eylem için do: make a cake, do homework.
-say|söylemek, demek|fiil|What did you say?|Ne dedin?|Söylenen sözü aktarır; kişiye söylemek için tell: tell me.
-know|bilmek, tanımak|fiil|I know her.|Onu tanıyorum.|k okunmaz: 'nou'. I don't know = bilmiyorum.
-think|düşünmek|fiil|I think it is a good idea.|Bence iyi bir fikir.|I think = bence, sanırım.
-see|görmek|fiil|I can see the sea.|Denizi görebiliyorum.|See you! = Görüşürüz. Geçmişi: saw.
-look|bakmak|fiil|Look at this photo!|Şu fotoğrafa bak!|look at = bakmak; look for = aramak.
-want|istemek|fiil|I want a coffee.|Bir kahve istiyorum.|Kibar hali: I would like.
-like|sevmek, hoşlanmak|fiil|I like this song.|Bu şarkıyı seviyorum.|Gibi anlamı da var: like a child = çocuk gibi.
-love|sevmek, aşk|fiil/isim|I love my family.|Ailemi seviyorum.|like'tan daha güçlü bir sevgi.
-give|vermek|fiil|Give me the key, please.|Anahtarı bana ver lütfen.|Geçmişi: gave.
-take|almak, götürmek|fiil|Take an umbrella.|Şemsiye al.|take a photo = fotoğraf çekmek; take a bus = otobüse binmek.
-need|ihtiyaç duymak|fiil|I need help.|Yardıma ihtiyacım var.|need to + fiil = -mesi gerekmek.
-eat|yemek yemek|fiil|We eat dinner at eight.|Akşam yemeğini sekizde yeriz.|Geçmişi: ate.
-drink|içmek, içecek|fiil/isim|Do you want a drink?|Bir şey içmek ister misin?|Geçmişi: drank.
-can|-ebilmek|yardımcı fiil|I can swim.|Yüzebilirim.|Olumsuzu: can't (İngiliz aksanında 'kaant').
-will|-ecek (gelecek zaman)|yardımcı fiil|I will call you later.|Seni sonra arayacağım.|Kısaltması: I'll.
-thank you|teşekkür ederim|kalıp|Thank you for the tea.|Çay için teşekkür ederim.|Daha samimi: thanks, cheers (İngiltere).
-please|lütfen|zarf|Two teas, please.|İki çay lütfen.|Rica ederken cümlenin sonuna eklenir.
-sorry|özür dilerim, üzgünüm|sıfat/ünlem|Sorry, I am late.|Kusura bakma, geç kaldım.|Duyamadığında: Sorry? = Efendim?
-hello|merhaba|ünlem|Hello, how are you?|Merhaba, nasılsın?|Samimi hali: hi.
-okay|tamam|ünlem/sıfat|Okay, let's go.|Tamam, hadi gidelim.|OK diye de yazılır. Are you okay? = İyi misin?
-really|gerçekten|zarf|Really? I don't believe it!|Gerçekten mi? İnanamıyorum!|Vurgu için: really good = çok iyi.
-also|ayrıca, de/da|zarf|I also like tea.|Ben de çay severim.|Genelde fiilin önüne gelir.
-just|sadece, az önce|zarf|I just want to sleep.|Sadece uyumak istiyorum.|Az önce anlamı: I have just eaten.
-again|tekrar, yine|zarf|Can you say that again?|Bunu tekrar söyler misin?|Cümlenin sonuna gelir.
-always|her zaman|zarf|I always drink tea in the morning.|Sabahları hep çay içerim.|Fiilin önüne gelir.
-never|asla, hiç|zarf|I never eat fast food.|Asla fast food yemem.|Zaten olumsuzdur, not ile kullanılmaz.
-one|bir|sayı|I have one brother.|Bir erkek kardeşim var.|Zamir olarak: this one = bu (olan).
-two|iki|sayı|Two coffees, please.|İki kahve lütfen.|too ve to ile aynı okunur.
-three|üç|sayı|We have three cats.|Üç kedimiz var.|th sesi: dil dişlerin arasında.
-four|dört|sayı|The meeting is at four.|Toplantı saat dörtte.|for ile aynı okunur.
-five|beş|sayı|I work five days a week.|Haftada beş gün çalışırım.|fifth = beşinci.
-ten|on|sayı|It costs ten pounds.|On pound tutuyor.|tenth = onuncu.
-hundred|yüz (sayı)|sayı|There are a hundred people here.|Burada yüz kişi var.|a hundred ya da one hundred denir.
-first|ilk, birinci|sıfat/zarf|This is my first time in London.|Londra'ya ilk gelişim.|at first = ilk başta.
-last|son, geçen|sıfat|I saw him last week.|Onu geçen hafta gördüm.|the last = sonuncu; last night = dün gece.
-next|sonraki, gelecek|sıfat|See you next week.|Haftaya görüşürüz.|next to = yanında.
-other|diğer, başka|sıfat|The other shop is cheaper.|Diğer dükkan daha ucuz.|another = bir başka (tekil).
-same|aynı|sıfat|We have the same phone.|Aynı telefona sahibiz.|Hep the ile kullanılır: the same.
-different|farklı|sıfat|London is different from Istanbul.|Londra İstanbul'dan farklı.|different from = -den farklı.
-right|doğru, sağ|sıfat|You are right.|Haklısın.|Sağ yön anlamı da var: turn right.
-wrong|yanlış|sıfat|Sorry, wrong number.|Pardon, yanlış numara.|What's wrong? = Ne oldu, sorun ne?
-left|sol|sıfat/isim|Turn left at the bank.|Bankadan sola dön.|leave fiilinin geçmişi de left'tir.
-long|uzun|sıfat|It was a long day.|Uzun bir gündü.|How long? = Ne kadar süre?
-short|kısa|sıfat|She has short hair.|Kısa saçları var.|Boy için de: He is short.
-high|yüksek|sıfat|The prices are very high.|Fiyatlar çok yüksek.|İnsan boyu için tall kullanılır, high değil.
-low|alçak, düşük|sıfat|The water is low.|Su seviyesi düşük.|low price = düşük fiyat.
-great|harika, büyük|sıfat|That's a great idea!|Harika bir fikir!|Günlük konuşmada 'süper' anlamında çok kullanılır.
-little|küçük, biraz|sıfat|We have a little house.|Küçük bir evimiz var.|a little = biraz: a little sugar.
-young|genç|sıfat|My brother is very young.|Kardeşim çok genç.|Zıttı old.
-happy|mutlu|sıfat|I am very happy today.|Bugün çok mutluyum.|Happy birthday! = İyi ki doğdun!
-sad|üzgün|sıfat|Why are you sad?|Neden üzgünsün?|Zıttı happy.
-nice|hoş, güzel|sıfat|Nice to meet you.|Tanıştığımıza memnun oldum.|Hoş, güzel, nazik — çok geniş kullanımlı.
-beautiful|güzel|sıfat|What a beautiful day!|Ne güzel bir gün!|Daha güçlü 'güzel'; erkekler için handsome.
-easy|kolay|sıfat|This game is easy.|Bu oyun kolay.|Take it easy = Kafana takma, sakin ol.
-hard|zor, sert|sıfat/zarf|English is not hard.|İngilizce zor değil.|work hard = çok çalışmak.
-important|önemli|sıfat|Family is very important.|Aile çok önemli.|Vurgu ortada: im-POR-tant.
-real|gerçek|sıfat|Is this a real diamond?|Bu gerçek bir elmas mı?|Zarf hali really.
-sure|emin|sıfat|Are you sure?|Emin misin?|Sure! = Tabii ki!
-free|özgür, ücretsiz|sıfat|The museum is free.|Müze ücretsiz.|Boş anlamı: Are you free tonight? = Bu akşam boş musun?
-hot|sıcak|sıfat|The tea is very hot.|Çay çok sıcak.|Acı (yemek) anlamı da var: hot sauce.
-cold|soğuk|sıfat|It is cold outside.|Dışarısı soğuk.|Nezle: I have a cold.
-work|çalışmak, iş|fiil/isim|I work in an office.|Bir ofiste çalışırım.|İsim olarak sayılamaz: a work değil, a job.
-tell|anlatmak, söylemek|fiil|Tell me a story.|Bana bir hikaye anlat.|Kişiyle kullanılır: tell me / tell her. Geçmişi told.
-ask|sormak|fiil|Can I ask a question?|Bir soru sorabilir miyim?|ask for = istemek: ask for help.
-try|denemek|fiil|Try this cake.|Bu kekten bir dene.|try on = (kıyafeti) denemek.
-call|aramak, çağırmak|fiil|I will call you tonight.|Bu akşam seni ararım.|Ad için: They call him Joe.
-feel|hissetmek|fiil|I feel tired.|Yorgun hissediyorum.|How do you feel? = Nasıl hissediyorsun? Geçmişi felt.
-leave|ayrılmak, bırakmak|fiil|I leave home at eight.|Sekizde evden çıkarım.|Geçmişi left. Leave me alone = Beni rahat bırak.
-put|koymak|fiil|Put your bag on the table.|Çantanı masaya koy.|Üç hali de aynı: put-put-put.
-mean|anlamına gelmek, kastetmek|fiil|What does this word mean?|Bu kelime ne anlama geliyor?|I mean... = Yani... (konuşmada çok sık).
-keep|tutmak, saklamak|fiil|Keep the change.|Para üstü kalsın.|keep going = devam et.
-let|izin vermek|fiil|Let me help you.|Sana yardım edeyim.|Let's go = Hadi gidelim.
-help|yardım etmek, yardım|fiil/isim|Can you help me?|Bana yardım edebilir misin?|Help! = İmdat!
-talk|konuşmak|fiil|We need to talk.|Konuşmamız lazım.|talk to someone = biriyle konuşmak.
-start|başlamak|fiil|The film starts at nine.|Film dokuzda başlıyor.|begin ile aynı anlamda, daha günlük.
-show|göstermek, gösteri|fiil/isim|Show me your photos.|Bana fotoğraflarını göster.|TV show = televizyon programı.
-hear|duymak|fiil|I can't hear you.|Seni duyamıyorum.|listen dikkatle dinlemek, hear duymak. Geçmişi heard.
-play|oynamak, çalmak|fiil|The children play in the garden.|Çocuklar bahçede oynar.|Enstrüman: play the guitar = gitar çalmak.
-run|koşmak|fiil|I run every morning.|Her sabah koşarım.|Yönetmek anlamı: run a business. Geçmişi ran.
-live|yaşamak, oturmak|fiil|Where do you live?|Nerede yaşıyorsun?|Sıfat olarak (layv): live music = canlı müzik.
-bring|getirmek|fiil|Bring your wife to dinner.|Eşini yemeğe getir.|Geçmişi brought.
-write|yazmak|fiil|Write your name here.|Adını buraya yaz.|w okunmaz: 'rayt'. Geçmişi wrote.
-read|okumak|fiil|I read before bed.|Yatmadan önce okurum.|Geçmişi de read yazılır ama 'red' okunur.
-sit|oturmak|fiil|Please sit down.|Lütfen oturun.|Geçmişi sat.
-stand|ayakta durmak|fiil|Stand up, please.|Ayağa kalk lütfen.|I can't stand it = Buna dayanamıyorum.
-meet|tanışmak, buluşmak|fiil|Nice to meet you.|Tanıştığıma memnun oldum.|Geçmişi met. İlk tanışma ya da buluşma için.
-pay|ödemek|fiil|Can I pay by card?|Kartla ödeyebilir miyim?|pay for = -in parasını ödemek. Geçmişi paid.
-learn|öğrenmek|fiil|We learn English together.|Birlikte İngilizce öğreniyoruz.|Öğretmek için teach kullanılır.
-understand|anlamak|fiil|I don't understand.|Anlamıyorum.|Geçmişi understood.
-watch|izlemek, kol saati|fiil|We watch TV at night.|Geceleri televizyon izleriz.|Kol saati anlamı da var.
-listen|dinlemek|fiil|Listen to me!|Beni dinle!|Hep to ile: listen to music.
-speak|konuşmak|fiil|Do you speak English?|İngilizce konuşuyor musun?|Dil konuşmak için speak, sohbet için talk.
-open|açmak, açık|fiil/sıfat|Open the window, please.|Pencereyi aç lütfen.|The shop is open = Dükkan açık.
-close|kapatmak, yakın|fiil|Close the door.|Kapıyı kapat.|Sıfat olarak (klous) yakın: close friend.
-buy|satın almak|fiil|I want to buy a new car.|Yeni bir araba almak istiyorum.|Geçmişi bought.
-sell|satmak|fiil|They sell fresh bread.|Taze ekmek satıyorlar.|Geçmişi sold.
-wait|beklemek|fiil|Wait for me!|Beni bekle!|wait for = -i beklemek.
-stop|durmak, durdurmak|fiil|Stop the car!|Arabayı durdur!|bus stop = otobüs durağı.
-walk|yürümek|fiil|I walk to work.|İşe yürüyerek giderim.|l okunmaz: 'wook'. go for a walk = yürüyüşe çıkmak.
-sleep|uyumak|fiil|I sleep eight hours.|Sekiz saat uyurum.|Geçmişi slept. go to sleep = uyumaya gitmek.
-wake up|uyanmak|öbek fiil|I wake up at seven.|Yedide uyanırım.|Geçmişi woke up. get up = yataktan kalkmak.
-remember|hatırlamak|fiil|I remember your face.|Yüzünü hatırlıyorum.|Hatırlatmak için remind.
-forget|unutmak|fiil|Don't forget your keys!|Anahtarlarını unutma!|Geçmişi forgot.
-find|bulmak|fiil|I can't find my phone.|Telefonumu bulamıyorum.|Geçmişi found.
-lose|kaybetmek|fiil|I always lose my keys.|Anahtarlarımı hep kaybederim.|Geçmişi lost. Maçı kaybetmek için de.
-win|kazanmak|fiil|Who will win?|Kim kazanacak?|Geçmişi won. Para kazanmak için earn.
-send|göndermek|fiil|Send me a message.|Bana bir mesaj gönder.|Geçmişi sent.
-use|kullanmak|fiil/isim|Can I use your phone?|Telefonunu kullanabilir miyim?|İsimken 'yus', fiilken 'yuz' okunur.
-change|değiştirmek, değişim|fiil/isim|I want to change my job.|İşimi değiştirmek istiyorum.|Para üstü anlamı da var: keep the change.
-turn|dönmek, sıra|fiil/isim|Turn left. It's your turn.|Sola dön. Sıra sende.|turn on/off = açmak/kapatmak (cihaz).
-happen|olmak, meydana gelmek|fiil|What happened?|Ne oldu?|Kendiliğinden olan olaylar için.
-believe|inanmak|fiil|I believe you.|Sana inanıyorum.|believe in = -e inanmak (Allah'a, kendine).
-hope|ummak, umut|fiil/isim|I hope you are well.|Umarım iyisindir.|Mesaj ve e-postalarda çok yaygın.
-cook|yemek pişirmek|fiil|My wife cooks very well.|Eşim çok iyi yemek yapar.|cooker = ocak; cook = aşçı.
-wash|yıkamak|fiil|Wash your hands.|Ellerini yıka.|wash up = bulaşık yıkamak (İngiltere).
-clean|temizlemek, temiz|fiil/sıfat|I clean the house on Sunday.|Pazar günü evi temizlerim.|Sıfat: The kitchen is clean.
-name|isim, ad|isim|My name is Ali.|Benim adım Ali.|first name = ad, surname = soyad.
-thing|şey|isim|I have many things to do.|Yapacak çok şeyim var.|th sesi: dil dişlerin arasında.
-way|yol, yöntem|isim|This is the way to the station.|İstasyonun yolu bu.|Yöntem: the best way to learn.
-place|yer|isim|This is a nice place.|Burası güzel bir yer.|my place = benim evim (günlük dil).
-world|dünya|isim|It is the best city in the world.|Dünyanın en iyi şehri.|Telaffuzu zordur: 'wörld'.
-life|hayat|isim|Life is beautiful.|Hayat güzel.|Çoğulu lives.
-hand|el|isim|Give me your hand.|Elini ver.|on the other hand = diğer yandan.
-eye|göz|isim|She has blue eyes.|Mavi gözleri var.|'ay' diye okunur, I ile aynı.
-head|baş, kafa|isim|My head hurts.|Başım ağrıyor.|head office = merkez ofis.
-face|yüz|isim|Wash your face.|Yüzünü yıka.|Fiil olarak yüzleşmek: face the problem.
-room|oda|isim|This room is very big.|Bu oda çok büyük.|living room = oturma odası.
-door|kapı|isim|Close the door, please.|Kapıyı kapat lütfen.|next door = yan kapı, komşu.
-car|araba|isim|I drive my car to work.|İşe arabamla giderim.|by car = arabayla.
-money|para|isim|I don't have much money.|Çok param yok.|Sayılamaz: much money, a money değil.
-book|kitap|isim|This book is interesting.|Bu kitap ilginç.|Fiil: book a table = masa ayırtmak.
-phone|telefon|isim|My phone is dead.|Telefonumun şarjı bitti.|mobile phone (İngiltere) = cep telefonu.
-school|okul|isim|My son goes to school.|Oğlum okula gidiyor.|go to school derken the kullanılmaz.
-job|iş, meslek|isim|I have a new job.|Yeni bir işim var.|Sayılabilir: a job. work ise sayılamaz.
-city|şehir|isim|London is a big city.|Londra büyük bir şehir.|Çoğulu cities.
-country|ülke|isim|Turkey is a beautiful country.|Türkiye güzel bir ülke.|the country = kırsal kesim.
-street|sokak|isim|I live on this street.|Bu sokakta oturuyorum.|on the street denir.
-shop|dükkan, mağaza|isim|The shop opens at nine.|Dükkan dokuzda açılır.|Fiil: go shopping = alışverişe gitmek.
-market|pazar, piyasa|isim|We buy fruit at the market.|Meyveyi pazardan alırız.|stock market = borsa.
-office|ofis|isim|I work in an office.|Bir ofiste çalışırım.|post office = postane.
-hospital|hastane|isim|She is in hospital.|O hastanede.|İngiltere'de 'in hospital' denir, the olmadan.
-doctor|doktor|isim|I need to see a doctor.|Doktora görünmem lazım.|Kısaltması Dr.
-teacher|öğretmen|isim|Our teacher is very nice.|Öğretmenimiz çok iyi.|teach + er = öğreten kişi.
-student|öğrenci|isim|I am a student.|Ben bir öğrenciyim.|Stajyer için trainee ya da intern denir.
-boy|erkek çocuk|isim|The boy is playing football.|Erkek çocuk futbol oynuyor.|Çoğulu boys.
-girl|kız|isim|The girl has a red bag.|Kızın kırmızı bir çantası var.|Zıttı boy.
-baby|bebek|isim|The baby is sleeping.|Bebek uyuyor.|Sevgiliye hitap olarak da kullanılır.
-brother|erkek kardeş, abi|isim|I have one brother.|Bir erkek kardeşim var.|older brother = abi, younger brother = küçük erkek kardeş.
-sister|kız kardeş, abla|isim|My sister lives in London.|Kız kardeşim Londra'da yaşıyor.|older sister = abla.
-son|oğul|isim|Our son is five.|Oğlumuz beş yaşında.|sun (güneş) ile aynı okunur.
-daughter|kız evlat|isim|They have a daughter.|Bir kızları var.|gh okunmaz: 'dootır'.
-husband|koca, eş|isim|Her husband is a teacher.|Kocası öğretmen.|Kadının eşi.
-wife|karı, eş|isim|My wife loves tea.|Eşim çayı çok sever.|Erkeğin eşi. Çoğulu wives.
-parent|ebeveyn|isim|My parents live in Sakarya.|Annem babam Sakarya'da yaşıyor.|Genelde çoğul kullanılır: parents.
-morning|sabah|isim|Good morning!|Günaydın!|in the morning = sabahleyin.
-afternoon|öğleden sonra|isim|See you this afternoon.|Öğleden sonra görüşürüz.|Good afternoon = Tünaydın, iyi günler.
-evening|akşam|isim|Good evening!|İyi akşamlar!|in the evening = akşamleyin.
-week|hafta|isim|I work five days a week.|Haftada beş gün çalışırım.|weekly = haftalık.
-month|ay|isim|I get paid every month.|Her ay maaş alırım.|monthly = aylık.
-hour|saat (süre)|isim|The film is two hours long.|Film iki saat sürüyor.|h okunmaz: 'auır'. an hour denir.
-minute|dakika|isim|Wait a minute!|Bir dakika bekle!|Just a minute = Bir saniye.
-weekend|hafta sonu|isim|What are you doing at the weekend?|Hafta sonu ne yapıyorsun?|İngiltere'de at the weekend denir.
-holiday|tatil|isim|We are going on holiday.|Tatile gidiyoruz.|İngiliz İngilizcesi; Amerika'da vacation.
-birthday|doğum günü|isim|Happy birthday!|İyi ki doğdun!|birthday party = doğum günü partisi.
-breakfast|kahvaltı|isim|I have breakfast at seven.|Yedide kahvaltı yaparım.|have breakfast denir, eat de olur.
-lunch|öğle yemeği|isim|Let's have lunch together.|Birlikte öğle yemeği yiyelim.|lunch break = öğle arası.
-dinner|akşam yemeği|isim|Dinner is ready!|Akşam yemeği hazır!|İngiltere'de bazı bölgelerde tea da denir.
-tea|çay|isim|Would you like a cup of tea?|Bir fincan çay ister misin?|İngilizler sütlü içer: tea with milk.
-coffee|kahve|isim|A black coffee, please.|Sade bir kahve lütfen.|black coffee = sütsüz kahve.
-milk|süt|isim|I drink milk every day.|Her gün süt içerim.|Sayılamaz: some milk.
-bread|ekmek|isim|We need some bread.|Biraz ekmeğe ihtiyacımız var.|Sayılamaz: a loaf of bread = bir somun.
-egg|yumurta|isim|I eat two eggs for breakfast.|Kahvaltıda iki yumurta yerim.|boiled egg = haşlanmış yumurta.
-meat|et|isim|I don't eat much meat.|Çok et yemem.|meet (tanışmak) ile aynı okunur.
-chicken|tavuk|isim|Chicken and rice, please.|Tavuk ve pilav lütfen.|Hem hayvan hem yemek.
-fish|balık|isim|We eat fish on Fridays.|Cuma günleri balık yeriz.|Çoğulu genelde yine fish. fish and chips = İngiliz klasiği.
-fruit|meyve|isim|Fruit is good for you.|Meyve sağlığa iyi gelir.|Genelde sayılamaz: some fruit.
-apple|elma|isim|An apple a day keeps the doctor away.|Günde bir elma doktoru uzak tutar.|an apple: sesli harfle başladığı için an.
-sugar|şeker|isim|No sugar, thanks.|Şekersiz, teşekkürler.|'şugır' diye okunur.
-salt|tuz|isim|Pass the salt, please.|Tuzu uzatır mısın?|Sayılamaz.
-table|masa|isim|Dinner is on the table.|Yemek masada.|book a table = masa ayırtmak.
-chair|sandalye|isim|Sit on this chair.|Bu sandalyeye otur.|armchair = koltuk.
-bed|yatak|isim|I go to bed at eleven.|On birde yatarım.|go to bed = yatmak.
-window|pencere|isim|Open the window.|Pencereyi aç.|shop window = vitrin.
-kitchen|mutfak|isim|Mum is in the kitchen.|Annem mutfakta.|kitchen table = mutfak masası.
-bathroom|banyo|isim|Where is the bathroom?|Banyo nerede?|İngiltere'de tuvalet için toilet de denir.
-garden|bahçe|isim|We have a small garden.|Küçük bir bahçemiz var.|Amerika'da yard.
-flat|daire (ev), düz|isim/sıfat|We live in a flat.|Bir dairede oturuyoruz.|İngiliz İngilizcesi; Amerika'da apartment.
-bus|otobüs|isim|I take the bus to work.|İşe otobüsle giderim.|by bus = otobüsle.
-train|tren|isim|The train is late.|Tren gecikti.|Fiil olarak antrenman yapmak.
-road|yol|isim|This road is very busy.|Bu yol çok kalabalık.|street şehir içi sokak, road genel yol.
-shoe|ayakkabı|isim|These shoes are new.|Bu ayakkabılar yeni.|Genelde çoğul: a pair of shoes.
-clothes|kıyafetler|isim|I need new clothes.|Yeni kıyafetlere ihtiyacım var.|Hep çoğuldur. Okunuşu 'klouz'.
-bag|çanta|isim|My bag is heavy.|Çantam ağır.|handbag = el çantası.
-key|anahtar|isim|Where are my keys?|Anahtarlarım nerede?|key point = kilit nokta.
-box|kutu|isim|Put it in the box.|Onu kutuya koy.|Çoğulu boxes.
-picture|resim, fotoğraf|isim|Take a picture of us.|Bizim bir fotoğrafımızı çek.|take a picture = fotoğraf çekmek.
-music|müzik|isim|I love Turkish music.|Türk müziğini severim.|Sayılamaz.
-song|şarkı|isim|This is my favourite song.|Bu benim en sevdiğim şarkı.|sing a song = şarkı söylemek.
-film|film|isim|Let's watch a film.|Hadi bir film izleyelim.|İngiliz İngilizcesi; Amerika'da movie.
-game|oyun|isim|Let's play a game.|Hadi bir oyun oynayalım.|Maç anlamı da var: a football game.
-story|hikaye|isim|Tell me a story.|Bana bir hikaye anlat.|Kat anlamı (storey) farklı yazılır.
-news|haberler|isim|I watch the news every night.|Her akşam haberleri izlerim.|Tekildir: The news is good.
-question|soru|isim|Can I ask a question?|Bir soru sorabilir miyim?|ask a question denir.
-answer|cevap, cevaplamak|isim/fiil|What is the answer?|Cevap ne?|w okunmaz: 'aansır'.
-problem|sorun|isim|No problem!|Sorun değil!|Teşekküre cevap olarak da kullanılır.
-idea|fikir|isim|That's a good idea.|Bu iyi bir fikir.|I have no idea = Hiç bilmiyorum.
-word|kelime|isim|What does this word mean?|Bu kelime ne demek?|in other words = başka bir deyişle.
-language|dil (lisan)|isim|English is a useful language.|İngilizce faydalı bir dil.|body language = beden dili.
-English|İngilizce, İngiliz|isim/sıfat|We are learning English.|İngilizce öğreniyoruz.|Hep büyük harfle yazılır.
-letter|mektup, harf|isim|I got a letter today.|Bugün bir mektup aldım.|Harf anlamı: the letter A.
-number|sayı, numara|isim|What's your phone number?|Telefon numaran ne?|a number of = birçok.
-colour|renk|isim|What colour is your car?|Araban ne renk?|İngiliz yazımı; Amerika'da color.
-red|kırmızı|sıfat|She has a red coat.|Kırmızı bir paltosu var.|read'in geçmiş haliyle aynı okunur.
-blue|mavi|sıfat|The sky is blue.|Gökyüzü mavi.|feel blue = hüzünlü hissetmek.
-green|yeşil|sıfat|I like green tea.|Yeşil çayı severim.|Çevreci anlamı da var.
-black|siyah|sıfat|He has a black car.|Siyah bir arabası var.|black coffee = sade kahve.
-white|beyaz|sıfat|I want white bread.|Beyaz ekmek istiyorum.|white coffee = sütlü kahve (İngiltere).
-yellow|sarı|sıfat|The taxi is yellow.|Taksi sarı.|Renk isimleri isim önüne gelir.
-dog|köpek|isim|Our dog is very friendly.|Köpeğimiz çok dost canlısı.|walk the dog = köpeği gezdirmek.
-cat|kedi|isim|The cat is sleeping.|Kedi uyuyor.|kitten = yavru kedi.
-tree|ağaç|isim|There is a big tree in the garden.|Bahçede büyük bir ağaç var.|three (üç) ile karıştırmayın.
-flower|çiçek|isim|These flowers are for you.|Bu çiçekler senin için.|flour (un) ile aynı okunur.
-sun|güneş|isim|The sun is hot today.|Bugün güneş yakıyor.|sunny = güneşli.
-rain|yağmur|isim/fiil|It is raining again.|Yine yağmur yağıyor.|İngiltere'de çok duyacağınız bir kelime!
-weather|hava (durumu)|isim|What's the weather like?|Hava nasıl?|İngilizlerin en sevdiği sohbet konusu.
-sea|deniz|isim|We swim in the sea.|Denizde yüzeriz.|see (görmek) ile aynı okunur.
-body|vücut|isim|Exercise is good for your body.|Spor vücuda iyi gelir.|nobody = hiç kimse.
-heart|kalp|isim|He has a good heart.|İyi kalpli biri.|by heart = ezbere.
-hair|saç|isim|She has long hair.|Uzun saçları var.|Sayılamaz: her hair is long.
-foot|ayak|isim|My foot hurts.|Ayağım ağrıyor.|Çoğulu düzensiz: feet. on foot = yürüyerek.
-arm|kol|isim|He broke his arm.|Kolunu kırdı.|armchair = koltuk.
-leg|bacak|isim|My legs are tired.|Bacaklarım yoruldu.|Bacak; ayak ise foot.
-mouth|ağız|isim|Open your mouth.|Ağzını aç.|th sesi sonda: 'mauth'.
-become|olmak, haline gelmek|fiil|She wants to become a doctor.|Doktor olmak istiyor.|Geçmişi became. Bir şeye dönüşmeyi anlatır.
-begin|başlamak|fiil|The lesson begins at ten.|Ders onda başlıyor.|Geçmişi began. start'ın biraz daha resmi hali.
-seem|gibi görünmek|fiil|You seem tired.|Yorgun görünüyorsun.|It seems = Görünüşe göre.
-grow|büyümek, yetiştirmek|fiil|Children grow fast.|Çocuklar hızlı büyür.|Geçmişi grew. grow up = büyümek, yetişmek.
-move|hareket etmek, taşınmak|fiil|We moved to a new house.|Yeni bir eve taşındık.|Don't move! = Kıpırdama!
-follow|takip etmek|fiil|Follow me, please.|Beni takip edin lütfen.|Sosyal medyada takip etmek için de.
-lead|liderlik etmek, yol açmak|fiil|She leads a big team.|Büyük bir ekibi yönetiyor.|Geçmişi led. leader = lider.
-spend|harcamak, geçirmek|fiil|I spend too much money.|Çok fazla para harcıyorum.|Zaman için de: spend time with family.
-offer|teklif etmek, teklif|fiil/isim|Can I offer you a drink?|Size bir içecek ikram edebilir miyim?|special offer = özel indirim.
-consider|düşünmek, göz önüne almak|fiil|Please consider my idea.|Lütfen fikrimi bir düşünün.|İş dilinde sık geçer.
-appear|ortaya çıkmak, görünmek|fiil|A man appeared at the door.|Kapıda bir adam belirdi.|It appears that = görünüşe göre.
-expect|beklemek, ummak|fiil|I expect him at six.|Onu altıda bekliyorum.|wait fiziksel bekleme, expect beklenti.
-build|inşa etmek|fiil|They are building a new road.|Yeni bir yol inşa ediyorlar.|Geçmişi built. building = bina.
-stay|kalmak|fiil|Stay with us tonight.|Bu gece bizde kal.|stay at a hotel = otelde kalmak.
-fall|düşmek|fiil|Be careful, don't fall!|Dikkat et, düşme!|Geçmişi fell. fall asleep = uyuyakalmak.
-cut|kesmek|fiil|Cut the bread, please.|Ekmeği kes lütfen.|Üç hali aynı: cut-cut-cut. haircut = saç kesimi.
-reach|ulaşmak|fiil|We reached London at night.|Londra'ya gece vardık.|Uzanmak anlamı da var: I can't reach it.
-decide|karar vermek|fiil|I can't decide.|Karar veremiyorum.|decision = karar.
-explain|açıklamak|fiil|Can you explain this word?|Bu kelimeyi açıklayabilir misin?|explain it to me denir, explain me değil.
-choose|seçmek|fiil|Choose a card.|Bir kart seç.|Geçmişi chose. choice = seçim.
-carry|taşımak|fiil|Can you carry this bag?|Bu çantayı taşıyabilir misin?|Geçmişi carried.
-catch|yakalamak|fiil|Catch the ball!|Topu yakala!|catch a bus = otobüse yetişmek. Geçmişi caught.
-drive|araba sürmek|fiil|I drive to work every day.|Her gün işe arabayla giderim.|Geçmişi drove. driver = sürücü.
-fly|uçmak|fiil|We fly to London tomorrow.|Yarın Londra'ya uçuyoruz.|Geçmişi flew. İsim olarak sinek.
-travel|seyahat etmek|fiil|I love to travel.|Seyahat etmeyi seviyorum.|İngiliz yazımı: travelled (çift l).
-visit|ziyaret etmek|fiil|We visit my parents on Sunday.|Pazar günü ailemi ziyaret ederiz.|Mekanlar için de: visit a museum.
-arrive|varmak, ulaşmak|fiil|The train arrives at five.|Tren beşte varıyor.|arrive in (şehir), arrive at (bina).
-return|geri dönmek|fiil|I will return on Monday.|Pazartesi döneceğim.|return ticket = gidiş-dönüş bilet (İngiltere).
-enter|girmek|fiil|Please enter your password.|Lütfen şifrenizi girin.|Telefon ve bilgisayarda çok görürsünüz.
-fill|doldurmak|fiil|Fill the glass with water.|Bardağı suyla doldur.|fill in a form = form doldurmak.
-finish|bitirmek|fiil|I finish work at five.|İşi beşte bitiririm.|Have you finished? = Bitirdin mi?
-fix|tamir etmek, düzeltmek|fiil|Can you fix my phone?|Telefonumu tamir edebilir misin?|Günlük dilde repair yerine çok kullanılır.
-break|kırmak, mola|fiil/isim|Don't break the glass!|Bardağı kırma!|Geçmişi broke. coffee break = kahve molası.
-hold|tutmak|fiil|Hold my hand.|Elimi tut.|Hold on! = Bir saniye bekle! Geçmişi held.
-throw|atmak, fırlatmak|fiil|Throw the ball to me.|Topu bana at.|Geçmişi threw. throw away = çöpe atmak.
-pull|çekmek|fiil|Pull the door.|Kapıyı çek.|Kapılarda PULL yazar: çekiniz.
-push|itmek|fiil|Push the button.|Düğmeye bas.|Kapılarda PUSH yazar: itiniz.
-draw|çizmek|fiil|My son likes to draw.|Oğlum resim çizmeyi sever.|Geçmişi drew. Beraberlik anlamı da var: It's a draw.
-sing|şarkı söylemek|fiil|She sings very well.|Çok güzel şarkı söylüyor.|Geçmişi sang. singer = şarkıcı.
-dance|dans etmek|fiil|Let's dance!|Hadi dans edelim!|İngiliz aksanında 'daans'.
-smile|gülümsemek|fiil/isim|Smile for the photo!|Fotoğraf için gülümse!|Sesli gülmek için laugh.
-laugh|gülmek|fiil|Friends makes me laugh.|Friends beni güldürüyor.|gh 'f' okunur: 'laaf'. laugh at = -e gülmek.
-cry|ağlamak|fiil|The baby is crying.|Bebek ağlıyor.|Bağırmak anlamı da var.
-worry|endişelenmek|fiil|Don't worry!|Merak etme, endişelenme!|worry about = -i dert etmek.
-agree|aynı fikirde olmak|fiil|I agree with you.|Sana katılıyorum.|Olumsuzu: I disagree.
-allow|izin vermek|fiil|Smoking is not allowed.|Sigara içmek yasak.|Tabelalarda sık görülür.
-add|eklemek|fiil|Add some salt.|Biraz tuz ekle.|Toplamak anlamı da var (matematik).
-count|saymak|fiil|Count to ten.|Ona kadar say.|Count on me = Bana güvenebilirsin.
-check|kontrol etmek|fiil|Check your email.|E-postanı kontrol et.|check in = otele/uçağa giriş yapmak.
-plan|plan, planlamak|isim/fiil|What is the plan for today?|Bugünün planı ne?|İngiliz yazımı: planned, planning.
-prepare|hazırlamak|fiil|I am preparing dinner.|Akşam yemeğini hazırlıyorum.|be prepared = hazırlıklı olmak.
-share|paylaşmak|fiil|Let's share the pizza.|Pizzayı paylaşalım.|Hisse senedi anlamı: shares (finans!).
-save|kurtarmak, biriktirmek|fiil|I save money every month.|Her ay para biriktiririm.|Dosya kaydetmek ve hayat kurtarmak için de.
-cost|mal olmak, maliyet|fiil/isim|How much does it cost?|Bu ne kadar?|Üç hali aynı. Finansta maliyet.
-borrow|ödünç almak|fiil|Can I borrow your pen?|Kalemini ödünç alabilir miyim?|Alan kişi borrow, veren kişi lend.
-lend|ödünç vermek|fiil|Can you lend me ten pounds?|Bana on pound borç verebilir misin?|Geçmişi lent.
-miss|özlemek, kaçırmak|fiil|I miss you.|Seni özledim.|Kaçırmak: I missed the bus.
-die|ölmek|fiil|My plant died.|Bitkim öldü.|dead = ölü (sıfat). Telefon için: My phone died.
-marry|evlenmek|fiil|Will you marry me?|Benimle evlenir misin?|get married = evlenmek (daha yaygın).
-rich|zengin|sıfat|He is very rich.|O çok zengin.|Yemek için: ağır, yağlı.
-poor|fakir, zavallı|sıfat|They are poor but happy.|Fakirler ama mutlular.|Poor you! = Vah zavallı!
-cheap|ucuz|sıfat|This shop is cheap.|Bu dükkan ucuz.|Kalitesiz anlamı da taşıyabilir.
-expensive|pahalı|sıfat|London is very expensive.|Londra çok pahalı.|Zıttı cheap.
-fast|hızlı|sıfat/zarf|He drives too fast.|Çok hızlı araba sürüyor.|fast food = hazır yemek.
-slow|yavaş|sıfat|The internet is slow.|İnternet yavaş.|Zarf hali slowly: speak slowly.
-early|erken|sıfat/zarf|I get up early.|Erken kalkarım.|Zıttı late.
-late|geç|sıfat/zarf|Sorry I'm late.|Geç kaldığım için kusura bakma.|lately = son zamanlarda.
-full|dolu, tok|sıfat|The bus is full.|Otobüs dolu.|I'm full = Doydum.
-empty|boş|sıfat|The fridge is empty.|Buzdolabı boş.|Zıttı full.
-quiet|sessiz|sıfat|Be quiet, please.|Sessiz olun lütfen.|quite (oldukça) ile karıştırmayın.
-loud|yüksek sesli|sıfat|The music is too loud.|Müzik çok yüksek.|out loud = yüksek sesle.
-safe|güvenli|sıfat|Is it safe here?|Burası güvenli mi?|İsim olarak kasa.
-dangerous|tehlikeli|sıfat|This road is dangerous.|Bu yol tehlikeli.|danger = tehlike.
-strong|güçlü|sıfat|This coffee is very strong.|Bu kahve çok sert.|Güçlü insan için de: He is strong.
-weak|zayıf|sıfat|I feel weak today.|Bugün kendimi halsiz hissediyorum.|week (hafta) ile aynı okunur.
-tired|yorgun|sıfat|I am so tired.|Çok yorgunum.|tiring = yorucu.
-hungry|aç|sıfat|Are you hungry?|Aç mısın?|angry (kızgın) ile karıştırmayın.
-thirsty|susamış|sıfat|I am thirsty.|Susadım.|thirty (otuz) ile karıştırmayın.
-ill|hasta|sıfat|I feel ill today.|Bugün kendimi hasta hissediyorum.|İngiliz İngilizcesinde sick yerine sık kullanılır.
-busy|meşgul|sıfat|I am busy at the moment.|Şu an meşgulüm.|'bizi' diye okunur. Kalabalık anlamı: busy street.
-ready|hazır|sıfat|Are you ready?|Hazır mısın?|get ready = hazırlanmak.
-possible|mümkün|sıfat|Is it possible?|Mümkün mü?|as soon as possible = en kısa zamanda.
-difficult|zor|sıfat|This word is difficult.|Bu kelime zor.|hard ile aynı anlam, biraz daha resmi.
-simple|basit|sıfat|The answer is simple.|Cevap basit.|simply = sadece, basitçe.
-clear|açık, net|sıfat|Is that clear?|Anlaşıldı mı?|clear sky = açık gökyüzü.
-dark|karanlık, koyu|sıfat|It gets dark early in winter.|Kışın erken kararıyor.|dark blue = lacivert.
-light|ışık, hafif|isim/sıfat|Turn on the light.|Işığı aç.|Hafif: This bag is light.
-heavy|ağır|sıfat|This box is heavy.|Bu kutu ağır.|heavy rain = şiddetli yağmur.
-warm|ılık, sıcak|sıfat|It is warm today.|Bugün hava ılık.|hot'tan daha hafif, hoş bir sıcaklık.
-lovely|çok hoş, sevimli|sıfat|What a lovely day!|Ne kadar güzel bir gün!|İngilizlerin en sevdiği kelimelerden.
-funny|komik|sıfat|Joey is very funny.|Joey çok komik.|Tuhaf anlamı da var: a funny smell.
-interesting|ilginç|sıfat|This film is interesting.|Bu film ilginç.|interested = ilgili: I'm interested in finance.
-boring|sıkıcı|sıfat|The meeting was boring.|Toplantı sıkıcıydı.|bored = sıkılmış: I'm bored.
-favourite|en sevilen, favori|sıfat|My favourite food is kebab.|En sevdiğim yemek kebap.|İngiliz yazımı; Amerika'da favorite.
-special|özel|sıfat|Today is a special day.|Bugün özel bir gün.|especially = özellikle.
-popular|popüler|sıfat|Friends is very popular.|Friends çok popüler.|Vurgu başta: PO-pu-lar.
-famous|ünlü|sıfat|He is a famous actor.|O ünlü bir oyuncu.|famous for = ile ünlü.
-whole|bütün, tüm|sıfat|I ate the whole cake.|Bütün keki yedim.|w okunmaz: 'houl'. hole (delik) ile aynı okunur.
-own|kendi, sahip olmak|sıfat/fiil|I have my own car.|Kendi arabam var.|Fiil: They own a shop = Bir dükkanları var.
-best|en iyi|sıfat|You are the best!|Sen en iyisisin!|good-better-best.
-better|daha iyi|sıfat|I feel better today.|Bugün daha iyiyim.|Get better soon = Geçmiş olsun.
-worse|daha kötü|sıfat|The weather is getting worse.|Hava kötüleşiyor.|bad-worse-worst.
-after|-den sonra|edat|Let's walk after dinner.|Yemekten sonra yürüyelim.|afterwards = sonrasında.
-before|-den önce|edat|Wash your hands before lunch.|Öğle yemeğinden önce ellerini yıka.|Zarf olarak: I have seen it before = daha önce gördüm.
-during|sırasında|edat|I sleep during the film.|Film sırasında uyuyorum.|Ardından isim gelir: during the meeting.
-until|-e kadar|edat/bağlaç|Wait until six.|Altıya kadar bekle.|Kısaltması till.
-since|-den beri|edat|I have lived here since 2020.|2020'den beri burada yaşıyorum.|Belli bir başlangıç noktası verir; süre için for.
-between|arasında|edat|The bank is between the shop and the café.|Banka dükkanla kafenin arasında.|İki şey arasında; daha fazlası için among.
-under|altında|edat|The cat is under the table.|Kedi masanın altında.|under 18 = 18 yaş altı.
-over|üzerinde, bitmiş|edat/zarf|The game is over.|Oyun bitti.|Üzerinde: a bridge over the river.
-into|içine|edat|Come into the kitchen.|Mutfağa gel.|Hareketle içeri girmeyi anlatır.
-out|dışarı|zarf|Get out!|Dışarı çık!|go out = dışarı çıkmak, eğlenmeye gitmek.
-up|yukarı|zarf|Stand up, please.|Ayağa kalk lütfen.|What's up? = Naber?
-down|aşağı|zarf|Sit down, please.|Oturun lütfen.|Zıttı up.
-near|yakınında|edat|I live near the station.|İstasyonun yakınında oturuyorum.|nearby = yakında, civarda.
-far|uzak|sıfat/zarf|Is it far from here?|Buradan uzak mı?|How far? = Ne kadar uzak?
-behind|arkasında|edat|The car park is behind the shop.|Otopark dükkanın arkasında.|Zıttı in front of.
-next to|yanında|edat|Sit next to me.|Yanıma otur.|beside ile aynı anlam.
-inside|içeride|zarf|Let's go inside.|Hadi içeri girelim.|Zıttı outside.
-outside|dışarıda|zarf|The children are outside.|Çocuklar dışarıda.|Zıttı inside.
-through|içinden, boyunca|edat|We walked through the park.|Parkın içinden yürüdük.|'thru' diye okunur.
-around|etrafında, civarında|edat|Let's walk around the city.|Şehirde dolaşalım.|Civarında: around ten o'clock.
-across|karşısında, karşıya|edat|The shop is across the road.|Dükkan yolun karşısında.|Karşıya geçmek: walk across.
-against|karşı|edat|I am against this idea.|Bu fikre karşıyım.|Spor: Turkey against England.
-without|-sız, olmadan|edat|Tea without sugar, please.|Şekersiz çay lütfen.|Zıttı with.
-only|sadece, yalnızca|zarf|I only have five pounds.|Sadece beş poundum var.|only child = tek çocuk.
-still|hâlâ|zarf|I am still at work.|Hâlâ işteyim.|Hareketsiz anlamı: Stand still!
-already|zaten, çoktan|zarf|I have already eaten.|Zaten yedim.|Genelde present perfect ile kullanılır.
-yet|henüz|zarf|I haven't finished yet.|Henüz bitirmedim.|Soru ve olumsuz cümlelerde, sonda.
-soon|yakında|zarf|See you soon!|Yakında görüşürüz!|as soon as possible = en kısa zamanda.
-often|sık sık|zarf|We often watch films.|Sık sık film izleriz.|t genelde okunmaz: 'ofın'.
-sometimes|bazen|zarf|Sometimes I cook dinner.|Bazen akşam yemeğini ben yaparım.|Cümle başında ya da fiil önünde olur.
-usually|genellikle|zarf|I usually get up at seven.|Genellikle yedide kalkarım.|Fiilin önüne gelir.
-maybe|belki|zarf|Maybe tomorrow.|Belki yarın.|Konuşmada perhaps'ten daha yaygın.
-probably|muhtemelen|zarf|It will probably rain.|Muhtemelen yağmur yağacak.|maybe'den daha güçlü olasılık.
-almost|neredeyse|zarf|I am almost ready.|Neredeyse hazırım.|nearly ile aynı anlam.
-enough|yeterli|belirleyici|I have enough money.|Yeterince param var.|Sıfattan sonra gelir: big enough.
-too|de/da, fazla|zarf|I like it too.|Ben de seviyorum.|Fazla anlamı: too hot = çok/fazla sıcak.
-quite|oldukça|zarf|It is quite cold today.|Bugün oldukça soğuk.|quiet (sessiz) ile karıştırmayın.
-so|öyle, bu yüzden|zarf/bağlaç|I was tired, so I slept.|Yorgundum, bu yüzden uyudum.|Vurgu: so happy = çok mutlu.
-then|sonra, o zaman|zarf|First eat, then sleep.|Önce ye, sonra uyu.|than (-den daha) ile karıştırmayın.
-well|iyi, peki|zarf/ünlem|You speak English well.|İngilizceyi iyi konuşuyorsun.|good'un zarf hali. Well... = Şey, peki...
-actually|aslında|zarf|Actually, I don't like coffee.|Aslında kahve sevmem.|Şu an anlamına gelmez! (o currently).
-together|birlikte|zarf|We learn English together.|Birlikte İngilizce öğreniyoruz.|get together = bir araya gelmek.
-alone|yalnız|sıfat/zarf|I live alone.|Yalnız yaşıyorum.|lonely = yalnızlık hisseden.
-everyone|herkes|zamir|Hello everyone!|Herkese merhaba!|Tekil fiil alır: everyone is here.
-everything|her şey|zamir|Everything is fine.|Her şey yolunda.|Tekil fiil alır.
-something|bir şey|zamir|I want something to eat.|Yiyecek bir şey istiyorum.|Soruda genelde anything.
-nothing|hiçbir şey|zamir|There is nothing in the fridge.|Buzdolabında hiçbir şey yok.|Zaten olumsuz; not ile kullanılmaz.
-someone|birisi|zamir|Someone is at the door.|Kapıda biri var.|somebody ile aynı anlam.
-anything|herhangi bir şey|zamir|Do you need anything?|Bir şeye ihtiyacın var mı?|Soru ve olumsuz cümlelerde.
-every|her|belirleyici|I call my mum every day.|Annemi her gün ararım.|Tekil isimle: every day, every week.
-each|her bir|belirleyici|Each player has ten cards.|Her oyuncunun on kartı var.|Tek tek her biri vurgusu.
-both|her ikisi|belirleyici|We both like tea.|İkimiz de çay severiz.|both ... and = hem ... hem.
-few|az, birkaç|belirleyici|I have a few friends here.|Burada birkaç arkadaşım var.|a few = birkaç (olumlu), few = az (olumsuz).
-less|daha az|belirleyici|Eat less sugar.|Daha az şeker ye.|Zıttı more.
-most|çoğu, en|belirleyici|Most people like music.|Çoğu insan müziği sever.|the most beautiful = en güzel.
-half|yarım, yarı|isim|Half an hour.|Yarım saat.|Saat: half past six = altı buçuk.
-a lot|çok, epey|kalıp|Thanks a lot!|Çok teşekkürler!|a lot of people = bir sürü insan.
-part|parça, bölüm|isim|This is the best part.|Bu en iyi kısım.|part-time job = yarı zamanlı iş.
-end|son, bitirmek|isim/fiil|The film has a happy end.|Filmin sonu mutlu bitiyor.|in the end = sonunda.
-side|taraf, yan|isim|Which side are you on?|Hangi taraftasın?|side by side = yan yana.
-top|üst, tepe|isim|Put it on the top shelf.|En üst rafa koy.|on top of = -in üstünde.
-back|arka, geri|zarf/isim|I'll be back soon.|Birazdan dönerim.|Sırt anlamı: My back hurts.
-middle|orta|isim|The house is in the middle of the city.|Ev şehrin ortasında.|in the middle of = -in ortasında.
-group|grup|isim|We are a big group.|Biz kalabalık bir grubuz.|Şirketler grubu için de.
-team|takım|isim|Our team won!|Takımımız kazandı!|teamwork = takım çalışması.
-company|şirket|isim|I work for a big company.|Büyük bir şirkette çalışıyorum.|Arkadaşlık anlamı da var: I enjoy your company.
-business|iş, ticaret|isim|How is business?|İşler nasıl?|'biznis' diye okunur. business trip = iş gezisi.
-price|fiyat|isim|The price is too high.|Fiyat çok yüksek.|price list = fiyat listesi.
-bank|banka|isim|I work near the bank.|Bankanın yakınında çalışıyorum.|river bank = nehir kıyısı.
-card|kart|isim|Can I pay by card?|Kartla ödeyebilir miyim?|birthday card = doğum günü kartı.
-party|parti|isim|Come to my party!|Partime gel!|Siyasi parti anlamı da var.
-gift|hediye|isim|This is a gift for you.|Bu senin için bir hediye.|present ile aynı anlam.
-trip|gezi, yolculuk|isim|We had a great trip.|Harika bir gezi yaptık.|business trip = iş seyahati.
-ticket|bilet|isim|Two tickets, please.|İki bilet lütfen.|return ticket = gidiş-dönüş.
-plane|uçak|isim|The plane is late.|Uçak rötarlı.|by plane = uçakla.
-airport|havalimanı|isim|I'll pick you up at the airport.|Seni havalimanından alırım.|Havalimanına 'at the airport' denir.
-hotel|otel|isim|Our hotel is near the sea.|Otelimiz denize yakın.|Vurgu sonda: ho-TEL.
-restaurant|restoran|isim|Let's go to a restaurant.|Hadi bir restorana gidelim.|'restront' diye kısa okunur.
-bill|hesap, fatura|isim|Can we have the bill, please?|Hesabı alabilir miyiz lütfen?|İngiltere'de restoran hesabı; Amerika'da check.
-fun|eğlence|isim|Have fun!|İyi eğlenceler!|funny = komik; fun = eğlenceli.
-reason|sebep|isim|There is a reason for this.|Bunun bir sebebi var.|for this reason = bu sebeple.
-example|örnek|isim|Can you give an example?|Bir örnek verebilir misin?|for example = örneğin.
-fact|gerçek, olgu|isim|That's a fact.|Bu bir gerçek.|in fact = aslında.
-moment|an|isim|Wait a moment, please.|Bir dakika bekleyin lütfen.|at the moment = şu anda.
-point|nokta, puan|isim|That's a good point.|Bu iyi bir nokta.|What's the point? = Ne anlamı var?
-age|yaş, çağ|isim|What age is your son?|Oğlun kaç yaşında?|for ages = çok uzun süredir.
-health|sağlık|isim|Health is important.|Sağlık önemli.|healthy = sağlıklı.
-mind|akıl, zihin|isim/fiil|Do you mind?|Sakıncası var mı?|Never mind = Boş ver, önemli değil.
-dream|rüya, hayal|isim/fiil|I had a strange dream.|Tuhaf bir rüya gördüm.|have a dream = rüya görmek.
-peace|barış|isim|We want peace.|Barış istiyoruz.|piece (parça) ile aynı okunur.
-truth|gerçek, doğruluk|isim|Tell me the truth.|Bana doğruyu söyle.|true = doğru (sıfat).
-mistake|hata|isim|Sorry, my mistake.|Pardon, benim hatam.|make a mistake = hata yapmak.
-chance|şans, fırsat|isim|Give me a chance.|Bana bir şans ver.|by chance = tesadüfen.
-luck|şans|isim|Good luck!|Bol şans!|lucky = şanslı.
-kind|nazik, tür|sıfat/isim|She is very kind.|O çok nazik.|Tür anlamı: What kind of music?
-rest|dinlenmek, geri kalan|isim/fiil|You need some rest.|Biraz dinlenmeye ihtiyacın var.|the rest = geri kalanı.`;
+const RAW = `I|ben|zamir|I live in Sakarya.|Sakarya'da yaşıyorum.|🗣️ 'ay' diye okunur. § ⚠️ Her zaman büyük harf: 'i think' değil 'I think'. § ⚠️ 'Me and Ali went' yerine 'Ali and I went' daha doğrudur.
+you|sen, siz|zamir|Are you ready?|Hazır mısın?|🔀 Tekil 'sen' ve çoğul 'siz' aynı kelime; saygı farkı yoktur. § ⚠️ 'You is' değil 'you are' denir.
+he|o (erkek)|zamir|He is my brother.|O benim erkek kardeşim.|🔀 he = erkek, she = kadın, it = cansız/hayvan. Türkçede hepsi 'o'. § ⚠️ He'den sonra fiile -s gelir: he works.
+she|o (kadın)|zamir|She works in a bank.|O bir bankada çalışıyor.|🗣️ 'şii' diye okunur. § ⚠️ she'den sonra fiile -s gelir: she likes. § 🔀 Gemi ve ülkeler için de bazen she kullanılır.
+it|o (nesne, hayvan)|zamir|It is very cold today.|Bugün çok soğuk.|🔀 Cansız şeyler, hayvanlar, hava, saat için: It's raining, it's 5 o'clock. § ⚠️ it's (it is) ile its (onun) karışır.
+we|biz|zamir|We watch Friends every night.|Her gece Friends izliyoruz.|🗣️ 'vii' değil 'wii' — dudaklar yuvarlanır. § ⚠️ We'den sonra fiil -s almaz: we work.
+they|onlar|zamir|They are at home.|Onlar evde.|🗣️ 'dey' — th sesi dil dişler arasında. § 🔀 their (onların), there (orada) ile aynı okunmaz ama karışır.
+my|benim|iyelik sıfatı|This is my car.|Bu benim arabam.|🔀 my = benim (isim önünde), mine = benimki (tek başına): It's my bag. It's mine.
+your|senin, sizin|iyelik sıfatı|Is this your bag?|Bu senin çantan mı?|🔀 your (senin) / you're (sen ...sin) aynı okunur: Your car. You're late. § 🔀 yours = seninki.
+this|bu|işaret sıfatı/zamiri|This tea is lovely.|Bu çay çok güzel.|🔀 this/these yakın, that/those uzak. § 🗣️ th sesi: dil ucu dişler arasında 'dis'.
+that|şu, o|işaret sıfatı/zamiri|Who is that man?|Şu adam kim?|🔀 Çoğulu those. § 🔀 'ki' bağlacı olarak: I think that... § ⚠️ that's = that is.
+here|burada, buraya|zarf|Come here, please.|Buraya gel lütfen.|🗣️ 'hiır' — hear (duymak) ile aynı okunur. § ⚠️ 'to here' denmez: Come here.
+there|orada, oraya|zarf|There is a cat in the garden.|Bahçede bir kedi var.|🔀 there / their / they're aynı okunur: orada / onların / onlar ...dır. § ⚠️ 'Var' için There is (tekil), There are (çoğul).
+what|ne|soru zamiri|What is your name?|Adın ne?|🗣️ 'vat' değil 'wot'. § 🔀 What = ne (genel), Which = hangisi (seçenek arasından).
+who|kim|soru zamiri|Who is at the door?|Kapıdaki kim?|🗣️ 'hu' — w okunmaz. § 🔀 who = kim, whose = kimin, whom = kimi (resmi).
+where|nerede, nereye|soru zarfı|Where do you live?|Nerede yaşıyorsun?|🗣️ 'weır' — were (idi) ile karışır. § ⚠️ 'Where are you from?' = Nerelisin?
+when|ne zaman|soru zarfı|When does the film start?|Film ne zaman başlıyor?|🔀 when = ne zaman (belli an), while = -iken (devam eden süre). § ⚠️ Gelecek anlamında bile when'den sonra will gelmez: when I arrive.
+why|neden, niçin|soru zarfı|Why are you late?|Neden geç kaldın?|🗣️ 'vay' değil 'way'. § 🔀 Why not? = Neden olmasın? (öneriyi kabul ederken)
+how|nasıl|soru zarfı|How are you?|Nasılsın?|🔀 How are you? = Nasılsın? / How do you do? = Memnun oldum (resmi). § 🔀 How much (fiyat, sayılamayan), how many (sayı).
+yes|evet|ünlem|Yes, I understand.|Evet, anlıyorum.|🔀 yes / yet / yeah karışır: yet = henüz, yeah = günlük 'evet'. § 🗣️ 'yes' — sondaki s net söylenir.
+no|hayır, yok|ünlem/sıfat|No, thank you.|Hayır, teşekkürler.|🔀 no + isim: no money; not + fiil/sıfat: not ready. § 🗣️ 'nou' — know (bilmek) ile aynı okunur.
+not|değil|zarf|I am not tired.|Yorgun değilim.|⚠️ Fiilden önce yardımcı fiil gerekir: I do not like, 'I not like' yanlış. § 🔀 not / no / none karışır.
+and|ve|bağlaç|Tea and biscuits, please.|Çay ve bisküvi lütfen.|🗣️ Hızlı konuşmada 'ın' gibi kısalır: rock 'n' roll. § ⚠️ Üç şey sayarken: tea, coffee and milk.
+but|ama, fakat|bağlaç|It is cheap but good.|Ucuz ama iyi.|🗣️ 'bat' — butt ile karıştırmayın. § 🔀 but = ama, although = -e rağmen (cümle başında).
+or|veya, ya da|bağlaç|Tea or coffee?|Çay mı kahve mi?|🔀 Olumlu cümlede or = veya; olumsuzda: I don't drink tea or coffee. § 🗣️ 'oo' — r İngiliz aksanında okunmaz.
+because|çünkü|bağlaç|I am happy because it is Friday.|Mutluyum çünkü bugün cuma.|🗣️ 'bikoz'. § 🔀 because + cümle (because it rains), because of + isim (because of the rain).
+if|eğer|bağlaç|If it rains, we stay home.|Yağmur yağarsa evde kalırız.|🔀 if = eğer (şart), whether = -ip -mediği (seçenek). § ⚠️ If'ten sonra gelecek için will gelmez: If it rains, ...
+with|ile, birlikte|edat|I live with my wife.|Eşimle yaşıyorum.|🗣️ 'wiz' değil 'with' — th sesi. § 🔀 with = ile, without = -sız.
+for|için|edat|This gift is for you.|Bu hediye senin için.|🔀 for + süre (for 3 years), since + başlangıç (since 2020). § 🗣️ four (dört) ile aynı okunur.
+from|-den, -dan|edat|I am from Turkey.|Türkiye'denim.|🔀 from = -den (nereden), of = -in (aitlik). § ⚠️ 'I am from Turkey' — 'I am Turkey from' değil.
+about|hakkında|edat|The film is about a family.|Film bir aile hakkında.|🔀 about = hakkında / yaklaşık. § ⚠️ 'What about you?' = Ya sen? (karşı soru)
+all|hepsi, bütün|belirleyici|All my friends are here.|Bütün arkadaşlarım burada.|🔀 all = hepsi (genel), every = her biri (tekil isimle): all days / every day. § 🗣️ 'ool'.
+some|biraz, bazı|belirleyici|I need some water.|Biraz suya ihtiyacım var.|🔀 some olumlu cümlede, any soru ve olumsuzda: Do you have any milk? § 🗣️ 'sam' — sum ile aynı.
+many|çok (sayılabilen)|belirleyici|How many children do you have?|Kaç çocuğun var?|🔀 many sayılabilen (many books), much sayılamayan (much water). § ⚠️ Olumlu cümlede günlük dilde 'a lot of' daha doğal.
+more|daha, daha fazla|belirleyici/zarf|Can I have more tea?|Biraz daha çay alabilir miyim?|🔀 more = daha (uzun sıfatlar: more beautiful); kısa sıfatlara -er eklenir: bigger. § ⚠️ 'more better' yanlış.
+very|çok|zarf|It is very hot.|Çok sıcak.|🔀 very sıfatı güçlendirir (very good); fiil için 'very much': I like it very much. § ⚠️ 'I very like' yanlış.
+good|iyi|sıfat|This is a good book.|Bu iyi bir kitap.|🔀 good sıfat (a good cook), well zarf (cooks well). § ⚠️ 'I'm good' günlük dilde 'iyiyim' demektir.
+bad|kötü|sıfat|The weather is bad today.|Bugün hava kötü.|🔀 bad → worse → worst (düzensiz). § 🗣️ 'bed' (yatak) ile karışır: bad 'bæd' — ağız daha açık.
+big|büyük|sıfat|They have a big house.|Büyük bir evleri var.|🔀 big = büyük (boyut), large = büyük (daha resmi), great = harika. § 🗣️ 'big' — kısa i.
+small|küçük|sıfat|I want a small coffee.|Küçük bir kahve istiyorum.|🔀 small = küçük (boyut), little = küçük (duygusal) / biraz. § 🗣️ 'smool'.
+new|yeni|sıfat|I have a new phone.|Yeni bir telefonum var.|🗣️ İngilizcede 'nyuu'. § 🔀 new = yeni, news = haberler (tekil fiil alır).
+old|eski, yaşlı|sıfat|My car is old.|Arabam eski.|🔀 Yaş sorusu: How old are you? § 🔀 old = eski/yaşlı, elderly = yaşlı (kibar).
+man|adam, erkek|isim|That man is a doctor.|O adam bir doktor.|🔀 Çoğulu men (düzensiz). § ⚠️ 'mans' yanlış. § 🗣️ man 'mæn', men 'men'.
+woman|kadın|isim|The woman is very kind.|Kadın çok nazik.|🗣️ Tekil 'wumın', çoğul women 'wimin' — yazılış benzer, okunuş farklı.
+child|çocuk|isim|The child is sleeping.|Çocuk uyuyor.|🔀 Çoğulu children (düzensiz). § 🗣️ 'çayld', children 'çildrın'.
+people|insanlar|isim|Many people live here.|Burada çok insan yaşıyor.|🔀 people zaten çoğul: people are. § 🔀 person = kişi (tekil). § ⚠️ 'peoples' sadece 'halklar' anlamında.
+friend|arkadaş|isim|She is my best friend.|O benim en iyi arkadaşım.|🗣️ 'frend' — i okunmaz. § 🔀 make friends = arkadaş edinmek.
+family|aile|isim|My family is in Sakarya.|Ailem Sakarya'da.|🔀 İngilizcede 'my family is/are' ikisi de olur. § 🗣️ Vurgu başta: FA-mi-ly.
+mum|anne|isim|I call my mum every day.|Annemi her gün ararım.|🔀 İngiliz: mum, Amerikan: mom. § 🔀 mother daha resmi.
+dad|baba|isim|My dad likes football.|Babam futbolu sever.|🔀 dad günlük, father resmi. § 🗣️ 'ded' değil 'dæd' — ağız açık.
+day|gün|isim|Have a nice day!|İyi günler!|🔀 day = gün (24 saat), daytime = gündüz. § ⚠️ 'all day' = bütün gün, 'every day' = her gün.
+night|gece|isim|Good night!|İyi geceler!|🗣️ 'nayt' — gh ve k okunmaz (knight ile aynı okunur). § 🔀 tonight = bu gece, last night = dün gece.
+time|zaman, saat, kez|isim|What time is it?|Saat kaç?|🔀 What time is it? = Saat kaç? / How many times? = Kaç kez? § ⚠️ 'I have no time' = vaktim yok.
+year|yıl|isim|I started work last year.|Geçen yıl işe başladım.|🗣️ 'yiır' — ear ile karışabilir. § 🔀 Yaş: 30 years old.
+today|bugün|zarf|I am busy today.|Bugün meşgulüm.|🗣️ Vurgu sonda: to-DAY. § ⚠️ 'today morning' denmez, 'this morning' denir.
+tomorrow|yarın|zarf|See you tomorrow!|Yarın görüşürüz!|⚠️ 'tomorrow morning' denir, 'the' kullanılmaz. § 🗣️ Vurgu ortada: to-MOR-row.
+yesterday|dün|zarf|I was ill yesterday.|Dün hastaydım.|⚠️ 'yesterday night' yerine 'last night' denir. § 🔀 yesterday geçmiş zamanla kullanılır: I went.
+now|şimdi|zarf|I am at home now.|Şimdi evdeyim.|🔀 now = şimdi, right now = hemen şimdi, nowadays = günümüzde. § 🗣️ 'nau'.
+home|ev, yuva|isim/zarf|I am going home.|Eve gidiyorum.|🔀 home = yuva (go home), house = bina. § ⚠️ 'go to home' yanlış, 'go home' doğru.
+house|ev (bina)|isim|Their house has a garden.|Evlerinin bahçesi var.|🔀 house bina olarak ev, home duygusal yuva. § 🗣️ İsim 'haus', fiil 'hauz' (barındırmak).
+water|su|isim|Can I have some water?|Biraz su alabilir miyim?|🗣️ İngiliz: 'woota' — t net söylenir; Amerikan 'wadır'. § ⚠️ Sayılamaz: a glass of water.
+food|yemek, yiyecek|isim|Turkish food is delicious.|Türk yemekleri çok lezzetli.|🔀 food = yiyecek (genel), meal = öğün, dish = yemek (tabak). § 🗣️ 'fuud' — uzun u.
+be|olmak|fiil|I am happy. She is a teacher.|Mutluyum. O bir öğretmen.|🔀 am/is/are (şimdi), was/were (geçmiş), been (perfect). § ⚠️ 'I am agree' yanlış: 'I agree'.
+have|sahip olmak|fiil|I have two children.|İki çocuğum var.|🔀 I have = sahibim, I have to = zorundayım, I have done = yaptım (perfect). § 🔀 İngiltere'de have got de denir: I've got a car.
+do|yapmak|fiil|What do you do?|Ne iş yapıyorsun?|🔀 do = iş/eylem (do homework), make = üretmek (make a cake). § 🔀 Soru yardımcısı: Do you...? Does he...?
+go|gitmek|fiil|We go to work by car.|İşe arabayla gideriz.|🔀 go to + yer (go to school), go home (to yok), go + -ing (go shopping). § 🔀 went (geçmiş), gone (perfect).
+come|gelmek|fiil|Come with me.|Benimle gel.|🔀 come = buraya gelmek, go = oraya gitmek. § 🔀 came, come (düzensiz).
+get|almak, elde etmek|fiil|I get up at seven.|Yedide kalkarım.|🔀 get = eline geçmek, take = uzanıp almak. § 🔀 get up (kalkmak), get on (binmek), get tired (yorulmak).
+make|yapmak, üretmek|fiil|I make tea every morning.|Her sabah çay yaparım.|🔀 make = üretmek (make tea), do = iş yapmak (do the dishes). § 🔀 make a mistake, make money, make friends.
+say|söylemek, demek|fiil|What did you say?|Ne dedin?|🔀 say + söz (say hello), tell + kişi (tell me). § ⚠️ 'say me' yanlış. § 🗣️ said 'sed' okunur.
+know|bilmek, tanımak|fiil|I know her.|Onu tanıyorum.|🗣️ k okunmaz: 'nou' (no ile aynı). § 🔀 know = bilmek/tanımak, meet = tanışmak.
+think|düşünmek|fiil|I think it is a good idea.|Bence iyi bir fikir.|🗣️ th: 'think' — 'tink' ya da 'sink' değil. § 🔀 think about = düşünmek, think of = aklına gelmek.
+see|görmek|fiil|I can see the sea.|Denizi görebiliyorum.|🔀 see = görmek (kendiliğinden), look = bakmak (bilerek), watch = izlemek. § 🗣️ sea ile aynı okunur.
+look|bakmak|fiil|Look at this photo!|Şu fotoğrafa bak!|🔀 look at = bakmak, look for = aramak, look like = benzemek. § ⚠️ 'look the picture' yanlış: look AT.
+want|istemek|fiil|I want a coffee.|Bir kahve istiyorum.|🔀 want = istemek (doğrudan), would like = isterim (kibar). § ⚠️ 'I want that you come' yanlış: I want you to come.
+like|sevmek, hoşlanmak|fiil|I like this song.|Bu şarkıyı seviyorum.|🔀 like = hoşlanmak, would like = istemek. § 🔀 like = gibi anlamı da var: like a child.
+love|sevmek, aşk|fiil/isim|I love my family.|Ailemi seviyorum.|🔀 love > like (daha güçlü). § 🗣️ 'lav' — kısa a. § 🔀 İngilizler 'love' kelimesini hitap olarak da kullanır: Thanks, love!
+give|vermek|fiil|Give me the key, please.|Anahtarı bana ver lütfen.|🔀 give = vermek, give up = vazgeçmek, give back = geri vermek. § 🔀 gave, given.
+take|almak, götürmek|fiil|Take an umbrella.|Şemsiye al.|🔀 take = uzanıp almak/götürmek, get = eline geçmek, bring = getirmek. § 🔀 took, taken.
+need|ihtiyaç duymak|fiil|I need help.|Yardıma ihtiyacım var.|🔀 need = ihtiyaç, want = istek. § ⚠️ 'I need to go' (gitmem lazım) — to unutulmaz.
+eat|yemek yemek|fiil|We eat dinner at eight.|Akşam yemeğini sekizde yeriz.|🔀 eat = yemek yemek, food = yemek (isim). § 🔀 ate 'et/eyt', eaten.
+drink|içmek, içecek|fiil/isim|Do you want a drink?|Bir şey içmek ister misin?|🔀 drank (geçmiş), drunk (perfect / sarhoş). § ⚠️ 'drink soup' değil 'eat soup' denir.
+can|-ebilmek|yardımcı fiil|I can swim.|Yüzebilirim.|🔀 can = -ebilmek, could = -ebilirdi/rica. § 🗣️ can't İngilizcede 'kaant'. § ⚠️ can'den sonra to gelmez: I can swim.
+will|-ecek (gelecek zaman)|yardımcı fiil|I will call you later.|Seni sonra arayacağım.|🔀 will = gelecek, going to = plan. § 🗣️ Kısaltması I'll 'ayl'.
+thank you|teşekkür ederim|kalıp|Thank you for the tea.|Çay için teşekkür ederim.|🔀 thank you = resmi, thanks = günlük, cheers = İngiliz samimi. § ⚠️ Cevabı: You're welcome / No problem.
+please|lütfen|zarf|Two teas, please.|İki çay lütfen.|⚠️ İngilizler please'i çok kullanır; istek sonuna eklemek kibarlıktır. § 🔀 Pleased to meet you = Memnun oldum.
+sorry|özür dilerim, üzgünüm|sıfat/ünlem|Sorry, I am late.|Kusura bakma, geç kaldım.|🔀 Sorry = özür; Excuse me = pardon (dikkat çekmek). § 🔀 Sorry? = Efendim? (duyamadım)
+hello|merhaba|ünlem|Hello, how are you?|Merhaba, nasılsın?|🔀 hello = merhaba, hi = selam (samimi). § 🔀 Telefonda da 'Hello?' denir.
+okay|tamam|ünlem/sıfat|Okay, let's go.|Tamam, hadi gidelim.|🔀 OK / okay aynı. § ⚠️ 'Are you okay?' = İyi misin? (sağlık/duygu sorusu).
+really|gerçekten|zarf|Really? I don't believe it!|Gerçekten mi? İnanamıyorum!|🔀 Really? = Gerçekten mi? (şaşırma). § 🔀 really + sıfat: really good = çok iyi.
+also|ayrıca, de/da|zarf|I also like tea.|Ben de çay severim.|🔀 also fiil önü, too cümle sonu, as well cümle sonu (İngiliz). § ⚠️ Olumsuzda 'either': I don't like it either.
+just|sadece, az önce|zarf|I just want to sleep.|Sadece uyumak istiyorum.|🔀 just = sadece / az önce / tam. § 🔀 Just a moment = Bir saniye.
+again|tekrar, yine|zarf|Can you say that again?|Bunu tekrar söyler misin?|🗣️ İngiliz: 'ıgen' ya da 'ıgeyn'. § ⚠️ 'again and again' = tekrar tekrar.
+always|her zaman|zarf|I always drink tea in the morning.|Sabahları hep çay içerim.|⚠️ Fiilin önüne gelir: I always drink. § ⚠️ be fiilinden sonra: I am always late.
+never|asla, hiç|zarf|I never eat fast food.|Asla fast food yemem.|⚠️ never zaten olumsuz: 'I don't never' yanlış. § 🔀 Have you ever...? sorusuna cevap: No, never.
+one|bir|sayı|I have one brother.|Bir erkek kardeşim var.|🗣️ 'wan' — won (kazandı) ile aynı okunur. § 🔀 this one = bu (olan), the red one = kırmızı olan.
+two|iki|sayı|Two coffees, please.|İki kahve lütfen.|🗣️ two / too / to hepsi 'tuu' okunur. § 🔀 second = ikinci.
+three|üç|sayı|We have three cats.|Üç kedimiz var.|🗣️ 'thrii' — th sesi, 'tri' değil. § 🔀 third = üçüncü.
+four|dört|sayı|The meeting is at four.|Toplantı saat dörtte.|🗣️ four / for aynı okunur 'foo'. § 🔀 fourth = dördüncü, forty = kırk (u yok!).
+five|beş|sayı|I work five days a week.|Haftada beş gün çalışırım.|🔀 fifth = beşinci (v → f). § 🔀 fifteen 15, fifty 50.
+ten|on|sayı|It costs ten pounds.|On pound tutuyor.|🔀 tenth = onuncu. § 🗣️ thirteen (13) ve thirty (30) vurguyla ayrılır: thir-TEEN, THIR-ty.
+hundred|yüz (sayı)|sayı|There are a hundred people here.|Burada yüz kişi var.|⚠️ 'two hundreds' yanlış: two hundred. § 🔀 hundreds of = yüzlerce.
+first|ilk, birinci|sıfat/zarf|This is my first time in London.|Londra'ya ilk gelişim.|🔀 first = ilk/birinci, at first = başta, firstly = ilk olarak. § 🗣️ 'föst'.
+last|son, geçen|sıfat|I saw him last week.|Onu geçen hafta gördüm.|🔀 last week = geçen hafta, the last week = son bir hafta. § 🔀 latest = en son/en yeni.
+next|sonraki, gelecek|sıfat|See you next week.|Haftaya görüşürüz.|🔀 next week = gelecek hafta, next to = yanında. § ⚠️ 'the next week' = (geçmişte) bir sonraki hafta.
+other|diğer, başka|sıfat|The other shop is cheaper.|Diğer dükkan daha ucuz.|🔀 other + çoğul (other people), another + tekil (another day), the other = diğeri.
+same|aynı|sıfat|We have the same phone.|Aynı telefona sahibiz.|⚠️ Hep 'the' ile: the same. § 🔀 the same as = ile aynı.
+different|farklı|sıfat|London is different from Istanbul.|Londra İstanbul'dan farklı.|🔀 different from (İngiliz), different than (Amerikan). § 🗣️ Vurgu başta: DIF-fe-rent.
+right|doğru, sağ|sıfat|You are right.|Haklısın.|🔀 right = doğru / sağ / hemen (right now). § 🗣️ write (yazmak) ile aynı okunur.
+wrong|yanlış|sıfat|Sorry, wrong number.|Pardon, yanlış numara.|🗣️ w okunmaz: 'rong'. § 🔀 What's wrong? = Ne oldu? / Sorun ne?
+left|sol|sıfat/isim|Turn left at the bank.|Bankadan sola dön.|🔀 left = sol / leave'in geçmişi (ayrıldı). § 🔀 on the left = solda.
+long|uzun|sıfat|It was a long day.|Uzun bir gündü.|🔀 long = uzun (uzunluk/süre), tall = uzun (boy). § ⚠️ 'He is long' yanlış: He is tall.
+short|kısa|sıfat|She has short hair.|Kısa saçları var.|🔀 short = kısa (boy ve uzunluk). § 🔀 in short = kısacası.
+high|yüksek|sıfat|The prices are very high.|Fiyatlar çok yüksek.|🗣️ gh okunmaz: 'hay'. § 🔀 high = yüksek (dağ, fiyat), tall = uzun (insan, bina).
+low|alçak, düşük|sıfat|The water is low.|Su seviyesi düşük.|🗣️ 'lou'. § 🔀 low price = düşük fiyat, low voice = alçak ses.
+great|harika, büyük|sıfat|That's a great idea!|Harika bir fikir!|🗣️ 'greyt' — 'griit' değil. § 🔀 great = harika, big = büyük.
+little|küçük, biraz|sıfat|We have a little house.|Küçük bir evimiz var.|🔀 a little = biraz (olumlu), little = çok az (olumsuz). § 🔀 little sayılamayanla: a little milk.
+young|genç|sıfat|My brother is very young.|Kardeşim çok genç.|🗣️ 'yang'. § 🔀 younger = daha genç, youth = gençlik.
+happy|mutlu|sıfat|I am very happy today.|Bugün çok mutluyum.|🔀 happy = mutlu, lucky = şanslı. § 🔀 Happy birthday! / Happy New Year!
+sad|üzgün|sıfat|Why are you sad?|Neden üzgünsün?|🗣️ 'sæd' — said (dedi 'sed') ile karışmasın.
+nice|hoş, güzel|sıfat|Nice to meet you.|Tanıştığımıza memnun oldum.|🔀 nice = hoş (genel övgü), kind = nazik (davranış). § 🔀 Nice to meet you = Tanıştığıma memnun oldum.
+beautiful|güzel|sıfat|What a beautiful day!|Ne güzel bir gün!|🔀 beautiful kadın/manzara için; erkek için handsome. § 🗣️ 'byuutıfıl'.
+easy|kolay|sıfat|This game is easy.|Bu oyun kolay.|🔀 easy = kolay, easily = kolayca. § 🔀 Take it easy = Sakin ol.
+hard|zor, sert|sıfat/zarf|English is not hard.|İngilizce zor değil.|🔀 hard = zor/sert; hardly = neredeyse hiç (dikkat: 'çok çalışmak' değil!). § 🔀 work hard = sıkı çalışmak.
+important|önemli|sıfat|Family is very important.|Aile çok önemli.|🗣️ Vurgu ortada: im-POR-tant. § 🔀 importance = önem.
+real|gerçek|sıfat|Is this a real diamond?|Bu gerçek bir elmas mı?|🔀 real = gerçek (sıfat), really = gerçekten (zarf). § 🗣️ 'riıl'.
+sure|emin|sıfat|Are you sure?|Emin misin?|🗣️ 'şoo' (İngiliz). § 🔀 Sure! = Tabii! § 🔀 make sure = emin olmak.
+free|özgür, ücretsiz|sıfat|The museum is free.|Müze ücretsiz.|🔀 free = ücretsiz / boş / özgür. § ⚠️ 'free time' = boş zaman.
+hot|sıcak|sıfat|The tea is very hot.|Çay çok sıcak.|🔀 hot = sıcak / acı (yemek). § 🔀 warm = ılık, hot = sıcak.
+cold|soğuk|sıfat|It is cold outside.|Dışarısı soğuk.|🔀 cold = soğuk / nezle: I have a cold. § 🔀 cool = serin.
+work|çalışmak, iş|fiil/isim|I work in an office.|Bir ofiste çalışırım.|🔀 work sayılamaz (iş, çalışma), job sayılabilir (meslek). § ⚠️ 'a work' yanlış, 'a job' doğru.
+tell|anlatmak, söylemek|fiil|Tell me a story.|Bana bir hikaye anlat.|🔀 tell + kişi (tell me), say + söz (say something). § 🔀 told (geçmiş).
+ask|sormak|fiil|Can I ask a question?|Bir soru sorabilir miyim?|🔀 ask = sormak/istemek; ask for = talep etmek: ask for help. § 🗣️ İngiliz: 'aask'.
+try|denemek|fiil|Try this cake.|Bu kekten bir dene.|🔀 try to do = yapmaya çalışmak, try doing = denemek. § 🔀 try on = kıyafet denemek.
+call|aramak, çağırmak|fiil|I will call you tonight.|Bu akşam seni ararım.|🔀 call = telefonla aramak / çağırmak. § 🔀 call back = geri aramak.
+feel|hissetmek|fiil|I feel tired.|Yorgun hissediyorum.|🔀 feel + sıfat: I feel tired. § 🔀 felt (geçmiş) — fell (düştü) ile karışmasın.
+leave|ayrılmak, bırakmak|fiil|I leave home at eight.|Sekizde evden çıkarım.|🔀 leave = ayrılmak/bırakmak, live = yaşamak — okunuşları yakın: leave 'liiv', live 'liv'. § 🔀 left (geçmiş).
+put|koymak|fiil|Put your bag on the table.|Çantanı masaya koy.|🔀 put-put-put (üçü aynı). § 🔀 put on = giymek, put off = ertelemek.
+mean|anlamına gelmek, kastetmek|fiil|What does this word mean?|Bu kelime ne anlama geliyor?|🔀 What do you mean? = Ne demek istiyorsun? § 🔀 mean (sıfat) = kaba, cimri.
+keep|tutmak, saklamak|fiil|Keep the change.|Para üstü kalsın.|🔀 keep = tutmak / saklamak / devam etmek (keep going). § 🔀 kept (geçmiş).
+let|izin vermek|fiil|Let me help you.|Sana yardım edeyim.|🔀 Let's = Hadi ...elim. § ⚠️ let + kişi + fiil (to yok): Let me go.
+help|yardım etmek, yardım|fiil/isim|Can you help me?|Bana yardım edebilir misin?|⚠️ help + kişi + fiil: Help me carry this. § 🔀 Help! = İmdat!
+talk|konuşmak|fiil|We need to talk.|Konuşmamız lazım.|🔀 talk = sohbet (talk to me), speak = dil/resmi (speak English). § 🗣️ l okunmaz: 'took'.
+start|başlamak|fiil|The film starts at nine.|Film dokuzda başlıyor.|🔀 start = begin (aynı anlam; start daha günlük). § 🔀 start a car = arabayı çalıştırmak.
+show|göstermek, gösteri|fiil/isim|Show me your photos.|Bana fotoğraflarını göster.|🔀 show = göstermek, show up = ortaya çıkmak. § 🗣️ 'şou'.
+hear|duymak|fiil|I can't hear you.|Seni duyamıyorum.|🔀 hear = duymak (kendiliğinden), listen = dinlemek (bilerek). § 🗣️ here (burada) ile aynı okunur.
+play|oynamak, çalmak|fiil|The children play in the garden.|Çocuklar bahçede oynar.|🔀 play + spor (play football), play the + enstrüman (play the guitar). § 🔀 play = tiyatro oyunu.
+run|koşmak|fiil|I run every morning.|Her sabah koşarım.|🔀 run = koşmak / yönetmek (run a business). § 🔀 ran, run.
+live|yaşamak, oturmak|fiil|Where do you live?|Nerede yaşıyorsun?|🗣️ Fiil 'liv' (yaşamak), sıfat 'layv' (canlı). § 🔀 leave 'liiv' ile karıştırmayın.
+bring|getirmek|fiil|Bring your wife to dinner.|Eşini yemeğe getir.|🔀 bring = buraya getirmek, take = oraya götürmek. § 🔀 brought 'broot'.
+write|yazmak|fiil|Write your name here.|Adını buraya yaz.|🗣️ w okunmaz: 'rayt' — right ile aynı. § 🔀 wrote, written.
+read|okumak|fiil|I read before bed.|Yatmadan önce okurum.|🗣️ Şimdiki 'riid', geçmiş 'red' — yazılışı aynı! § 🔀 read a book / read the news.
+sit|oturmak|fiil|Please sit down.|Lütfen oturun.|🔀 sit = oturmak (sandalyeye), live = oturmak (bir evde). § ⚠️ 'sit' ve 'seat' (koltuk) karışır.
+stand|ayakta durmak|fiil|Stand up, please.|Ayağa kalk lütfen.|🔀 stand = ayakta durmak; I can't stand it = dayanamıyorum. § 🔀 stood (geçmiş).
+meet|tanışmak, buluşmak|fiil|Nice to meet you.|Tanıştığıma memnun oldum.|🗣️ meat (et) ile aynı okunur. § 🔀 meet = ilk kez tanışmak / buluşmak; know = tanımak.
+pay|ödemek|fiil|Can I pay by card?|Kartla ödeyebilir miyim?|🔀 pay for = -in parasını ödemek: pay for dinner. § 🔀 paid (geçmiş; 'payed' yanlış).
+learn|öğrenmek|fiil|We learn English together.|Birlikte İngilizce öğreniyoruz.|🔀 learn = öğrenmek, teach = öğretmek. § ⚠️ 'He learned me' yanlış: He taught me.
+understand|anlamak|fiil|I don't understand.|Anlamıyorum.|🔀 understood (geçmiş). § ⚠️ 'I am understanding' genelde kullanılmaz: I understand.
+watch|izlemek, kol saati|fiil|We watch TV at night.|Geceleri televizyon izleriz.|🔀 watch = izlemek (TV, maç), see = görmek (film sinemada: see a film). § 🔀 watch = kol saati.
+listen|dinlemek|fiil|Listen to me!|Beni dinle!|🗣️ t okunmaz: 'lisın'. § ⚠️ Hep 'to' ile: listen to music.
+speak|konuşmak|fiil|Do you speak English?|İngilizce konuşuyor musun?|🔀 speak = dil konuşmak (speak English), talk = sohbet etmek. § 🔀 spoke, spoken.
+open|açmak, açık|fiil/sıfat|Open the window, please.|Pencereyi aç lütfen.|🔀 open = açık (sıfat) / açmak (fiil). § 🔀 Turn on = (cihazı) açmak, open = (kapı) açmak.
+close|kapatmak, yakın|fiil|Close the door.|Kapıyı kapat.|🗣️ Fiil 'klouz' (kapatmak), sıfat 'klous' (yakın). § 🔀 shut = kapatmak (daha sert).
+buy|satın almak|fiil|I want to buy a new car.|Yeni bir araba almak istiyorum.|🗣️ by ve bye ile aynı okunur 'bay'. § 🔀 bought (geçmiş).
+sell|satmak|fiil|They sell fresh bread.|Taze ekmek satıyorlar.|🔀 sell = satmak, cell = hücre (aynı okunur). § 🔀 sold (geçmiş).
+wait|beklemek|fiil|Wait for me!|Beni bekle!|⚠️ wait for + kişi: wait for me. § 🗣️ weight (ağırlık) ile aynı okunur.
+stop|durmak, durdurmak|fiil|Stop the car!|Arabayı durdur!|🔀 stop doing = yapmayı bırakmak; stop to do = yapmak için durmak. § 🔀 bus stop = durak.
+walk|yürümek|fiil|I walk to work.|İşe yürüyerek giderim.|🗣️ l okunmaz: 'wook'. § 🔀 go for a walk = yürüyüşe çıkmak; on foot = yürüyerek.
+sleep|uyumak|fiil|I sleep eight hours.|Sekiz saat uyurum.|🔀 sleep = uyumak, go to bed = yatmak, fall asleep = uykuya dalmak. § 🔀 slept.
+wake up|uyanmak|öbek fiil|I wake up at seven.|Yedide uyanırım.|🔀 wake up = uyanmak, get up = yataktan kalkmak. § 🔀 woke up (geçmiş).
+remember|hatırlamak|fiil|I remember your face.|Yüzünü hatırlıyorum.|🔀 remember = hatırlamak, remind = hatırlatmak. § 🗣️ Vurgu ortada: re-MEM-ber.
+forget|unutmak|fiil|Don't forget your keys!|Anahtarlarını unutma!|🔀 forgot, forgotten. § ⚠️ forget to do = yapmayı unutmak.
+find|bulmak|fiil|I can't find my phone.|Telefonumu bulamıyorum.|🔀 find = bulmak, look for = aramak. § 🔀 found (geçmiş).
+lose|kaybetmek|fiil|I always lose my keys.|Anahtarlarımı hep kaybederim.|🗣️ 'luuz' — loose 'luus' (gevşek) ile karışmasın. § 🔀 lost.
+win|kazanmak|fiil|Who will win?|Kim kazanacak?|🔀 win = (yarışma) kazanmak, earn = (para) kazanmak. § ⚠️ 'win money' sadece yarışmada.
+send|göndermek|fiil|Send me a message.|Bana bir mesaj gönder.|🔀 sent (geçmiş). § 🔀 send = göndermek, give = vermek.
+use|kullanmak|fiil/isim|Can I use your phone?|Telefonunu kullanabilir miyim?|🗣️ Fiil 'yuuz', isim 'yuus'. § 🔀 used to = eskiden ...rdım: I used to smoke.
+change|değiştirmek, değişim|fiil/isim|I want to change my job.|İşimi değiştirmek istiyorum.|🔀 change = değişmek / para üstü. § 🔀 change your clothes = üstünü değiştirmek.
+turn|dönmek, sıra|fiil/isim|Turn left. It's your turn.|Sola dön. Sıra sende.|🔀 turn left = sola dön, turn on/off = aç/kapat (cihaz). § 🔀 It's your turn = Sıra sende.
+happen|olmak, meydana gelmek|fiil|What happened?|Ne oldu?|🔀 What happened? = Ne oldu? § ⚠️ happen edilgen olmaz: 'was happened' yanlış.
+believe|inanmak|fiil|I believe you.|Sana inanıyorum.|🔀 believe = inanmak, believe in = -e inanmak (Allah'a, kendine). § 🗣️ 'biliiv'.
+hope|ummak, umut|fiil/isim|I hope you are well.|Umarım iyisindir.|🔀 hope = umut etmek (olabilir), wish = keşke (olmayan şey). § 🔀 I hope so = Umarım öyledir.
+cook|yemek pişirmek|fiil|My wife cooks very well.|Eşim çok iyi yemek yapar.|🔀 cook = aşçı / pişirmek, cooker = ocak (dikkat!). § 🗣️ 'kuk'.
+wash|yıkamak|fiil|Wash your hands.|Ellerini yıka.|🔀 wash up = bulaşık yıkamak (İngiliz). § 🔀 washing machine = çamaşır makinesi.
+clean|temizlemek, temiz|fiil/sıfat|I clean the house on Sunday.|Pazar günü evi temizlerim.|🔀 clean = temiz / temizlemek; tidy = toplu, düzenli. § 🗣️ 'kliin'.
+name|isim, ad|isim|My name is Ali.|Benim adım Ali.|🔀 first name = ad, surname / last name = soyad. § ⚠️ 'My name is ...' / 'I'm ...'.
+thing|şey|isim|I have many things to do.|Yapacak çok şeyim var.|🗣️ 'thing' — think ile karışmasın (sonda g sesi). § 🔀 something / anything / nothing.
+way|yol, yöntem|isim|This is the way to the station.|İstasyonun yolu bu.|🔀 way = yol (yön) / yöntem. § 🔀 by the way = bu arada; No way! = Olamaz!
+place|yer|isim|This is a nice place.|Burası güzel bir yer.|🔀 place = yer, my place = benim evim (günlük). § 🔀 take place = gerçekleşmek.
+world|dünya|isim|It is the best city in the world.|Dünyanın en iyi şehri.|🗣️ Zor telaffuz: 'wörld'. § 🔀 in the world = dünyada.
+life|hayat|isim|Life is beautiful.|Hayat güzel.|🔀 Çoğulu lives 'layvz'. § 🔀 live (fiil) / life (isim).
+hand|el|isim|Give me your hand.|Elini ver.|🔀 on the other hand = öte yandan. § 🔀 handmade = el yapımı.
+eye|göz|isim|She has blue eyes.|Mavi gözleri var.|🗣️ 'ay' — I ile aynı okunur. § 🔀 keep an eye on = göz kulak olmak.
+head|baş, kafa|isim|My head hurts.|Başım ağrıyor.|🗣️ 'hed'. § 🔀 head = baş / müdür (head teacher).
+face|yüz|isim|Wash your face.|Yüzünü yıka.|🔀 face = yüz / yüzleşmek. § 🔀 face to face = yüz yüze.
+room|oda|isim|This room is very big.|Bu oda çok büyük.|🔀 room = oda / yer (There is no room). § 🗣️ 'ruum'.
+door|kapı|isim|Close the door, please.|Kapıyı kapat lütfen.|🗣️ 'doo' (İngiliz). § 🔀 next door = yan kapı (komşu).
+car|araba|isim|I drive my car to work.|İşe arabamla giderim.|🗣️ İngiliz: 'kaa' — r okunmaz. § 🔀 by car = arabayla (the yok).
+money|para|isim|I don't have much money.|Çok param yok.|⚠️ Sayılamaz: much money, 'moneys' yanlış. § 🗣️ 'mani'.
+book|kitap|isim|This book is interesting.|Bu kitap ilginç.|🔀 book = kitap / rezervasyon yapmak (book a table). § 🗣️ 'buk'.
+phone|telefon|isim|My phone is dead.|Telefonumun şarjı bitti.|🗣️ ph = f: 'foun'. § 🔀 phone someone = birini aramak (İngiliz).
+school|okul|isim|My son goes to school.|Oğlum okula gidiyor.|⚠️ go to school (the yok) = öğrenci olarak gitmek. § 🔀 at school = okulda.
+job|iş, meslek|isim|I have a new job.|Yeni bir işim var.|🔀 job sayılabilir (a job), work sayılamaz. § 🔀 What's your job? = Mesleğin ne?
+city|şehir|isim|London is a big city.|Londra büyük bir şehir.|🔀 city = büyük şehir, town = kasaba. § 🔀 Çoğulu cities.
+country|ülke|isim|Turkey is a beautiful country.|Türkiye güzel bir ülke.|🔀 country = ülke / kırsal (the country). § 🗣️ 'kantri'.
+street|sokak|isim|I live on this street.|Bu sokakta oturuyorum.|🔀 on the street (İngiliz: in the street de olur). § 🔀 street şehir içi, road daha genel.
+shop|dükkan, mağaza|isim|The shop opens at nine.|Dükkan dokuzda açılır.|🔀 İngiliz shop, Amerikan store. § 🔀 go shopping = alışverişe gitmek.
+market|pazar, piyasa|isim|We buy fruit at the market.|Meyveyi pazardan alırız.|🔀 market = pazar, supermarket = süpermarket, stock market = borsa.
+office|ofis|isim|I work in an office.|Bir ofiste çalışırım.|🗣️ 'ofis'. § 🔀 post office = postane, office hours = mesai saatleri.
+hospital|hastane|isim|She is in hospital.|O hastanede.|⚠️ İngiliz: 'in hospital' (the yok) = hastanede yatıyor. § 🗣️ Vurgu başta: HOS-pi-tal.
+doctor|doktor|isim|I need to see a doctor.|Doktora görünmem lazım.|🔀 see a doctor = doktora görünmek. § 🔀 doctor's = muayenehane.
+teacher|öğretmen|isim|Our teacher is very nice.|Öğretmenimiz çok iyi.|🔀 teach (öğretmek) + er. § 🔀 learn = öğrenmek, teach = öğretmek.
+student|öğrenci|isim|I am a student.|Ben bir öğrenciyim.|🔀 student = öğrenci, pupil = ilkokul öğrencisi (İngiliz). § 🗣️ 'styuudınt'.
+boy|erkek çocuk|isim|The boy is playing football.|Erkek çocuk futbol oynuyor.|🔀 boy = erkek çocuk, boyfriend = erkek arkadaş (sevgili). § 🗣️ 'boy'.
+girl|kız|isim|The girl has a red bag.|Kızın kırmızı bir çantası var.|🗣️ 'göl' — r yumuşak. § 🔀 girlfriend = kız arkadaş (sevgili).
+baby|bebek|isim|The baby is sleeping.|Bebek uyuyor.|🗣️ 'beybi'. § 🔀 have a baby = bebek sahibi olmak.
+brother|erkek kardeş, abi|isim|I have one brother.|Bir erkek kardeşim var.|🗣️ 'bradır' — th sesi. § 🔀 brothers and sisters = kardeşler (siblings).
+sister|kız kardeş, abla|isim|My sister lives in London.|Kız kardeşim Londra'da yaşıyor.|🔀 sister-in-law = görümce/baldız/yenge. § 🔀 big sister = abla.
+son|oğul|isim|Our son is five.|Oğlumuz beş yaşında.|🗣️ sun (güneş) ile aynı okunur 'san'. § 🔀 son-in-law = damat.
+daughter|kız evlat|isim|They have a daughter.|Bir kızları var.|🗣️ gh okunmaz: 'dootır'. § 🔀 daughter-in-law = gelin.
+husband|koca, eş|isim|Her husband is a teacher.|Kocası öğretmen.|🔀 husband = koca, wife = karı; ikisi de 'eş' (spouse). § 🗣️ 'hazbınd'.
+wife|karı, eş|isim|My wife loves tea.|Eşim çayı çok sever.|🔀 Çoğulu wives. § 🔀 my wife = eşim (erkek söyler).
+parent|ebeveyn|isim|My parents live in Sakarya.|Annem babam Sakarya'da yaşıyor.|🔀 parents = anne-baba. § ⚠️ 'parents' akraba değil; akraba = relatives.
+morning|sabah|isim|Good morning!|Günaydın!|⚠️ in the morning, ama on Monday morning. § 🔀 Good morning = Günaydın.
+afternoon|öğleden sonra|isim|See you this afternoon.|Öğleden sonra görüşürüz.|🔀 Öğlen 12'den akşama kadar. § ⚠️ in the afternoon.
+evening|akşam|isim|Good evening!|İyi akşamlar!|🔀 Good evening = İyi akşamlar (selam); Good night = İyi geceler (vedalaşma).
+week|hafta|isim|I work five days a week.|Haftada beş gün çalışırım.|🗣️ weak (zayıf) ile aynı okunur. § 🔀 weekend = hafta sonu.
+month|ay|isim|I get paid every month.|Her ay maaş alırım.|🗣️ 'manth' — th sesi sonda. § 🔀 monthly = aylık.
+hour|saat (süre)|isim|The film is two hours long.|Film iki saat sürüyor.|🗣️ h okunmaz: 'auır' — our ile aynı. § ⚠️ 'an hour' (a değil).
+minute|dakika|isim|Wait a minute!|Bir dakika bekle!|🗣️ 'minit'. § 🔀 Wait a minute = Bir dakika.
+weekend|hafta sonu|isim|What are you doing at the weekend?|Hafta sonu ne yapıyorsun?|⚠️ İngiliz: at the weekend; Amerikan: on the weekend.
+holiday|tatil|isim|We are going on holiday.|Tatile gidiyoruz.|🔀 İngiliz holiday = tatil; Amerikan vacation. § 🔀 bank holiday = resmi tatil.
+birthday|doğum günü|isim|Happy birthday!|İyi ki doğdun!|🔀 Happy birthday! § 🗣️ 'böthdey' — th sesi.
+breakfast|kahvaltı|isim|I have breakfast at seven.|Yedide kahvaltı yaparım.|🗣️ 'brekfıst' — 'breyk' değil. § ⚠️ have breakfast (the yok).
+lunch|öğle yemeği|isim|Let's have lunch together.|Birlikte öğle yemeği yiyelim.|🔀 have lunch = öğle yemeği yemek. § 🔀 lunch break = öğle arası.
+dinner|akşam yemeği|isim|Dinner is ready!|Akşam yemeği hazır!|🔀 dinner = akşam yemeği (ana öğün); İngiltere'de bazı yerlerde 'tea'.
+tea|çay|isim|Would you like a cup of tea?|Bir fincan çay ister misin?|🔀 İngilizler sütlü çay içer: tea with milk. § 🔀 a cup of tea = bir fincan çay.
+coffee|kahve|isim|A black coffee, please.|Sade bir kahve lütfen.|🗣️ 'kofi'. § 🔀 white coffee = sütlü kahve (İngiliz).
+milk|süt|isim|I drink milk every day.|Her gün süt içerim.|⚠️ Sayılamaz: some milk, a glass of milk.
+bread|ekmek|isim|We need some bread.|Biraz ekmeğe ihtiyacımız var.|🗣️ 'bred' — 'briid' değil. § ⚠️ Sayılamaz: a loaf / a slice of bread.
+egg|yumurta|isim|I eat two eggs for breakfast.|Kahvaltıda iki yumurta yerim.|🔀 boiled egg = haşlanmış, fried egg = sahanda yumurta.
+meat|et|isim|I don't eat much meat.|Çok et yemem.|🗣️ meet (tanışmak) ile aynı okunur. § 🔀 beef = sığır, lamb = kuzu.
+chicken|tavuk|isim|Chicken and rice, please.|Tavuk ve pilav lütfen.|🔀 Hem hayvan hem et. § 🔀 chicken out = korkup vazgeçmek (deyim).
+fish|balık|isim|We eat fish on Fridays.|Cuma günleri balık yeriz.|⚠️ Çoğulu genelde fish: two fish. § 🔀 fish and chips = İngiliz klasiği.
+fruit|meyve|isim|Fruit is good for you.|Meyve sağlığa iyi gelir.|🗣️ 'fruut' — i okunmaz. § ⚠️ Genelde sayılamaz: some fruit.
+apple|elma|isim|An apple a day keeps the doctor away.|Günde bir elma doktoru uzak tutar.|⚠️ an apple (sesli harfle başladığı için). § 🗣️ 'æpıl'.
+sugar|şeker|isim|No sugar, thanks.|Şekersiz, teşekkürler.|🗣️ s 'ş' okunur: 'şugır'. § 🔀 sugar-free = şekersiz.
+salt|tuz|isim|Pass the salt, please.|Tuzu uzatır mısın?|🗣️ 'soolt'. § 🔀 salty = tuzlu.
+table|masa|isim|Dinner is on the table.|Yemek masada.|🔀 table = masa / tablo. § 🔀 set the table = sofrayı kurmak.
+chair|sandalye|isim|Sit on this chair.|Bu sandalyeye otur.|🗣️ 'çeır'. § 🔀 armchair = koltuk.
+bed|yatak|isim|I go to bed at eleven.|On birde yatarım.|🗣️ 'bed' — bad 'bæd' ile karışmasın. § ⚠️ go to bed (the yok).
+window|pencere|isim|Open the window.|Pencereyi aç.|🔀 window = pencere, shop window = vitrin.
+kitchen|mutfak|isim|Mum is in the kitchen.|Annem mutfakta.|🗣️ 'kiçın' — t okunmaz. § 🔀 chicken ile karıştırmayın!
+bathroom|banyo|isim|Where is the bathroom?|Banyo nerede?|🔀 İngiltere'de tuvalet için toilet / loo da denir. § 🗣️ 'baathruum'.
+garden|bahçe|isim|We have a small garden.|Küçük bir bahçemiz var.|🔀 İngiliz garden, Amerikan yard. § 🔀 gardener = bahçıvan.
+flat|daire (ev), düz|isim/sıfat|We live in a flat.|Bir dairede oturuyoruz.|🔀 İngiliz flat, Amerikan apartment. § 🔀 flat = düz / patlak lastik (flat tyre).
+bus|otobüs|isim|I take the bus to work.|İşe otobüsle giderim.|🔀 by bus = otobüsle, get on/off the bus = binmek/inmek. § 🗣️ 'bas'.
+train|tren|isim|The train is late.|Tren gecikti.|🔀 train = tren / antrenman yapmak. § 🔀 by train = trenle.
+road|yol|isim|This road is very busy.|Bu yol çok kalabalık.|🗣️ rode (sürdü) ile aynı okunur. § 🔀 road genel, street şehir içi.
+shoe|ayakkabı|isim|These shoes are new.|Bu ayakkabılar yeni.|🗣️ 'şuu'. § ⚠️ Genelde çift: a pair of shoes.
+clothes|kıyafetler|isim|I need new clothes.|Yeni kıyafetlere ihtiyacım var.|🗣️ 'klouz' (close ile aynı!). § ⚠️ Hep çoğul; tekili yok: a piece of clothing.
+bag|çanta|isim|My bag is heavy.|Çantam ağır.|🗣️ 'bæg' — big ile karışmasın. § 🔀 handbag = el çantası.
+key|anahtar|isim|Where are my keys?|Anahtarlarım nerede?|🗣️ 'kii'. § 🔀 key = anahtar / kilit nokta (key point).
+box|kutu|isim|Put it in the box.|Onu kutuya koy.|🔀 Çoğulu boxes. § 🔀 inbox = gelen kutusu.
+picture|resim, fotoğraf|isim|Take a picture of us.|Bizim bir fotoğrafımızı çek.|🔀 take a picture = fotoğraf çekmek. § 🗣️ 'pikçır'.
+music|müzik|isim|I love Turkish music.|Türk müziğini severim.|⚠️ Sayılamaz: a song, ama 'a music' yanlış. § 🗣️ 'myuuzik'.
+song|şarkı|isim|This is my favourite song.|Bu benim en sevdiğim şarkı.|🔀 sing a song. § ⚠️ song = şarkı, music = müzik (genel).
+film|film|isim|Let's watch a film.|Hadi bir film izleyelim.|🔀 İngiliz film, Amerikan movie. § 🔀 go to the cinema = sinemaya gitmek.
+game|oyun|isim|Let's play a game.|Hadi bir oyun oynayalım.|🔀 game = oyun / maç (Amerikan); İngiliz maç = match.
+story|hikaye|isim|Tell me a story.|Bana bir hikaye anlat.|🔀 İngiliz storey = kat (bina) — farklı yazılır. § 🔀 history = tarih.
+news|haberler|isim|I watch the news every night.|Her akşam haberleri izlerim.|⚠️ Tekil fiil alır: The news is good. § 🗣️ 'nyuuz'.
+question|soru|isim|Can I ask a question?|Bir soru sorabilir miyim?|🗣️ 'kwesçın'. § 🔀 ask a question (make değil).
+answer|cevap, cevaplamak|isim/fiil|What is the answer?|Cevap ne?|🗣️ w okunmaz: 'aansır'. § ⚠️ answer the phone (to yok).
+problem|sorun|isim|No problem!|Sorun değil!|🔀 No problem = Sorun değil / Rica ederim. § 🗣️ 'problım'.
+idea|fikir|isim|That's a good idea.|Bu iyi bir fikir.|🗣️ Vurgu ortada: ay-Dİ-ı. § 🔀 I have no idea = Hiç bilmiyorum.
+word|kelime|isim|What does this word mean?|Bu kelime ne demek?|🗣️ 'wöd'. § 🔀 in other words = başka bir deyişle.
+language|dil (lisan)|isim|English is a useful language.|İngilizce faydalı bir dil.|🗣️ 'læŋgwiç'. § 🔀 body language = beden dili.
+English|İngilizce, İngiliz|isim/sıfat|We are learning English.|İngilizce öğreniyoruz.|⚠️ Hep büyük harf. § 🔀 English = İngilizce / İngiliz; England = İngiltere.
+letter|mektup, harf|isim|I got a letter today.|Bugün bir mektup aldım.|🔀 letter = mektup / harf. § 🗣️ İngiliz: 'letı' — t net.
+number|sayı, numara|isim|What's your phone number?|Telefon numaran ne?|🔀 a number of = birçok, the number of = ...nın sayısı.
+colour|renk|isim|What colour is your car?|Araban ne renk?|🔀 İngiliz colour, Amerikan color. § 🔀 What colour is it? = Ne renk?
+red|kırmızı|sıfat|She has a red coat.|Kırmızı bir paltosu var.|🗣️ read'in geçmiş hali ile aynı okunur. § 🔀 red wine / red-haired.
+blue|mavi|sıfat|The sky is blue.|Gökyüzü mavi.|🗣️ blew (esti) ile aynı okunur. § 🔀 feel blue = hüzünlü hissetmek.
+green|yeşil|sıfat|I like green tea.|Yeşil çayı severim.|🔀 green = yeşil / çevreci. § 🔀 greengrocer = manav.
+black|siyah|sıfat|He has a black car.|Siyah bir arabası var.|🔀 black coffee = sütsüz kahve. § 🗣️ 'blæk'.
+white|beyaz|sıfat|I want white bread.|Beyaz ekmek istiyorum.|🗣️ 'wayt' — h okunmaz. § 🔀 white coffee = sütlü kahve (İngiliz).
+yellow|sarı|sıfat|The taxi is yellow.|Taksi sarı.|🗣️ 'yelou' — 'jelo' değil.
+dog|köpek|isim|Our dog is very friendly.|Köpeğimiz çok dost canlısı.|🗣️ İngiliz: 'dog'. § 🔀 walk the dog = köpeği gezdirmek.
+cat|kedi|isim|The cat is sleeping.|Kedi uyuyor.|🔀 kitten = yavru kedi. § 🗣️ 'kæt'.
+tree|ağaç|isim|There is a big tree in the garden.|Bahçede büyük bir ağaç var.|🗣️ three (üç) ile karışmasın: tree 'trii', three 'thrii'.
+flower|çiçek|isim|These flowers are for you.|Bu çiçekler senin için.|🗣️ flour (un) ile aynı okunur 'flauır'.
+sun|güneş|isim|The sun is hot today.|Bugün güneş yakıyor.|🗣️ son (oğul) ile aynı okunur. § 🔀 sunny = güneşli, Sunday = pazar.
+rain|yağmur|isim/fiil|It is raining again.|Yine yağmur yağıyor.|🔀 It's raining = Yağmur yağıyor. § 🗣️ reign (saltanat) ile aynı okunur.
+weather|hava (durumu)|isim|What's the weather like?|Hava nasıl?|🗣️ whether (-ip -mediği) ile aynı okunur. § ⚠️ Sayılamaz: 'a nice weather' yanlış.
+sea|deniz|isim|We swim in the sea.|Denizde yüzeriz.|🗣️ see (görmek) ile aynı okunur. § 🔀 sea = deniz, ocean = okyanus.
+body|vücut|isim|Exercise is good for your body.|Spor vücuda iyi gelir.|🗣️ 'bodi'. § 🔀 nobody / somebody / anybody.
+heart|kalp|isim|He has a good heart.|İyi kalpli biri.|🗣️ 'haat' — 'hiırt' değil. § 🔀 by heart = ezbere.
+hair|saç|isim|She has long hair.|Uzun saçları var.|⚠️ Sayılamaz (saçlar): Her hair is long. § 🗣️ hare (yaban tavşanı) ile aynı okunur.
+foot|ayak|isim|My foot hurts.|Ayağım ağrıyor.|🔀 Çoğulu feet. § 🔀 on foot = yürüyerek; foot = ayak / 30 cm.
+arm|kol|isim|He broke his arm.|Kolunu kırdı.|🗣️ 'aam'. § 🔀 arm = kol, army = ordu.
+leg|bacak|isim|My legs are tired.|Bacaklarım yoruldu.|🔀 leg = bacak, foot = ayak. § 🔀 Türkçedeki 'ayak' bazen leg olur: My leg hurts.
+mouth|ağız|isim|Open your mouth.|Ağzını aç.|🗣️ 'mauth' — th sonda. § 🔀 Çoğulu mouths.
+become|olmak, haline gelmek|fiil|She wants to become a doctor.|Doktor olmak istiyor.|🔀 became, become. § ⚠️ become + sıfat/isim: become rich, become a doctor.
+begin|başlamak|fiil|The lesson begins at ten.|Ders onda başlıyor.|🔀 began, begun. § 🔀 begin = start (aynı anlam, begin biraz daha resmi).
+seem|gibi görünmek|fiil|You seem tired.|Yorgun görünüyorsun.|🔀 seem + sıfat: You seem tired. § 🔀 look + sıfat ile benzer: You look tired.
+grow|büyümek, yetiştirmek|fiil|Children grow fast.|Çocuklar hızlı büyür.|🔀 grow up = büyümek (insan), grow = yetiştirmek (bitki). § 🔀 grew, grown.
+move|hareket etmek, taşınmak|fiil|We moved to a new house.|Yeni bir eve taşındık.|🔀 move = taşınmak / hareket etmek. § 🔀 movie = film.
+follow|takip etmek|fiil|Follow me, please.|Beni takip edin lütfen.|🔀 following = sonraki / takip eden. § 🗣️ 'folou'.
+lead|liderlik etmek, yol açmak|fiil|She leads a big team.|Büyük bir ekibi yönetiyor.|🗣️ Fiil 'liid' (yönetmek), isim 'led' (kurşun). § 🔀 led (geçmiş).
+spend|harcamak, geçirmek|fiil|I spend too much money.|Çok fazla para harcıyorum.|🔀 spend money = para harcamak, spend time = zaman geçirmek. § 🔀 spent.
+offer|teklif etmek, teklif|fiil/isim|Can I offer you a drink?|Size bir içecek ikram edebilir miyim?|🔀 offer = teklif (etmek), special offer = kampanya. § 🗣️ 'ofır'.
+consider|düşünmek, göz önüne almak|fiil|Please consider my idea.|Lütfen fikrimi bir düşünün.|🗣️ Vurgu ortada: con-SI-der. § 🔀 consider doing = yapmayı düşünmek.
+appear|ortaya çıkmak, görünmek|fiil|A man appeared at the door.|Kapıda bir adam belirdi.|🔀 appear = görünmek / ortaya çıkmak, disappear = kaybolmak.
+expect|beklemek, ummak|fiil|I expect him at six.|Onu altıda bekliyorum.|🔀 expect = beklemek (beklenti), wait = beklemek (zaman geçirmek). § ⚠️ 'I am expecting a baby' = Hamileyim.
+build|inşa etmek|fiil|They are building a new road.|Yeni bir yol inşa ediyorlar.|🗣️ u okunmaz: 'bild'. § 🔀 built, building = bina.
+stay|kalmak|fiil|Stay with us tonight.|Bu gece bizde kal.|🔀 stay = kalmak (bir yerde), remain = kalmak (durumda). § 🔀 stay at a hotel.
+fall|düşmek|fiil|Be careful, don't fall!|Dikkat et, düşme!|🔀 fell, fallen. § 🔀 Amerikan fall = sonbahar (İngiliz autumn).
+cut|kesmek|fiil|Cut the bread, please.|Ekmeği kes lütfen.|🔀 cut-cut-cut (üçü aynı). § 🔀 cut down = azaltmak.
+reach|ulaşmak|fiil|We reached London at night.|Londra'ya gece vardık.|🔀 reach = ulaşmak (to yok): reach London. § ⚠️ 'reach to London' yanlış.
+decide|karar vermek|fiil|I can't decide.|Karar veremiyorum.|🔀 decide to do = yapmaya karar vermek. § 🔀 decision = karar.
+explain|açıklamak|fiil|Can you explain this word?|Bu kelimeyi açıklayabilir misin?|⚠️ explain something to someone: Explain it to me. § ⚠️ 'Explain me' yanlış.
+choose|seçmek|fiil|Choose a card.|Bir kart seç.|🗣️ 'çuuz'. § 🔀 chose 'çouz', chosen. § 🔀 choice = seçim.
+carry|taşımak|fiil|Can you carry this bag?|Bu çantayı taşıyabilir misin?|🔀 carry = taşımak (elde), wear = giymek. § 🔀 carried.
+catch|yakalamak|fiil|Catch the ball!|Topu yakala!|🔀 caught 'koot'. § 🔀 catch a bus = otobüse yetişmek, catch a cold = soğuk almak.
+drive|araba sürmek|fiil|I drive to work every day.|Her gün işe arabayla giderim.|🔀 drove, driven. § 🔀 driver = sürücü, driving licence = ehliyet (İngiliz).
+fly|uçmak|fiil|We fly to London tomorrow.|Yarın Londra'ya uçuyoruz.|🔀 flew, flown. § 🔀 fly = sinek (isim).
+travel|seyahat etmek|fiil|I love to travel.|Seyahat etmeyi seviyorum.|🔀 İngiliz travelled (çift l). § 🔀 trip = gezi, journey = yolculuk.
+visit|ziyaret etmek|fiil|We visit my parents on Sunday.|Pazar günü ailemi ziyaret ederiz.|⚠️ visit + yer/kişi (to yok): visit my parents. § 🔀 visitor = ziyaretçi.
+arrive|varmak, ulaşmak|fiil|The train arrives at five.|Tren beşte varıyor.|⚠️ arrive in + şehir/ülke, arrive at + bina. § ⚠️ 'arrive to' yanlış.
+return|geri dönmek|fiil|I will return on Monday.|Pazartesi döneceğim.|🔀 return = geri dönmek / iade etmek. § 🔀 return ticket = gidiş-dönüş (İngiliz).
+enter|girmek|fiil|Please enter your password.|Lütfen şifrenizi girin.|⚠️ enter a room (into yok). § 🔀 Enter = (klavye) giriş tuşu.
+fill|doldurmak|fiil|Fill the glass with water.|Bardağı suyla doldur.|🔀 fill in a form = form doldurmak (İngiliz), fill out (Amerikan).
+finish|bitirmek|fiil|I finish work at five.|İşi beşte bitiririm.|🔀 finish doing: I finished eating. § 🔀 Have you finished? = Bitirdin mi?
+fix|tamir etmek, düzeltmek|fiil|Can you fix my phone?|Telefonumu tamir edebilir misin?|🔀 fix = tamir etmek / ayarlamak (fix a date). § 🔀 repair daha resmi.
+break|kırmak, mola|fiil/isim|Don't break the glass!|Bardağı kırma!|🔀 broke, broken. § 🔀 break = mola; break up = ayrılmak (sevgililer).
+hold|tutmak|fiil|Hold my hand.|Elimi tut.|🔀 held. § 🔀 Hold on! = Bekle! (telefonda da).
+throw|atmak, fırlatmak|fiil|Throw the ball to me.|Topu bana at.|🗣️ 'throu'. § 🔀 threw, thrown. § 🔀 throw away = çöpe atmak.
+pull|çekmek|fiil|Pull the door.|Kapıyı çek.|🔀 Kapıdaki PULL = çekiniz, PUSH = itiniz. § 🗣️ 'pul'.
+push|itmek|fiil|Push the button.|Düğmeye bas.|🔀 push = itmek / basmak (düğme). § 🗣️ 'puş'.
+draw|çizmek|fiil|My son likes to draw.|Oğlum resim çizmeyi sever.|🔀 draw = çizmek (kalemle), paint = boyamak. § 🔀 It's a draw = Berabere.
+sing|şarkı söylemek|fiil|She sings very well.|Çok güzel şarkı söylüyor.|🔀 sang, sung. § 🔀 singer = şarkıcı.
+dance|dans etmek|fiil|Let's dance!|Hadi dans edelim!|🗣️ İngiliz: 'daans'. § 🔀 dancer = dansçı.
+smile|gülümsemek|fiil/isim|Smile for the photo!|Fotoğraf için gülümse!|🔀 smile = sessiz gülümseme, laugh = sesli gülme.
+laugh|gülmek|fiil|Friends makes me laugh.|Friends beni güldürüyor.|🗣️ gh 'f' okunur: 'laaf'. § ⚠️ laugh at = -e gülmek (alay); laugh with = birlikte gülmek.
+cry|ağlamak|fiil|The baby is crying.|Bebek ağlıyor.|🔀 cry = ağlamak / bağırmak. § 🔀 cried.
+worry|endişelenmek|fiil|Don't worry!|Merak etme, endişelenme!|🔀 worry about = -i dert etmek. § 🔀 Don't worry = Merak etme.
+agree|aynı fikirde olmak|fiil|I agree with you.|Sana katılıyorum.|⚠️ 'I am agree' yanlış: I agree. § 🔀 agree with someone, agree to a plan.
+allow|izin vermek|fiil|Smoking is not allowed.|Sigara içmek yasak.|🗣️ 'ılau'. § 🔀 be allowed to = -mesine izin verilmek.
+add|eklemek|fiil|Add some salt.|Biraz tuz ekle.|🔀 add = eklemek / toplamak. § 🔀 address = adres.
+count|saymak|fiil|Count to ten.|Ona kadar say.|🔀 count = saymak; count on = güvenmek. § 🔀 account = hesap.
+check|kontrol etmek|fiil|Check your email.|E-postanı kontrol et.|🔀 check = kontrol etmek; Amerikan check = restoran hesabı. § 🔀 check in / check out = otele giriş / çıkış.
+plan|plan, planlamak|isim/fiil|What is the plan for today?|Bugünün planı ne?|🔀 İngiliz: planned, planning (çift n). § 🔀 plan to do = yapmayı planlamak.
+prepare|hazırlamak|fiil|I am preparing dinner.|Akşam yemeğini hazırlıyorum.|🔀 prepare for = -e hazırlanmak. § 🔀 ready = hazır.
+share|paylaşmak|fiil|Let's share the pizza.|Pizzayı paylaşalım.|🔀 share = paylaşmak / hisse senedi (finans!). § 🔀 shareholder = hissedar.
+save|kurtarmak, biriktirmek|fiil|I save money every month.|Her ay para biriktiririm.|🔀 save money = para biriktirmek, save a life = hayat kurtarmak, save a file = kaydetmek.
+cost|mal olmak, maliyet|fiil/isim|How much does it cost?|Bu ne kadar?|🔀 cost-cost-cost. § 🔀 How much does it cost? = Ne kadar tutar?
+borrow|ödünç almak|fiil|Can I borrow your pen?|Kalemini ödünç alabilir miyim?|🔀 borrow FROM someone = -den ödünç almak. § ⚠️ borrow alır, lend verir.
+lend|ödünç vermek|fiil|Can you lend me ten pounds?|Bana on pound borç verebilir misin?|🔀 lend TO someone = -e ödünç vermek. § 🔀 lent (geçmiş).
+miss|özlemek, kaçırmak|fiil|I miss you.|Seni özledim.|🔀 I miss you = Seni özledim; I missed the bus = otobüsü kaçırdım.
+die|ölmek|fiil|My plant died.|Bitkim öldü.|🔀 died, dead (sıfat): He is dead. § 🗣️ dye (boya) ile aynı okunur.
+marry|evlenmek|fiil|Will you marry me?|Benimle evlenir misin?|⚠️ marry someone (with yok): She married Ali. § 🔀 get married = evlenmek.
+rich|zengin|sıfat|He is very rich.|O çok zengin.|🔀 rich = zengin / yağlı-ağır (yemek). § 🔀 wealthy daha resmi.
+poor|fakir, zavallı|sıfat|They are poor but happy.|Fakirler ama mutlular.|🔀 poor = fakir / zavallı. § 🗣️ 'poo' (İngiliz).
+cheap|ucuz|sıfat|This shop is cheap.|Bu dükkan ucuz.|🔀 cheap = ucuz (bazen kalitesiz anlamı da taşır). § 🗣️ 'çiip' — chip 'çip' ile karışmasın.
+expensive|pahalı|sıfat|London is very expensive.|Londra çok pahalı.|🔀 Zıttı cheap. § 🗣️ Vurgu ortada: ex-PEN-sive.
+fast|hızlı|sıfat/zarf|He drives too fast.|Çok hızlı araba sürüyor.|🔀 fast hem sıfat hem zarf: a fast car, drive fast ('fastly' yok!).
+slow|yavaş|sıfat|The internet is slow.|İnternet yavaş.|🔀 slow (sıfat), slowly (zarf). § 🔀 Slow down! = Yavaşla!
+early|erken|sıfat/zarf|I get up early.|Erken kalkarım.|🔀 early hem sıfat hem zarf ('early-ly' yok). § 🗣️ 'öli'.
+late|geç|sıfat/zarf|Sorry I'm late.|Geç kaldığım için kusura bakma.|🔀 late = geç, lately = son zamanlarda (dikkat!). § 🔀 later = daha sonra.
+full|dolu, tok|sıfat|The bus is full.|Otobüs dolu.|🔀 I'm full = Doydum. § 🔀 full of = ile dolu.
+empty|boş|sıfat|The fridge is empty.|Buzdolabı boş.|🗣️ 'emti'. § 🔀 Zıttı full.
+quiet|sessiz|sıfat|Be quiet, please.|Sessiz olun lütfen.|🗣️ 'kwayıt' (iki hece). § 🔀 quite 'kwayt' (oldukça) ile karışmasın.
+loud|yüksek sesli|sıfat|The music is too loud.|Müzik çok yüksek.|🔀 loud = yüksek sesli, aloud = sesli olarak (read aloud).
+safe|güvenli|sıfat|Is it safe here?|Burası güvenli mi?|🔀 safe = güvenli / kasa. § 🔀 safety = güvenlik.
+dangerous|tehlikeli|sıfat|This road is dangerous.|Bu yol tehlikeli.|🗣️ 'deynccırıs'. § 🔀 danger = tehlike.
+strong|güçlü|sıfat|This coffee is very strong.|Bu kahve çok sert.|🔀 strong coffee = sert kahve. § 🔀 strength = güç.
+weak|zayıf|sıfat|I feel weak today.|Bugün kendimi halsiz hissediyorum.|🗣️ week (hafta) ile aynı okunur. § 🔀 weakness = zayıflık.
+tired|yorgun|sıfat|I am so tired.|Çok yorgunum.|🔀 tired = yorgun (siz), tiring = yorucu (iş). § ⚠️ 'I am tiring' = Ben yorucuyum (yanlış anlam!).
+hungry|aç|sıfat|Are you hungry?|Aç mısın?|🗣️ 'hangri' — angry 'ængri' (kızgın) ile karışmasın.
+thirsty|susamış|sıfat|I am thirsty.|Susadım.|🗣️ 'thösti' — thirty (otuz) ile karışmasın.
+ill|hasta|sıfat|I feel ill today.|Bugün kendimi hasta hissediyorum.|🔀 İngiliz ill, Amerikan sick; feel sick = midesi bulanmak (İngiliz).
+busy|meşgul|sıfat|I am busy at the moment.|Şu an meşgulüm.|🗣️ 'bizi'. § 🔀 business = iş, ticaret.
+ready|hazır|sıfat|Are you ready?|Hazır mısın?|🗣️ 'redi'. § 🔀 get ready = hazırlanmak.
+possible|mümkün|sıfat|Is it possible?|Mümkün mü?|🔀 impossible = imkansız. § 🔀 as soon as possible = en kısa zamanda.
+difficult|zor|sıfat|This word is difficult.|Bu kelime zor.|🔀 difficult = hard (zor). § 🔀 difficulty = zorluk.
+simple|basit|sıfat|The answer is simple.|Cevap basit.|🔀 simple = basit, easy = kolay. § 🔀 simply = sadece / basitçe.
+clear|açık, net|sıfat|Is that clear?|Anlaşıldı mı?|🔀 clear = net / berrak / açık (gökyüzü). § 🔀 clearly = açıkça.
+dark|karanlık, koyu|sıfat|It gets dark early in winter.|Kışın erken kararıyor.|🔀 dark blue = lacivert. § 🔀 It gets dark = Hava kararıyor.
+light|ışık, hafif|isim/sıfat|Turn on the light.|Işığı aç.|🔀 light = ışık / hafif / açık renk (light blue). § 🗣️ 'layt'.
+heavy|ağır|sıfat|This box is heavy.|Bu kutu ağır.|🗣️ 'hevi'. § 🔀 heavy rain = şiddetli yağmur, heavy traffic = yoğun trafik.
+warm|ılık, sıcak|sıfat|It is warm today.|Bugün hava ılık.|🗣️ 'woom' — worm (solucan) ile karışmasın.
+lovely|çok hoş, sevimli|sıfat|What a lovely day!|Ne kadar güzel bir gün!|🔀 İngilizlerin favori kelimesi: Lovely! = Çok güzel! § ⚠️ lovely sıfattır, zarf değil.
+funny|komik|sıfat|Joey is very funny.|Joey çok komik.|🔀 funny = komik / tuhaf. § 🔀 fun = eğlenceli: It was fun (funny değil).
+interesting|ilginç|sıfat|This film is interesting.|Bu film ilginç.|🔀 interesting = ilginç (şey), interested = ilgili (kişi): I'm interested in finance.
+boring|sıkıcı|sıfat|The meeting was boring.|Toplantı sıkıcıydı.|🔀 boring = sıkıcı (şey), bored = sıkılmış (kişi). § ⚠️ 'I am boring' = Ben sıkıcıyım!
+favourite|en sevilen, favori|sıfat|My favourite food is kebab.|En sevdiğim yemek kebap.|🔀 İngiliz favourite, Amerikan favorite. § ⚠️ 'most favourite' yanlış.
+special|özel|sıfat|Today is a special day.|Bugün özel bir gün.|🗣️ 'speşıl'. § 🔀 especially = özellikle.
+popular|popüler|sıfat|Friends is very popular.|Friends çok popüler.|🗣️ Vurgu başta: PO-pu-lar. § 🔀 popular with = arasında popüler.
+famous|ünlü|sıfat|He is a famous actor.|O ünlü bir oyuncu.|🔀 famous for = ile ünlü. § 🗣️ 'feymıs'.
+whole|bütün, tüm|sıfat|I ate the whole cake.|Bütün keki yedim.|🗣️ w okunmaz: 'houl' — hole (delik) ile aynı. § 🔀 the whole day = bütün gün.
+own|kendi, sahip olmak|sıfat/fiil|I have my own car.|Kendi arabam var.|🗣️ 'oun'. § 🔀 on my own = tek başıma. § 🔀 owner = sahip.
+best|en iyi|sıfat|You are the best!|Sen en iyisisin!|🔀 good → better → best. § 🔀 All the best = En iyi dileklerimle.
+better|daha iyi|sıfat|I feel better today.|Bugün daha iyiyim.|🔀 better than = -den daha iyi. § 🔀 You'd better = ...san iyi olur.
+worse|daha kötü|sıfat|The weather is getting worse.|Hava kötüleşiyor.|🔀 bad → worse → worst. § 🗣️ 'wös'.
+after|-den sonra|edat|Let's walk after dinner.|Yemekten sonra yürüyelim.|🔀 after + isim/cümle; afterwards = sonrasında (tek başına). § 🔀 after all = sonuçta.
+before|-den önce|edat|Wash your hands before lunch.|Öğle yemeğinden önce ellerini yıka.|🔀 before = önce; ago = önce (süre sonrası): 2 years ago.
+during|sırasında|edat|I sleep during the film.|Film sırasında uyuyorum.|🔀 during + isim (during the film), while + cümle (while I was eating).
+until|-e kadar|edat/bağlaç|Wait until six.|Altıya kadar bekle.|🔀 until = till (aynı). § 🔀 by = en geç (by Friday).
+since|-den beri|edat|I have lived here since 2020.|2020'den beri burada yaşıyorum.|🔀 since + başlangıç (since 2020), for + süre (for 5 years).
+between|arasında|edat|The bank is between the shop and the café.|Banka dükkanla kafenin arasında.|🔀 between = iki şey arası, among = çok şey arası.
+under|altında|edat|The cat is under the table.|Kedi masanın altında.|🔀 under = altında, below = aşağısında (seviye). § 🔀 under 18 = 18 yaş altı.
+over|üzerinde, bitmiş|edat/zarf|The game is over.|Oyun bitti.|🔀 It's over = Bitti. § 🔀 over = üzerinde / -den fazla (over 100).
+into|içine|edat|Come into the kitchen.|Mutfağa gel.|🔀 into hareket bildirir (go into), in durum bildirir (be in).
+out|dışarı|zarf|Get out!|Dışarı çık!|🔀 go out = dışarı çıkmak / eğlenmeye gitmek. § 🔀 out of = -den dışarı.
+up|yukarı|zarf|Stand up, please.|Ayağa kalk lütfen.|🔀 What's up? = Naber? § 🔀 up = yukarı; fiillerle anlam değiştirir: give up, get up.
+down|aşağı|zarf|Sit down, please.|Oturun lütfen.|🔀 sit down, slow down, calm down. § 🔀 downstairs = alt kat.
+near|yakınında|edat|I live near the station.|İstasyonun yakınında oturuyorum.|🔀 near = yakın, nearby = civarda, nearly = neredeyse (dikkat!).
+far|uzak|sıfat/zarf|Is it far from here?|Buradan uzak mı?|🔀 How far? = Ne kadar uzak? § 🔀 far = çok (karşılaştırmada): far better.
+behind|arkasında|edat|The car park is behind the shop.|Otopark dükkanın arkasında.|🔀 Zıttı in front of. § 🗣️ 'bihaynd'.
+next to|yanında|edat|Sit next to me.|Yanıma otur.|🔀 next to = beside = yanında. § ⚠️ besides (s ile) = ayrıca.
+inside|içeride|zarf|Let's go inside.|Hadi içeri girelim.|🔀 Zıttı outside. § 🔀 inside out = ters yüz.
+outside|dışarıda|zarf|The children are outside.|Çocuklar dışarıda.|🔀 outside = dışarıda. § 🔀 outdoor = açık hava.
+through|içinden, boyunca|edat|We walked through the park.|Parkın içinden yürüdük.|🗣️ 'thruu' — threw (attı) ile aynı okunur. § 🔀 though (-e rağmen), thorough (titiz) ile karışır.
+around|etrafında, civarında|edat|Let's walk around the city.|Şehirde dolaşalım.|🔀 around = etrafında / yaklaşık (around 10). § 🔀 look around = etrafa bakmak.
+across|karşısında, karşıya|edat|The shop is across the road.|Dükkan yolun karşısında.|🔀 across = karşıya (yüzeyde), through = içinden. § 🗣️ 'ıkros'.
+against|karşı|edat|I am against this idea.|Bu fikre karşıyım.|🗣️ 'ıgenst'. § 🔀 against = karşı (fikir, maç).
+without|-sız, olmadan|edat|Tea without sugar, please.|Şekersiz çay lütfen.|🔀 without + isim/-ing: without sugar, without saying.
+only|sadece, yalnızca|zarf|I only have five pounds.|Sadece beş poundum var.|🔀 only = sadece, the only = tek (the only child = tek çocuk).
+still|hâlâ|zarf|I am still at work.|Hâlâ işteyim.|🔀 still = hâlâ; yet = henüz (olumsuz/soru). § 🔀 Stand still = Kıpırdama.
+already|zaten, çoktan|zarf|I have already eaten.|Zaten yedim.|🔀 already olumlu cümlede, yet olumsuz/soruda: Have you eaten yet?
+yet|henüz|zarf|I haven't finished yet.|Henüz bitirmedim.|🔀 yet = henüz (not yet), still = hâlâ. § 🔀 yes ile karışmasın!
+soon|yakında|zarf|See you soon!|Yakında görüşürüz!|🔀 soon = yakında, early = erken. § 🔀 as soon as = ...ır ...ırmaz.
+often|sık sık|zarf|We often watch films.|Sık sık film izleriz.|🗣️ t genelde okunmaz: 'ofın'. § ⚠️ Fiilden önce: I often go.
+sometimes|bazen|zarf|Sometimes I cook dinner.|Bazen akşam yemeğini ben yaparım.|🔀 sometimes = bazen, sometime = bir ara (gelecekte).
+usually|genellikle|zarf|I usually get up at seven.|Genellikle yedide kalkarım.|🗣️ 'yuujuıli'. § ⚠️ Fiilden önce: I usually get up.
+maybe|belki|zarf|Maybe tomorrow.|Belki yarın.|🔀 maybe (tek kelime) = belki, may be (iki kelime) = olabilir.
+probably|muhtemelen|zarf|It will probably rain.|Muhtemelen yağmur yağacak.|🔀 probably = muhtemelen (maybe'den güçlü). § 🗣️ 'probıbli'.
+almost|neredeyse|zarf|I am almost ready.|Neredeyse hazırım.|🔀 almost = nearly (neredeyse). § ⚠️ 'almost all' doğru, 'almost of' yanlış.
+enough|yeterli|belirleyici|I have enough money.|Yeterince param var.|🗣️ gh 'f' okunur: 'inaf'. § ⚠️ Sıfattan sonra: big enough; isimden önce: enough money.
+too|de/da, fazla|zarf|I like it too.|Ben de seviyorum.|🔀 too = de/da (cümle sonu) / fazla (too hot). § 🗣️ two ve to ile aynı okunur.
+quite|oldukça|zarf|It is quite cold today.|Bugün oldukça soğuk.|🗣️ 'kwayt'. § 🔀 quiet (sessiz) ile karışmasın. § 🔀 İngilizcede 'quite good' = fena değil.
+so|öyle, bu yüzden|zarf/bağlaç|I was tired, so I slept.|Yorgundum, bu yüzden uyudum.|🔀 so = bu yüzden / çok (so happy). § 🔀 I think so = Sanırım öyle.
+then|sonra, o zaman|zarf|First eat, then sleep.|Önce ye, sonra uyu.|🔀 then = sonra / o zaman; than = -den daha (bigger than).
+well|iyi, peki|zarf/ünlem|You speak English well.|İngilizceyi iyi konuşuyorsun.|🔀 well = iyi (zarf: speak well) / Well... = Şey... § 🔀 as well = de/da.
+actually|aslında|zarf|Actually, I don't like coffee.|Aslında kahve sevmem.|⚠️ 'aktüel' (şu anki) demek değil! actually = aslında. § 🔀 currently = şu anda.
+together|birlikte|zarf|We learn English together.|Birlikte İngilizce öğreniyoruz.|🗣️ Vurgu ortada: to-GE-ther. § 🔀 get together = bir araya gelmek.
+alone|yalnız|sıfat/zarf|I live alone.|Yalnız yaşıyorum.|🔀 alone = yalnız (tek başına), lonely = yalnız hisseden (duygusal).
+everyone|herkes|zamir|Hello everyone!|Herkese merhaba!|⚠️ Tekil fiil: Everyone is here. § 🔀 everyone = everybody.
+everything|her şey|zamir|Everything is fine.|Her şey yolunda.|⚠️ Tekil fiil: Everything is fine.
+something|bir şey|zamir|I want something to eat.|Yiyecek bir şey istiyorum.|🔀 something olumlu, anything soru/olumsuz. § 🔀 something else = başka bir şey.
+nothing|hiçbir şey|zamir|There is nothing in the fridge.|Buzdolabında hiçbir şey yok.|⚠️ 'I don't know nothing' yanlış: I know nothing / I don't know anything.
+someone|birisi|zamir|Someone is at the door.|Kapıda biri var.|🔀 someone = somebody. § 🔀 Soruda anyone: Is anyone here?
+anything|herhangi bir şey|zamir|Do you need anything?|Bir şeye ihtiyacın var mı?|🔀 Anything else? = Başka bir şey? § 🔀 olumlu cümlede 'herhangi bir şey': Ask me anything.
+every|her|belirleyici|I call my mum every day.|Annemi her gün ararım.|⚠️ every + tekil isim: every day ('every days' yanlış).
+each|her bir|belirleyici|Each player has ten cards.|Her oyuncunun on kartı var.|🔀 each = her biri (tek tek), every = her (genel).
+both|her ikisi|belirleyici|We both like tea.|İkimiz de çay severiz.|🔀 both ... and = hem ... hem: both tea and coffee.
+few|az, birkaç|belirleyici|I have a few friends here.|Burada birkaç arkadaşım var.|🔀 a few = birkaç (olumlu), few = çok az (olumsuz). § 🔀 sayılabilenle; sayılamayanla a little.
+less|daha az|belirleyici|Eat less sugar.|Daha az şeker ye.|🔀 less sayılamayanla (less sugar), fewer sayılabilenle (fewer people).
+most|çoğu, en|belirleyici|Most people like music.|Çoğu insan müziği sever.|🔀 most people = çoğu insan (of yok); most of the people = insanların çoğu.
+half|yarım, yarı|isim|Half an hour.|Yarım saat.|🗣️ l okunmaz: 'haaf'. § 🔀 half past six = altı buçuk.
+a lot|çok, epey|kalıp|Thanks a lot!|Çok teşekkürler!|🔀 a lot of = bir sürü (her türlü isim). § 🔀 Thanks a lot = Çok teşekkürler.
+part|parça, bölüm|isim|This is the best part.|Bu en iyi kısım.|🔀 part-time = yarı zamanlı. § 🔀 take part in = katılmak.
+end|son, bitirmek|isim/fiil|The film has a happy end.|Filmin sonu mutlu bitiyor.|🔀 in the end = sonunda; at the end of = -in sonunda.
+side|taraf, yan|isim|Which side are you on?|Hangi taraftasın?|🔀 side by side = yan yana. § 🔀 Whose side are you on? = Kimin tarafındasın?
+top|üst, tepe|isim|Put it on the top shelf.|En üst rafa koy.|🔀 on top of = üstünde. § 🔀 top = en iyi (top student).
+back|arka, geri|zarf/isim|I'll be back soon.|Birazdan dönerim.|🔀 back = arka / sırt / geri. § 🔀 I'll be back = Döneceğim.
+middle|orta|isim|The house is in the middle of the city.|Ev şehrin ortasında.|🔀 in the middle of = ortasında. § 🔀 middle-aged = orta yaşlı.
+group|grup|isim|We are a big group.|Biz kalabalık bir grubuz.|🗣️ 'gruup'. § 🔀 group = grup / şirketler grubu.
+team|takım|isim|Our team won!|Takımımız kazandı!|🔀 İngilizcede team are/is ikisi de olur. § 🔀 teamwork = takım çalışması.
+company|şirket|isim|I work for a big company.|Büyük bir şirkette çalışıyorum.|🔀 company = şirket / arkadaşlık (I enjoy your company). § 🔀 firm = firma.
+business|iş, ticaret|isim|How is business?|İşler nasıl?|🗣️ 'biznis' — i okunmaz. § 🔀 Mind your own business = Kendi işine bak.
+price|fiyat|isim|The price is too high.|Fiyat çok yüksek.|🔀 price = fiyat, cost = maliyet, prize = ödül (karışır!).
+bank|banka|isim|I work near the bank.|Bankanın yakınında çalışıyorum.|🔀 bank = banka / nehir kıyısı. § 🔀 bank account = banka hesabı.
+card|kart|isim|Can I pay by card?|Kartla ödeyebilir miyim?|🔀 pay by card = kartla ödemek. § 🔀 credit card / debit card.
+party|parti|isim|Come to my party!|Partime gel!|🔀 party = parti (eğlence) / siyasi parti. § 🔀 have a party = parti vermek.
+gift|hediye|isim|This is a gift for you.|Bu senin için bir hediye.|🔀 gift = present (hediye). § 🔀 gift = yetenek de demek (a gift for music).
+trip|gezi, yolculuk|isim|We had a great trip.|Harika bir gezi yaptık.|🔀 trip = kısa gezi, journey = yolculuk, travel = seyahat (genel).
+ticket|bilet|isim|Two tickets, please.|İki bilet lütfen.|🔀 single = tek yön, return = gidiş-dönüş (İngiliz). § 🗣️ 'tikit'.
+plane|uçak|isim|The plane is late.|Uçak rötarlı.|🗣️ plain (sade) ile aynı okunur. § 🔀 by plane = uçakla.
+airport|havalimanı|isim|I'll pick you up at the airport.|Seni havalimanından alırım.|🔀 at the airport = havalimanında. § 🗣️ 'eıpoot'.
+hotel|otel|isim|Our hotel is near the sea.|Otelimiz denize yakın.|🗣️ Vurgu sonda: ho-TEL. § 🔀 stay at a hotel.
+restaurant|restoran|isim|Let's go to a restaurant.|Hadi bir restorana gidelim.|🗣️ 'restront' (kısa). § 🔀 book a table = masa ayırtmak.
+bill|hesap, fatura|isim|Can we have the bill, please?|Hesabı alabilir miyiz lütfen?|🔀 İngiliz bill = restoran hesabı / fatura; Amerikan check. § 🔀 Can we have the bill, please?
+fun|eğlence|isim|Have fun!|İyi eğlenceler!|🔀 fun = eğlence (It was fun), funny = komik. § ⚠️ 'very fun' yerine 'a lot of fun' daha doğru.
+reason|sebep|isim|There is a reason for this.|Bunun bir sebebi var.|🔀 reason for = -in sebebi. § 🗣️ 'riizın'.
+example|örnek|isim|Can you give an example?|Bir örnek verebilir misin?|🔀 for example = örneğin (e.g.). § 🗣️ 'igzaampıl'.
+fact|gerçek, olgu|isim|That's a fact.|Bu bir gerçek.|🔀 in fact = aslında. § 🔀 fact = gerçek (bilgi), truth = doğruluk.
+moment|an|isim|Wait a moment, please.|Bir dakika bekleyin lütfen.|🔀 at the moment = şu anda. § 🔀 Just a moment = Bir dakika.
+point|nokta, puan|isim|That's a good point.|Bu iyi bir nokta.|🔀 What's the point? = Ne anlamı var? § 🔀 point = puan (maç).
+age|yaş, çağ|isim|What age is your son?|Oğlun kaç yaşında?|🔀 at the age of 30 = 30 yaşında. § 🔀 for ages = çok uzun süredir.
+health|sağlık|isim|Health is important.|Sağlık önemli.|🗣️ 'helth' — th sonda. § 🔀 healthy = sağlıklı.
+mind|akıl, zihin|isim/fiil|Do you mind?|Sakıncası var mı?|🔀 Do you mind? = Sakıncası var mı? / Never mind = Boş ver.
+dream|rüya, hayal|isim/fiil|I had a strange dream.|Tuhaf bir rüya gördüm.|🔀 have a dream = rüya görmek (see değil). § 🔀 dreamt / dreamed.
+peace|barış|isim|We want peace.|Barış istiyoruz.|🗣️ piece (parça) ile aynı okunur. § 🔀 peaceful = huzurlu.
+truth|gerçek, doğruluk|isim|Tell me the truth.|Bana doğruyu söyle.|🔀 tell the truth = doğruyu söylemek. § 🔀 true (sıfat).
+mistake|hata|isim|Sorry, my mistake.|Pardon, benim hatam.|⚠️ make a mistake (do değil). § 🔀 by mistake = yanlışlıkla.
+chance|şans, fırsat|isim|Give me a chance.|Bana bir şans ver.|🔀 chance = şans (fırsat/olasılık), luck = şans (talih).
+luck|şans|isim|Good luck!|Bol şans!|🔀 Good luck! = Bol şans! § 🔀 lucky = şanslı.
+kind|nazik, tür|sıfat/isim|She is very kind.|O çok nazik.|🔀 kind = nazik / tür (What kind of...?). § 🔀 kind of = biraz, gibi (günlük).
+rest|dinlenmek, geri kalan|isim/fiil|You need some rest.|Biraz dinlenmeye ihtiyacın var.|🔀 rest = dinlenmek / geri kalan (the rest). § 🔀 restroom = tuvalet (Amerikan).`;
 const WORDS = RAW.trim().split("\n").map(l=>{const [en,tr,t,ex,ext,nt]=l.split("|");return {en,tr,t,ex,ext,nt};});
-const N = WORDS.length, PKG = 100, PKGS = Math.ceil(N/PKG);
-const TIME = 10, REVEAL = 5, ROUND = 20;
+const N = WORDS.length;
+const TIME = 10, REVEAL = 8, ROUND = 20;
 const FB_CONFIG = {
   apiKey: "AIzaSyCGenRNyjVAbL-HisiISRGBJ5Ek4Zok2H4",
   authDomain: "kelime-duellosu-3086b.firebaseapp.com",
@@ -641,44 +641,92 @@ function normT(s,lang){
   s=s.toLocaleLowerCase(lang==="tr"?"tr-TR":"en-US"); if(lang==="en")s=s.replace(/ı/g,"i");
   return s.replace(/[^\p{L}\p{N}\s'-]/gu," ").replace(/(^|\s)-+/g,"$1").replace(/\s+/g," ").trim();
 }
+// İngilizce eş anlamlılar ve Amerikan karşılıkları (Türkçeden İngilizceye sorularda kabul edilir)
+const SYN={dad:"father, daddy",mum:"mother, mom, mommy, mummy",film:"movie",flat:"apartment",holiday:"vacation",colour:"color",
+  favourite:"favorite",shop:"store",bill:"check",ill:"sick",okay:"ok",hello:"hi",
+  "thank you":"thanks",child:"kid",big:"large",maybe:"perhaps",phone:"telephone, mobile",car:"automobile",dinner:"supper",
+  garden:"yard","a lot":"lots",film:"movie",lovely:"nice",rubbish:"garbage",pull:"draw",fix:"repair",begin:"start",
+  "wake up":"get up",quick:"fast",shut:"close",road:"street",gift:"present",trip:"journey",fall:"drop",sea:"ocean",
+  baby:"infant",boy:"lad",film:"movie",parent:"parents",clothes:"clothing",hospital:"clinic"};
+function trTokens(w){const set=new Set(),src=w.tr.replace(/\(.*?\)/g," ");
+  set.add(normT(src,"tr")); src.split(",").forEach(p=>{set.add(normT(p,"tr"));p.split("/").forEach(q=>set.add(normT(q,"tr")));}); set.delete(""); return set;}
+let TRMAP=null; // Türkçe anlam → o anlama gelen İngilizce kelimeler
+function trMap(){if(!TRMAP){TRMAP={};WORDS.forEach(w=>trTokens(w).forEach(k=>{(TRMAP[k]=TRMAP[k]||[]).push(w);}));}return TRMAP;}
+function enForms(w){const s=new Set([normT(w.en,"en")]);w.en.split("/").forEach(x=>s.add(normT(x,"en")));
+  (SYN[w.en]||"").split(",").forEach(x=>{x=normT(x,"en");if(x)s.add(x);});return s;}
 function accepted(w,dir){ // dir "e": soru İngilizce → cevap Türkçe
-  const set=new Set(), lang=dir==="e"?"tr":"en", src=(dir==="e"?w.tr:w.en).replace(/\(.*?\)/g," ");
-  set.add(normT(src,lang)); src.split(",").forEach(p=>{set.add(normT(p,lang));p.split("/").forEach(q=>set.add(normT(q,lang)));});
+  if(dir==="e")return trTokens(w);
+  const set=enForms(w), M=trMap();
+  trTokens(w).forEach(k=>(M[k]||[]).forEach(o=>enForms(o).forEach(x=>set.add(x)))); // aynı Türkçe anlama gelen diğer kelimeler de doğru
   set.delete(""); return set;
 }
-const isCorrect=(inp,i,dir)=>accepted(WORDS[i],dir).has(normT(inp,dir==="e"?"tr":"en"));
+// 1 = doğru, 2 = küçük yazım hatası (kabul), 0 = yanlış
+function osa(a,b){if(Math.abs(a.length-b.length)>1)return 2;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j;}
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+  return d[a.length][b.length];}
+const ALLA={};
+function allAns(lang){if(!ALLA[lang]){const s=new Set();WORDS.forEach(w=>accepted(w,lang==="tr"?"e":"t").forEach(x=>s.add(x)));ALLA[lang]=s;}return ALLA[lang];}
+function judge(inp,i,dir){
+  const lang=dir==="e"?"tr":"en", x=normT(inp,lang), acc=accepted(WORDS[i],dir);
+  if(!x)return 0; if(acc.has(x))return 1;
+  if(allAns(lang).has(x))return 0;                        // başka gerçek bir kelime (ör. yes yerine yet) → yanlış
+  for(const a of acc)if(a.length>=4&&osa(x,a)<=1)return 2; // 4+ harfte 1 harf hatası → kabul
+  return 0;
+}
 const qText=(i,d)=>d==="e"?WORDS[i].en:WORDS[i].tr, aText=(i,d)=>d==="e"?WORDS[i].tr:WORDS[i].en;
 const dirLbl=d=>d==="e"?"İngilizce → Türkçe yazın":"Türkçe → İngilizce yazın";
 
-/* ================= SEÇİM ================= */
-function pickN(n,pool,boxOf){
-  const items=pool.map(i=>{const x=boxOf(i);return [i,x?6-(x.b||0):7];}); const out=[];
-  while(out.length<n&&items.length){let tot=items.reduce((a,b)=>a+b[1],0),r=Math.random()*tot,k=0;
-    for(;k<items.length;k++){r-=items[k][1];if(r<=0)break;} k=Math.min(k,items.length-1); out.push(items[k][0]); items.splice(k,1);}
-  return out;
+/* ================= ARALIKLI TEKRAR ================= */
+const DAY=864e5, IV=[0,1,3,7,14,30,90,180].map(d=>d*DAY), MAXLV=IV.length-1, LEARNED=3;
+// lv: 0 öğreniliyor … 3 = 1 hafta (öğrenildi) … 7 = 6 ay. due: bir sonraki tekrar zamanı
+function mig(c){if(!c)return null;
+  if(c.lv===undefined)return {lv:c.b>=1?1:0,due:0,m:c.m||0,s:1};
+  if(c.lv===3&&c.s===1&&!c.m)return {...c,lv:1,due:c.due-6*DAY}; // eski kural: ilk görüşte 1 hafta → 1 güne çek
+  return c;}
+function srs(c,ok,now){
+  c=mig(c);
+  if(!c) return ok?{lv:1,due:now+IV[1],m:0,s:1}:{lv:0,due:now,m:1,s:1}; // ilk doğru: 1 gün sonra
+  c={...c,s:(c.s||0)+1};
+  if(ok){c.lv=Math.min(MAXLV,c.lv+1);c.due=now+IV[c.lv];}
+  else{c.lv=Math.max(0,c.lv-2);c.due=now;c.m=(c.m||0)+1;}            // unutulursa iki basamak geri
+  return c;
 }
-const mastered=(W,u)=>{let c=0;for(let i=(u-1)*PKG;i<Math.min(u*PKG,N);i++)if(W&&W[i]&&W[i].b>=3)c++;return c;};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function pickRound(W,n,now,pool){ // yarısı yeni, yarısı vakti gelen tekrar
+  pool=pool||range(N); const seen=[],fresh=[];
+  for(const i of pool){const c=mig(W&&W[i]); if(c)seen.push([i,c]); else fresh.push(i);}
+  const due=seen.filter(([,c])=>c.due<=now).sort((a,b)=>a[1].lv-b[1].lv||a[1].due-b[1].due);
+  let nRev=Math.min(due.length,Math.ceil(n/2)); const nNew=Math.min(fresh.length,n-nRev);
+  if(nRev+nNew<n)nRev=Math.min(due.length,n-nNew);
+  const out=due.slice(0,nRev).map(x=>x[0]);
+  out.push(...shuffle(fresh.slice(0,nNew*2)).slice(0,nNew));               // en sık kullanılan yeni kelimelerden
+  if(out.length<n)out.push(...seen.filter(([i])=>!out.includes(i)).sort((a,b)=>a[1].due-b[1].due).slice(0,n-out.length).map(x=>x[0]));
+  return shuffle(out);
+}
+function stats(W){let l=0,g=0,s=0;for(const k in (W||{})){const c=mig(W[k]);if(!c)continue;s++;if(c.lv>=LEARNED)l++;else g++;}return {learned:l,learning:g,fresh:N-s};}
+const whenTxt=due=>{const d=Math.ceil((due-Date.now())/DAY);return d<=0?"bugün":d===1?"yarın":d<30?d+" gün sonra":Math.round(d/30)+" ay sonra";};
 
 /* ================= KULLANICI ================= */
 const SFX=location.hash.includes("mock")?location.hash:"";
 let ME=LS("kd_user"+SFX); // {key,name}
-let P={u:1,w:{}};      // kişisel ilerleme
+let P={w:{}};      // kişisel ilerleme
 const keyOf=n=>n.trim().toLocaleLowerCase("tr-TR").replace(/[.#$\[\]\/]/g,"_");
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
-async function loadP(){const v=await DB.get("progress/"+ME.key);P={u:(v&&v.u)||1,w:(v&&v.w)||{}};}
-function applyP(i,ok){
-  const c=P.w[i]||{b:0,m:0}; const n=ok?{b:Math.min(5,(c.b||0)+1),m:c.m||0}:{b:0,m:(c.m||0)+1};
-  P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
-  if(P.u<PKGS&&mastered(P.w,P.u)>=80){P.u++;DB.set(`progress/${ME.key}/u`,P.u);}
+async function loadP(){const v=await DB.get("progress/"+ME.key);P={w:(v&&v.w)||{}};}
+const PREV={};
+function fixP(i){const n=srs(PREV[i],true,DB.now());P.w[i]=n;DB.set(`progress/${ME.key}/w/${i}`,n);}
+function applyP(i,ok){ PREV[i]=P.w[i];
+  const n=srs(P.w[i],ok,DB.now()); P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
 }
-const missedList=()=>Object.entries(P.w).filter(([i,x])=>x.m>0&&x.b<3).map(([i,x])=>({i:+i,...x})).sort((a,b)=>b.m-a.m);
+const missedList=()=>Object.entries(P.w).map(([i,x])=>({i:+i,...mig(x)})).filter(x=>x.m>0&&x.lv<LEARNED).sort((a,b)=>b.m-a.m);
 
 /* ================= GÖRÜNÜMLER ================= */
 let VIEW="login";
 const app=()=>$("#app");
 function detailHTML(i){const w=WORDS[i];return `<div class="detail"><span class="t">${esc(w.t)}</span>
   <div class="ex"><span>${esc(w.ex)}</span><button data-act="playS" data-i="${i}">🔊</button></div>
-  <div class="ext">${esc(w.ext)}</div><div class="nt">💡 ${esc(w.nt)}</div></div>`;}
+  <div class="ext">${esc(w.ext)}</div><div class="nt">${w.nt.split(" § ").map(x=>`<div style="margin:4px 0">${esc(x)}</div>`).join("")}</div></div>`;}
 
 function renderLogin(err){
   VIEW="login";
@@ -701,18 +749,20 @@ async function doLogin(){
 async function afterLogin(){
   await loadP();
   const r=await DB.get(`users/${ME.key}/room`);
-  if(r){const m=await DB.get(`rooms/${r}/members/${ME.key}`); if(m)return enterRoom(r); DB.remove(`users/${ME.key}/room`);}
+  MYROOM=null;
+  if(r){const m=await DB.get(`rooms/${r}/members/${ME.key}`); if(m){MYROOM=r;return enterRoom(r);} DB.remove(`users/${ME.key}/room`);}
   renderHome();
 }
 function renderHome(err){
-  VIEW="home"; const ml=missedList().length;
+  VIEW="home"; const ml=missedList().length, st=stats(P.w);
   app().innerHTML=`<div class="box"><h2>Merhaba ${esc(ME.name)} 👋</h2>
-    <p class="muted">Öğrenilen: <b>${Object.values(P.w).filter(x=>x.b>=3).length}</b> / ${N} kelime · Açık paket: <b>${P.u}</b> / ${PKGS}</p>
-    <div class="prog"><i style="width:${Math.round(mastered(P.w,P.u)/80*100)}%"></i></div>
-    <p class="muted">Paket ${P.u}: ${mastered(P.w,P.u)} / 80 öğrenilince sonraki paket açılır. (Bir kelime 3 kez üst üste bilinince öğrenilmiş sayılır.)</p></div>
+    <p class="muted">✅ Öğrenilen: <b>${st.learned}</b> · 🔄 Öğreniliyor: <b>${st.learning}</b> · 🆕 Yeni: <b>${st.fresh}</b></p>
+    <div class="prog"><i style="width:${Math.round(st.learned/N*100)}%"></i></div>
+    <p class="muted">Bildiğiniz kelimeler gittikçe seyrek gelir: 1 gün → 3 gün → 1 hafta (öğrenildi) → 2 hafta → 1 ay → 3 ay → 6 ay. Unutunca iki basamak geri iner.</p></div>
    <div class="box"><h2>👥 Oda oyunu</h2>
-    <button data-act="create">Oda kur</button>
-    <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="5"><button class="sec" data-act="join" style="margin-top:6px">Katıl</button></div>
+    ${MYROOM?`<p>Odanız: <b>${esc(MYROOM)}</b></p><button data-act="backRoom">🚪 Odana dön</button><button class="link" data-act="leave">Odadan çık</button>`
+    :`<button data-act="create">Oda kur</button>
+    <div class="row"><input id="cd" inputmode="numeric" placeholder="Oda kodu" maxlength="5"><button class="sec" data-act="join" style="margin-top:6px">Katıl</button></div>`}
     ${err?`<p class="err">${esc(err)}</p>`:""}</div>
    <div class="box"><h2>🙋 Bireysel</h2>
     <button data-act="solo">Bireysel oyun</button>
@@ -723,10 +773,10 @@ function renderHome(err){
 }
 
 /* ================= ODA ================= */
-let ROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={};
+let ROOM=null, MYROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={};
 async function createRoom(){
   let code; for(let k=0;k<10;k++){code=String(10000+Math.floor(Math.random()*90000)); if(!(await DB.get(`rooms/${code}/owner`)))break;}
-  await DB.set(`rooms/${code}`,{owner:ME.key,created:DB.now(),u:1,members:{[ME.key]:{name:ME.name}}});
+  await DB.set(`rooms/${code}`,{owner:ME.key,created:DB.now(),members:{[ME.key]:{name:ME.name}}});
   enterRoom(code,true);
 }
 async function joinRoom(code){
@@ -735,26 +785,29 @@ async function joinRoom(code){
   await DB.set(`rooms/${code}/members/${ME.key}`,{name:ME.name}); enterRoom(code,true);
 }
 function enterRoom(code){
-  ROOM=code; R={members:{},online:{},game:null,board:{},ans:{}}; VIEW="room"; lastKey="";
+  ROOM=code; MYROOM=code; R={members:{},online:{},game:null,board:{},ans:{},hold:{}}; VIEW="room"; lastKey="";
   DB.set(`users/${ME.key}/room`,code);
   const p=`rooms/${code}/`; let ansUnsub=null, ansRid=null;
   unsubs=[
     DB.on(p+"members",v=>{R.members=v||{};renderRoom();}),
     DB.on(p+"online",v=>{R.online=v||{};renderRoom();}),
     DB.on(p+"board",v=>{R.board=v||{};renderRoom();}),
+    DB.on(p+"hold",v=>{R.hold=v||{};renderRoom();}),
     DB.on(p+"game",v=>{R.game=v; if(v&&v.rid!==ansRid){if(ansUnsub)ansUnsub();ansRid=v.rid;R.ans={};ansUnsub=DB.on(p+"ans/"+v.rid,a=>{R.ans=a||{};renderRoom();});} renderRoom();}),
     DB.presence(p+"online/"+ME.key),
     ()=>{if(ansUnsub)ansUnsub();}
   ];
   clearInterval(loopT); loopT=setInterval(roomLoop,200); renderRoom(true);
 }
+function closeRoomView(){setHold(false);clearInterval(loopT); unsubs.forEach(f=>{try{f&&f();}catch(e){}}); unsubs=[]; ROOM=null;}
+function roomHome(){closeRoomView(); renderHome();}          // odadan çıkmadan ana sayfaya
 function leaveRoom(){
-  clearInterval(loopT); unsubs.forEach(f=>{try{f&&f();}catch(e){}}); unsubs=[];
-  DB.remove(`rooms/${ROOM}/members/${ME.key}`); DB.remove(`users/${ME.key}/room`); ROOM=null; renderHome();
+  const r=ROOM||MYROOM; closeRoomView();
+  if(r)DB.remove(`rooms/${r}/members/${ME.key}`); DB.remove(`users/${ME.key}/room`); MYROOM=null; renderHome();
 }
 async function startRound(){
-  const p=`rooms/${ROOM}/`, W=(await DB.get(p+"words"))||{}, u=(await DB.get(p+"u"))||1;
-  const list=pickN(ROUND,range(Math.min(u*PKG,N)),i=>W[i]);
+  const p=`rooms/${ROOM}/`, W=(await DB.get(p+"words"))||{};
+  const list=pickRound(W,ROUND,DB.now());
   const dirs=list.map(()=>Math.random()<.5?"e":"t").join(""), rid=Date.now().toString(36);
   await DB.remove(p+"ans");
   await DB.tx(p+"game",g=>{if(g&&g.phase!=="end")return; return {rid,list,dirs,phase:"q",qi:0,t:DB.now()};});
@@ -764,8 +817,8 @@ function submitAnswer(){
   const A=(R.ans[g.qi])||{}; if(A[ME.key])return;
   const el=DB.now()-g.t; if(el>TIME*1000)return;
   const i=g.list[g.qi], d=g.dirs[g.qi], txt=inp.value.trim(); if(!txt)return;
-  const ok=isCorrect(txt,i,d);
-  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,40),ok,ms:Math.round(el)});
+  const r=judge(txt,i,d), ok=r>0;
+  DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,40),ok,ty:r===2,ms:Math.round(el)});
   applyP(i,ok); inp.disabled=true; $("#send").disabled=true;
 }
 function roomLoop(){
@@ -781,7 +834,7 @@ function roomLoop(){
   }else if(g.phase==="rev"){
     const k=g.rid+"-"+g.qi;
     if(!seenRev[k]){seenRev[k]=1; const A=R.ans[g.qi]||{}; if(!A[ME.key]&&R.members[ME.key])applyP(g.list[g.qi],false); play(g.list[g.qi]);}
-    if(el>=REVEAL&&now-busy>800){busy=now;
+    if(el>=REVEAL&&!activeHolds(g).length&&now-busy>800){busy=now;
       DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="rev"||c.qi!==g.qi)return;
         return c.qi+1>=c.list.length?{...c,phase:"end",t:DB.now()}:{...c,phase:"q",qi:c.qi+1,t:DB.now()};})
         .then(ok=>{if(ok&&g.qi+1>=g.list.length)endBook(g);});}
@@ -790,10 +843,9 @@ function roomLoop(){
 async function revealBook(g){ // odanın kelime hafızası
   const p=`rooms/${ROOM}/`, i=g.list[g.qi], A=(await DB.get(`${p}ans/${g.rid}/${g.qi}`))||{};
   const parts=[...new Set([...Object.keys(A),...Object.keys(R.online||{})])];
-  const allOk=parts.length>0&&parts.every(k=>A[k]&&A[k].ok), wrong=parts.filter(k=>!(A[k]&&A[k].ok)).length;
-  await DB.tx(`${p}words/${i}`,c=>{c=c||{b:0,m:0};return {b:allOk?Math.min(5,(c.b||0)+1):0,m:(c.m||0)+wrong};});
-  const W=(await DB.get(p+"words"))||{}, u=(await DB.get(p+"u"))||1;
-  if(u<PKGS&&mastered(W,u)>=80)DB.set(p+"u",u+1);
+  if(!parts.length)return;
+  const okN=parts.filter(k=>A[k]&&A[k].ok).length, groupOk=okN*2>=parts.length;   // çoğunluk bildiyse oda için biliniyor
+  const now=DB.now(); await DB.tx(`${p}words/${i}`,c=>srs(c,groupOk,now));
 }
 function roundScores(ans){
   const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms;}}));
@@ -823,24 +875,28 @@ function renderRoom(force){
   if(phase==="q"&&key===lastKey&&!force){ // sadece değişen kısımlar (yazılan cevap silinmesin)
     const A=R.ans[g.qi]||{}; const st=$("#who"); if(st)st.innerHTML=whoHTML(A); return;
   }
-  if(key!==lastKey)showDet=false;
+  if(key!==detKey){detKey=key;showDet=false;setHold(false);}
   lastKey=key;
   const head=`<div class="box"><div class="row" style="align-items:center"><div><span class="muted">Oda kodu</span><div class="code" style="text-align:left;font-size:30px">${ROOM}</div></div>
-    <button class="sec" data-act="leave" style="flex:0 0 auto;width:auto;padding:10px 14px">Odadan çık</button></div>${membersHTML()}</div>`;
+    <div style="flex:0 0 auto"><button class="sec" data-act="roomHome" style="width:auto;padding:10px 14px">🏠 Ana sayfa</button><br><button class="link" data-act="leave" style="width:auto;padding:4px 14px">Odadan çık</button></div></div>${membersHTML()}</div>`;
   if(phase==="idle"||phase==="end"){
     let res="";
     if(phase==="end"){const sc=roundScores(R.ans);
       res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Tur kazananı: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2><table>
         <tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Süre</th></tr>
         ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c} / ${g.list.length}</td><td class="r">${s.c?sec(s.ms):"-"}</td></tr>`).join("")}</table>
-        <p class="muted">Eşitlikte doğru cevapların toplam süresi az olan öne geçer.</p></div>`;}
+        <p class="muted">Eşitlikte doğru cevapların toplam süresi az olan öne geçer.</p></div>
+      <div class="box"><h2>📖 Bu turun kelimeleri</h2><ul class="list">${g.list.map((i,q)=>{const a=(R.ans[q]||{})[ME.key];
+        return `<li style="flex-wrap:wrap"><span>${a?(a.ok?"✅":"❌"):"⏱"} <b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span>
+          <span style="display:flex;gap:6px"><button data-act="playW" data-i="${i}">🔊</button><button data-act="revDet" data-i="${i}">ℹ️</button></span>
+          ${OPEN[i]?`<div style="flex-basis:100%">${detailHTML(i)}</div>`:""}</li>`;}).join("")}</ul></div>`;}
     app().innerHTML=head+res+`<div class="box"><button data-act="start">${phase==="end"?"Yeni tur başlat":"Turu başlat"} (${ROUND} soru)</button>
       <p class="muted">Herkese aynı soru gelir. Cevabı yazın, ${TIME} saniyeniz var.</p></div>
       <div class="box"><h2>📊 Odanın genel tablosu</h2>${boardHTML()}</div>`;
     return;
   }
   const i=g.list[g.qi], d=g.dirs[g.qi], A=R.ans[g.qi]||{};
-  const top=`<div class="prog"><i style="width:${(g.qi+(phase==="rev"?1:0))/g.list.length*100}%"></i></div><p class="muted" style="text-align:center">Soru ${g.qi+1} / ${g.list.length} · Oda ${ROOM}</p>`;
+  const top=`<div class="prog"><i style="width:${(g.qi+(phase==="rev"?1:0))/g.list.length*100}%"></i></div><div class="row" style="align-items:center"><p class="muted">Soru ${g.qi+1} / ${g.list.length} · Oda ${ROOM}</p><button class="link" data-act="roomHome" style="flex:0 0 auto;width:auto">🏠 Ana sayfa</button></div>`;
   if(phase==="q"){
     const mine=A[ME.key];
     app().innerHTML=top+`<div class="box flash"><div class="dir">${dirLbl(d)}</div><div class="q">${esc(qText(i,d))}</div>
@@ -853,20 +909,30 @@ function renderRoom(force){
     return;
   }
   // rev
-  const rows=Object.keys(R.members).map(k=>{const a=A[k];return `<tr><td>${esc(nameOf(k))}</td><td>${a?esc(a.a):"<span class='tag'>cevap yok</span>"}</td><td class="r">${a?(a.ok?"✅":"❌"):"⏱"}</td><td class="r">${a&&a.ok?sec(a.ms):""}</td></tr>`;}).join("");
+  const rows=Object.keys(R.members).map(k=>{const a=A[k];return `<tr><td>${esc(nameOf(k))}</td><td>${a?esc(a.a):"<span class='tag'>cevap yok</span>"}</td><td class="r">${a?(a.ok?(a.ty?"✅✏️":"✅"):(k===ME.key&&FIXED[g.rid+g.qi]?"❌→✏️":"❌")):"⏱"}</td><td class="r">${a&&a.ok?sec(a.ms):""}</td></tr>`;}).join("");
   app().innerHTML=top+`<div class="box flash"><div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
-    <div class="row" style="align-items:center"><button class="say" data-act="playW" data-i="${i}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"Detayı gizle":"ℹ️ Detay"}</button></div>
-    ${showDet?detailHTML(i):""}
-    <table class="answers" style="margin-top:12px">${rows}</table><p class="muted">Sonraki soru birazdan…</p></div>`;
+    <table class="answers" style="margin-top:8px">${rows}</table>
+    <div class="row" style="align-items:center;margin-top:8px"><button class="say" data-act="playW" data-i="${i}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"▶ Devam":"⏸ Bekle"}</button></div>
+    ${detailHTML(i)}
+    ${A[ME.key]&&!A[ME.key].ok&&!FIXED[g.rid+g.qi]?`<button class="sec" data-act="typoRoom">✏️ Yazım hatasıydı, biliyordum</button>`:""}
+    ${FIXED[g.rid+g.qi]?`<p class="muted">✏️ Kişisel listenizde doğru sayıldı (oda puanı değişmedi).</p>`:""}
+    ${(()=>{const h=activeHolds(g);return h.length?`<p class="muted">⏸ ${h.map(k=>esc(k===ME.key?"Siz":nameOf(k))).join(", ")} bekletiyor${h.includes(ME.key)?" — ▶ Devam'a basınca sürer":""} (en fazla ${HOLD} sn)</p>`:`<p class="muted">Sonraki soru birazdan…</p>`;})()}</div>`;
 }
+const FIXED={};
+function typoRoom(){const g=R.game;if(!g||g.phase!=="rev")return;const k=g.rid+g.qi;if(FIXED[k])return;FIXED[k]=1;fixP(g.list[g.qi]);lastKey="";renderRoom(true);}
+// Detay açıkken oyunu bekletme (en fazla HOLD sn)
+const HOLD=30; let myHold=false, detKey="";
+function setHold(on){if(!ROOM||on===myHold)return;myHold=on;const p=`rooms/${ROOM}/hold/${ME.key}`;on?DB.set(p,DB.now()):DB.remove(p);}
+function activeHolds(g){const n=DB.now();return Object.entries(R.hold||{}).filter(([k,ts])=>g&&ts>=g.t&&n-ts<HOLD*1000&&R.online[k]).map(([k])=>k);}
+const OPEN={};
 function whoHTML(A){return Object.keys(R.members).map(k=>`${A[k]?"✔️":"⌛"} ${esc(nameOf(k))}`).join(" · ");}
 
 /* ================= BİREYSEL ================= */
 let SO=null, soloT=null;
 function startSolo(onlyMissed){
   let list;
-  if(onlyMissed){const m=missedList(); if(!m.length)return renderMissed(); list=pickN(Math.min(ROUND,m.length),m.map(x=>x.i),i=>P.w[i]);}
-  else list=pickN(ROUND,range(Math.min(P.u*PKG,N)),i=>P.w[i]);
+  if(onlyMissed){const m=missedList(); if(!m.length)return renderMissed(); list=shuffle(m.map(x=>x.i)).slice(0,ROUND);}
+  else list=pickRound(P.w,ROUND,DB.now());
   SO={list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],missed:onlyMissed};
   VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
 }
@@ -874,7 +940,7 @@ function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return; const left=TI
 function soloAnswer(timeout){
   if(SO.phase!=="q")return; const i=SO.list[SO.qi], d=SO.dirs[SO.qi], inp=$("#ans"), txt=timeout?"":(inp?inp.value.trim():"");
   if(!timeout&&!txt)return;
-  const ok=!!txt&&isCorrect(txt,i,d); applyP(i,ok); SO.res.push({i,txt,ok,ms:Date.now()-SO.t}); SO.phase="rev"; showDet=false; renderSolo(); play(i);
+  const jr=txt?judge(txt,i,d):0, ok=jr>0; applyP(i,ok); SO.res.push({i,txt,ok,ty:jr===2,ms:Date.now()-SO.t}); SO.phase="rev"; showDet=false; renderSolo(); play(i);
 }
 function soloNext(){SO.qi++; if(SO.qi>=SO.list.length){SO.phase="end";}else{SO.phase="q";SO.t=Date.now();} renderSolo();}
 function renderSolo(){
@@ -889,11 +955,12 @@ function renderSolo(){
   }
   if(SO.phase==="rev"){
     const r=SO.res[SO.res.length-1];
-    app().innerHTML=top+`<div class="box flash"><div class="res ${r.ok?"ok":"no"}">${r.ok?"✅ Doğru!":(r.txt?"❌ Yanlış":"⏱ Süre doldu")}</div>
-      ${r.txt&&!r.ok?`<p class="muted">Sizin cevabınız: ${esc(r.txt)}</p>`:""}
+    app().innerHTML=top+`<div class="box flash"><div class="res ${r.ok?"ok":"no"}">${r.fix?"✏️ Yazım hatası olarak doğru sayıldı":r.ok?(r.ty?"✅ Doğru! (✏️ küçük yazım hatası)":"✅ Doğru!"):(r.txt?"❌ Yanlış":"⏱ Süre doldu")}</div>
+      ${r.txt&&(!r.ok||r.ty||r.fix)?`<p class="muted">Sizin cevabınız: ${esc(r.txt)}</p>`:""}
+      ${r.txt&&!r.ok?`<button class="sec" data-act="typoSolo">✏️ Yazım hatasıydı, biliyordum</button>`:""}
       <div class="q">${esc(WORDS[i].en)}</div><div class="a">${esc(WORDS[i].tr)}</div>
-      <div class="row" style="align-items:center"><button class="say" data-act="playW" data-i="${i}" style="flex:0 0 52px">🔊</button><button class="sec" data-act="det">${showDet?"Detayı gizle":"ℹ️ Detay"}</button></div>
-      ${showDet?detailHTML(i):""}
+      <button class="say" data-act="playW" data-i="${i}">🔊</button>
+      ${detailHTML(i)}
       <button data-act="soloNext">${SO.qi+1>=SO.list.length?"Sonuçları gör":"Sonraki →"}</button></div>`;
     return;
   }
@@ -906,19 +973,21 @@ function renderSolo(){
 function renderMissed(){
   VIEW="missed"; const m=missedList();
   app().innerHTML=`<div class="box"><div class="row" style="align-items:center"><h2>❌ Bilemediklerim (${m.length})</h2><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Geri</button></div>
-    <p class="muted">Bir kelime 3 kez üst üste bilinince bu listeden çıkar.</p>
+    <p class="muted">Bir kelimeyi birkaç gün arayla doğru bildikçe (1 hafta basamağına ulaşınca) listeden çıkar.</p>
     ${m.length?`<button data-act="missedTest">Bunlardan test yap</button>`:`<p>Listeniz boş 🎉</p>`}</div>
-    ${m.length?`<div class="box"><ul class="list">${m.map(x=>`<li><span><b>${esc(WORDS[x.i].en)}</b> — ${esc(WORDS[x.i].tr)}<br><span class="tag">${x.m} kez bilinemedi · seri ${x.b}/3</span></span><button data-act="playW" data-i="${x.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
+    ${m.length?`<div class="box"><ul class="list">${m.map(x=>`<li><span><b>${esc(WORDS[x.i].en)}</b> — ${esc(WORDS[x.i].tr)}<br><span class="tag">${x.m} kez bilinemedi · basamak ${x.lv}/${LEARNED} · sıradaki tekrar: ${whenTxt(x.due)}</span></span><button data-act="playW" data-i="${x.i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
 }
 
 /* ================= OLAYLAR ================= */
 const ACT={
   login:doLogin, logout:()=>{LS("kd_user"+SFX,null);ME=null;renderLogin();},
-  create:createRoom, join:()=>joinRoom($("#cd").value.trim()), leave:leaveRoom, start:startRound,
+  create:createRoom, join:()=>joinRoom($("#cd").value.trim()), leave:leaveRoom, start:startRound, roomHome, backRoom:()=>{if(MYROOM)enterRoom(MYROOM);},
   solo:()=>startSolo(false), missed:renderMissed, missedTest:()=>startSolo(true), soloNext,
   home:()=>{clearInterval(soloT);renderHome();}, sesli:()=>location.href="sesli.html",
-  playW:d=>play(+d.i), playS:d=>play(+d.i,true),
-  det:()=>{showDet=!showDet; VIEW==="solo"?renderSolo():(lastKey="",renderRoom(true));}
+  playW:d=>play(+d.i), typoRoom,
+  typoSolo:()=>{const r=SO.res[SO.res.length-1];if(!r||r.ok)return;fixP(r.i);r.ok=true;r.fix=true;renderSolo();}, playS:d=>play(+d.i,true),
+  det:()=>{showDet=!showDet; if(VIEW==="solo")return renderSolo(); setHold(showDet); lastKey=""; renderRoom(true);},
+  revDet:d=>{OPEN[d.i]=!OPEN[d.i]; lastKey=""; renderRoom(true);}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b.dataset);});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.dataset.form;if(f==="ans")submitAnswer();if(f==="solo")soloAnswer(false);});
