@@ -726,9 +726,21 @@ const PREVC={};
 function applyC(k,ok){const id=SENTS[k].id;PREVC[k]=P.c[id];const n=srs(P.c[id],ok,DB.now());P.c[id]=n;DB.set(`progress/${ME.key}/c/${id}`,n);}
 function fixC(k){const id=SENTS[k].id;const n=srs(PREVC[k],true,DB.now());P.c[id]=n;DB.set(`progress/${ME.key}/c/${id}`,n);}
 function fixP(i){const n=srs(PREV[i],true,DB.now());P.w[i]=n;DB.set(`progress/${ME.key}/w/${i}`,n);}
-function applyP(i,ok){ PREV[i]=P.w[i];
-  const n=srs(P.w[i],ok,DB.now()); P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
+function applyP(i,ok,ms){ PREV[i]=P.w[i];
+  const n=srs(P.w[i],ok,DB.now()); if(ms!=null)n.t=Math.round(ms); if(!ok)n.f=0;
+  P.w[i]=n; DB.set(`progress/${ME.key}/w/${i}`,n);
 }
+// seri tekrar: hızlı (5 sn altı) doğru sayısı f; 2 olunca seri havuzundan çıkar
+function seriMark(i,ok,ms){const c=P.w[i]; if(!c)return; const f=ok?(ms<5000?(c.f||0)+1:(c.f||0)):0; P.w[i]={...c,f}; DB.set(`progress/${ME.key}/w/${i}/f`,f);}
+const learnedOf=W=>Object.entries(W||{}).map(([i,x])=>[+i,mig(x)]).filter(([,x])=>x&&x.lv>=1).map(([i])=>i);
+const seriOf=W=>Object.entries(W||{}).filter(([,x])=>x&&(x.m>0||(x.t||0)>5000)&&(x.f||0)<2).map(([i])=>+i);
+function seriPoolOf(Ws){let p=[...new Set(Ws.flatMap(seriOf))]; if(p.length<10)p=[...new Set(p.concat(shuffle([...new Set(Ws.flatMap(learnedOf))]).slice(0,30)))]; return p;}
+function makeOpts(i,dir){ // 3 şık: doğru + aynı türden 2 çeldirici
+  const txt=j=>dir==="e"?WORDS[j].tr:WORDS[j].en, same=WORDS.map((w,j)=>j).filter(j=>j!==i&&WORDS[j].t===WORDS[i].t&&txt(j)!==txt(i));
+  const pool=same.length>=2?same:WORDS.map((w,j)=>j).filter(j=>j!==i&&txt(j)!==txt(i));
+  return shuffle([i,...shuffle(pool).slice(0,2)]);
+}
+const SERI_T=60;
 const missedList=()=>Object.entries(P.w).map(([i,x])=>({i:+i,...mig(x)})).filter(x=>x.m>0&&x.lv<LEARNED).sort((a,b)=>b.m-a.m);
 
 /* ================= GÖRÜNÜMLER ================= */
@@ -1132,7 +1144,9 @@ function renderHome(err){
     ${err?`<p class="err">${esc(err)}</p>`:""}</div>
    <div class="box"><h2>🙋 Bireysel</h2>
     <button data-act="solo">✍️ Kelime oyunu</button>
-    <button class="sec" data-act="missed">❌ Bilemediklerim (${ml})</button></div>
+    <div class="row"><button class="sec" data-act="missed">❌ Bilemediklerim (${ml})</button><button class="sec" data-act="learnedTest">✅ Öğrendiklerim (${learnedOf(P.w).length})</button></div>
+    <button class="sec" data-act="seriSolo">⚡ Seri tekrar · 60 sn (${seriOf(P.w).length})</button>
+    <p class="muted">Seri tekrar: bilemediğiniz ya da 5 sn'den geç bildiğiniz kelimelerden 3 şıklı hızlı oyun.</p></div>
    <div class="box"><h2>🧩 Cümle alıştırması</h2>
     <p class="muted">Açık cümle: <b>${ce}</b> / ${SENTS.length}. Bir cümle, içindeki her kelimeyi en az 2 kez (farklı günlerde) bildiğinizde açılır.</p>
     ${ce?`<div class="row"><button class="sec" data-act="soloC" data-f="kart">Kartla</button><button class="sec" data-act="soloC" data-f="yaz">Yazarak</button><button class="sec" data-act="soloC" data-f="karisik">Karışık</button></div>`
@@ -1142,7 +1156,7 @@ function renderHome(err){
 
 /* ================= ODA ================= */
 let ROOM=null, MYROOM=null, R={}, unsubs=[], loopT=null, busy=0, lastKey="", seenRev={}, ROOMERR="";
-const MODES={yazili:"✍️ Kelime yaz",sesli:"🗣️ Kelime seslendir",cumle:"🧩 Cümle çevir"}, FMTS={kart:"Kartla dizme",yaz:"Yazarak",karisik:"Karışık"}, SRCS={normal:"Normal",missed:"Bilemediklerim"};
+const MODES={yazili:"✍️ Kelime yaz",sesli:"🗣️ Kelime seslendir",cumle:"🧩 Cümle çevir",seri:"⚡ Seri tekrar"}, FMTS={kart:"Kartla dizme",yaz:"Yazarak",karisik:"Karışık"}, SRCS={normal:"Normal",missed:"Bilemediklerim",learned:"Öğrendiklerimiz"};
 const cfgOf=()=>({mode:"yazili",fmt:"karisik",src:"normal",...(R.cfg||{})});
 async function createRoom(){
   let code; for(let k=0;k<10;k++){code=String(10000+Math.floor(Math.random()*90000)); if(!(await DB.get(`rooms/${code}/owner`)))break;}
@@ -1155,7 +1169,7 @@ async function joinRoom(code){
   await DB.set(`rooms/${code}/members/${ME.key}`,{name:ME.name}); enterRoom(code);
 }
 function enterRoom(code){
-  ROOM=code; MYROOM=code; R={members:{},online:{},game:null,board:{},ans:{},hold:{},cfg:null,owner:null}; VIEW="room"; lastKey=""; ROOMERR="";
+  ROOM=code; MYROOM=code; R={members:{},online:{},game:null,board:{},ans:{},hold:{},cfg:null,owner:null,miss:{},words:{}}; VIEW="room"; lastKey=""; ROOMERR="";
   DB.set(`users/${ME.key}/room`,code);
   const p=`rooms/${code}/`; let ansUnsub=null, ansRid=null;
   unsubs=[
@@ -1165,6 +1179,8 @@ function enterRoom(code){
     DB.on(p+"hold",v=>{R.hold=v||{};renderRoom();}),
     DB.on(p+"cfg",v=>{R.cfg=v;renderRoom();}),
     DB.on(p+"owner",v=>{R.owner=v;renderRoom();}),
+    DB.on(p+"miss",v=>{R.miss=v||{};renderRoom();}),
+    DB.on(p+"words",v=>{R.words=v||{};}),
     DB.on(p+"game",v=>{R.game=v; if(v&&v.rid!==ansRid){if(ansUnsub)ansUnsub();ansRid=v.rid;R.ans={};ansUnsub=DB.on(p+"ans/"+v.rid,a=>{R.ans=a||{};renderRoom();});} renderRoom();}),
     DB.presence(p+"online/"+ME.key),
     ()=>{if(ansUnsub)ansUnsub();}
@@ -1188,8 +1204,8 @@ async function startRound(){
   let game={rid:Date.now().toString(36),mode:cfg.mode,phase:"q",qi:0,t:now};
   if(cfg.mode==="yazili"){
     let list;
-    if(cfg.src==="missed"){const S=await statesOf(on);const pool=[...new Set(on.flatMap(k=>missedOf(S[k])))];
-      if(!pool.length)return roomErr("Çevrimiçi oyuncuların 'Bilemediklerim' listesi boş.");
+    if(cfg.src!=="normal"){const S=await statesOf(on), f=cfg.src==="missed"?missedOf:learnedOf, pool=[...new Set(on.flatMap(k=>f(S[k])))];
+      if(!pool.length)return roomErr(cfg.src==="missed"?"Çevrimiçi oyuncuların 'Bilemediklerim' listesi boş.":"Henüz öğrenilmiş kelime yok.");
       list=shuffle(pool).slice(0,ROUND);}
     else list=pickRound((await DB.get(p+"words"))||{},ROUND,now);
     game={...game,list,dirs:list.map(()=>Math.random()<.5?"e":"t").join("")};
@@ -1198,27 +1214,37 @@ async function startRound(){
     if(!el.length)return roomErr("Henüz herkes için açılmış cümle yok. Cümledeki her kelimeyi herkesin en az 2 kez (farklı günlerde) bilmesi gerekiyor. Kelime oyunu oynadıkça açılacak.");
     const list=pickRound((await DB.get(p+"csent"))||{},Math.min(ROUND_C,el.length),now,shuffle(el));
     const f=cfg.fmt; game={...game,list,fmts:list.map(()=>f==="kart"?"k":f==="yaz"?"y":(Math.random()<.5?"k":"y")).join("")};
+  }else if(cfg.mode==="seri"){
+    const S=await statesOf(on); let pool=seriPoolOf(on.map(k=>S[k]));
+    if(pool.length<4)pool=[...new Set(pool.concat(range(30)))];
+    let list=[]; while(list.length<90)list=list.concat(shuffle(pool)); list=list.slice(0,90);
+    const dirs=list.map(()=>Math.random()<.5?"e":"t");
+    game={...game,list,dirs:dirs.join(""),opts:list.map((i,q)=>makeOpts(i,dirs[q]))};
   }else{ // sesli
     if(on.length<2)return roomErr("Sesli düello için en az 2 kişinin odada olması gerekiyor.");
     const S=await statesOf(on), n=ROUND, ask=[], ansr=[], list=[];
     for(let q=0;q<n;q++){ask.push(on[q%on.length]);ansr.push(on[(q+1)%on.length]);}
     const need={}; ansr.forEach(k=>need[k]=(need[k]||0)+1); const picks={};
-    for(const k of on){ if(!need[k])continue; let l=cfg.src==="missed"?shuffle(missedOf(S[k])).slice(0,need[k]):[];
-      if(l.length<need[k])l=l.concat(pickRound(S[k],need[k],now).filter(i=>!l.includes(i))).slice(0,need[k]); picks[k]=l; }
+    const used=new Set(); // bir turda aynı kelime iki kez sorulmaz
+    for(const k of on){ if(!need[k])continue;
+      let l=cfg.src==="normal"?[]:shuffle((cfg.src==="missed"?missedOf:learnedOf)(S[k])).filter(i=>!used.has(i)).slice(0,need[k]);
+      l.forEach(i=>used.add(i));
+      if(l.length<need[k]){const extra=pickRound(S[k],need[k]*3+20,now).filter(i=>!used.has(i)).slice(0,need[k]-l.length); extra.forEach(i=>used.add(i)); l=l.concat(extra);}
+      picks[k]=l; }
     ansr.forEach(k=>list.push(picks[k].shift()));
     game={...game,list,dirs:list.map(()=>Math.random()<.5?"e":"t").join(""),ask,ansr,ts:0};
   }
   await DB.remove(p+"ans");
   await DB.tx(p+"game",g=>{if(g&&g.phase!=="end")return; return game;});
 }
-const qTime=g=>g.mode==="cumle"?TIME_C:TIME;
+const qTime=g=>g.mode==="cumle"?TIME_C:g.mode==="seri"?SERI_T:TIME;
 function submitAnswer(){
   const g=R.game; if(!g||g.phase!=="q"||g.mode==="sesli")return;
   const A=(R.ans[g.qi])||{}; if(A[ME.key])return;
   const el=DB.now()-g.t; if(el>qTime(g)*1000)return;
   let txt, r;
   if(g.mode==="cumle"){ const k=g.list[g.qi]; txt=g.fmts[g.qi]==="k"?tilesText():(($("#ans")||{}).value||"").trim(); if(!txt)return; r=judgeS(txt,k); applyC(k,r>0); }
-  else { const inp=$("#ans"); if(!inp)return; const i=g.list[g.qi], d=g.dirs[g.qi]; txt=inp.value.trim(); if(!txt)return; r=judge(txt,i,d); applyP(i,r>0); }
+  else { const inp=$("#ans"); if(!inp)return; const i=g.list[g.qi], d=g.dirs[g.qi]; txt=inp.value.trim(); if(!txt)return; r=judge(txt,i,d); applyP(i,r>0,el); }
   DB.set(`rooms/${ROOM}/ans/${g.rid}/${g.qi}/${ME.key}`,{a:txt.slice(0,80),ok:r>0,ty:r===2,ms:Math.round(el)});
   lastKey=""; renderRoom(true);
 }
@@ -1236,6 +1262,12 @@ function nextQ(){const g=R.game; if(!g||g.phase!=="rev")return;
 function roomLoop(){
   const g=R.game; if(!g||VIEW!=="room")return;
   const el=(DB.now()-g.t)/1000, now=Date.now(), p=`rooms/${ROOM}/game`, T=qTime(g);
+  if(g.phase==="q"&&g.mode==="seri"){
+    updateTimer(SERI_T-el,g.rid);
+    if(el>=SERI_T&&now-busy>800){busy=now;
+      DB.tx(p,c=>{if(!c||c.rid!==g.rid||c.phase!=="q")return; return {...c,phase:"end",t:DB.now()};}).then(ok=>{if(ok)endBook(g);});}
+    return;
+  }
   if(g.phase==="q"){
     if(g.mode==="sesli"){ if(g.ts)updateTimer(TIME-(DB.now()-g.ts)/1000,g.rid+g.qi); return; }
     updateTimer(T-el,g.rid+g.qi);
@@ -1247,7 +1279,7 @@ function roomLoop(){
   }else if(g.phase==="rev"){
     const k=g.rid+"-"+g.qi, A=R.ans[g.qi]||{};
     if(!seenRev[k]){seenRev[k]=1; const x=g.list[g.qi];
-      if(g.mode==="sesli"){ if(g.ansr[g.qi]===ME.key&&A[ME.key])applyP(x,A[ME.key].ok); play(x); }
+      if(g.mode==="sesli"){ if(g.ansr[g.qi]===ME.key&&A[ME.key])applyP(x,A[ME.key].ok,A[ME.key].ms||null); play(x); }
       else if(g.mode==="cumle"){ if(!A[ME.key]&&R.members[ME.key])applyC(x,false); playC(x); }
       else { if(!A[ME.key]&&R.members[ME.key])applyP(x,false); play(x); } }
     if(g.mode!=="sesli"&&el>=REVEAL&&!activeHolds(g).length&&now-busy>800){busy=now; nextQ();}
@@ -1258,14 +1290,16 @@ async function revealBook(g){ // odanın hafızası (çoğunluk bildiyse biliniy
   const parts=[...new Set([...Object.keys(A),...Object.keys(R.online||{})])]; if(!parts.length)return;
   const okN=parts.filter(k=>A[k]&&A[k].ok).length, groupOk=okN*2>=parts.length, now=DB.now();
   if(g.mode==="cumle") await DB.tx(`${p}csent/${SENTS[x].id}`,c=>srs(c,groupOk,now));
-  else if(g.mode==="yazili") await DB.tx(`${p}words/${x}`,c=>srs(c,groupOk,now));
+  else if(g.mode==="yazili"){ await DB.tx(`${p}words/${x}`,c=>srs(c,groupOk,now));
+    for(const k of parts) if(!(A[k]&&A[k].ok)) await DB.tx(`${p}miss/${x}/${k}`,c=>(c||0)+1); }
 }
 function roundScores(ans){
   const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms||0;}}));
   return Object.entries(S).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
 }
+function seriScores(ans){return Object.entries((ans&&ans.s)||{}).map(([k,s])=>[k,{c:s.c||0,ms:0,n:(s.c||0)+(s.w||0),w:s.w||0}]).sort((a,b)=>b[1].c-a[1].c||a[1].w-b[1].w);}
 async function endBook(g){
-  const p=`rooms/${ROOM}/`, ans=(await DB.get(`${p}ans/${g.rid}`))||{}, sc=roundScores(ans);
+  const p=`rooms/${ROOM}/`, ans=(await DB.get(`${p}ans/${g.rid}`))||{}, sc=g.mode==="seri"?seriScores(ans):roundScores(ans);
   const win=sc.length&&sc[0][1].c>0?sc[0][0]:null, M=(await DB.get(p+"members"))||{};
   for(const [k,s] of sc) await DB.tx(`${p}board/${k}`,c=>{c=c||{c:0,ms:0,rounds:0,wins:0};
     return {name:(M[k]&&M[k].name)||c.name||k,c:c.c+s.c,ms:c.ms+s.ms,rounds:c.rounds+1,wins:c.wins+(k===win?1:0)};});
@@ -1286,16 +1320,18 @@ function cfgHTML(){
   const opt=(k,map,show=true)=>show?`<div style="margin:8px 0"><span class="muted">${{mode:"Mod",fmt:"Cümle formatı",src:"Kelime kaynağı"}[k]}:</span>
     <div class="chips">${Object.entries(map).map(([v,l])=>own?`<button class="chip" data-act="cfg" data-k="${k}" data-v="${v}" style="width:auto;margin:0;font-size:15px;${c[k]===v?"background:var(--navy);color:#fff":"background:#f6ece0;color:var(--ink)"}">${l}</button>`
       :(c[k]===v?`<span class="chip" style="background:var(--navy);color:#fff">${l}</span>`:"")).join("")}</div></div>`:"";
-  return `<div class="box"><h2>⚙️ Oda ayarları</h2>${opt("mode",MODES)}${opt("fmt",FMTS,c.mode==="cumle")}${opt("src",SRCS,c.mode!=="cumle")}
+  return `<div class="box"><h2>⚙️ Oda ayarları</h2>${opt("mode",MODES)}${opt("fmt",FMTS,c.mode==="cumle")}${opt("src",SRCS,c.mode==="yazili"||c.mode==="sesli")}
     ${own?"":`<p class="muted">Ayarları oda sahibi (👑) belirler.</p>`}
     <p class="muted">${c.mode==="yazili"?`Herkese aynı kelime gelir, cevabı yazarsınız. ${TIME} sn, ${ROUND} soru.`
       :c.mode==="cumle"?`Herkese aynı Türkçe cümle gelir; İngilizcesini ${c.fmt==="kart"?"kartlarla dizersiniz":c.fmt==="yaz"?"yazarsınız":"bazen kartla dizer, bazen yazarsınız"}. ${TIME_C} sn, ${ROUND_C} soru. Sadece herkesin en az 2 kez bildiği kelimelerden oluşan cümleler gelir.`
-      :`Sırayla biriniz sorar, diğeri sesli cevaplar; soran Bildi/Bilemedi der. Cevaplayanın kendi kelimelerinden (${c.src==="missed"?"Bilemediklerim listesinden":"aralıklı tekrar sırasıyla"}) sorulur. ${ROUND} soru.`}</p></div>`;
+      :c.mode==="seri"?`Herkese aynı sırayla kelime gelir, 3 şıktan doğruyu seçersiniz. ${SERI_T} saniyede en çok doğruyu yapan kazanır. Kelimeler, oyuncuların bilemediği ya da geç bildiği kelimelerden gelir.`
+      :`Sırayla biriniz sorar, diğeri sesli cevaplar; soran Bildi/Bilemedi der. Cevaplayanın kendi kelimelerinden (${c.src==="missed"?"Bilemediklerim listesinden":c.src==="learned"?"öğrendiklerinden":"aralıklı tekrar sırasıyla"}) sorulur. Bir turda aynı kelime iki kez gelmez. ${ROUND} soru.`}</p></div>`;
 }
 let showDet=false;
 function renderRoom(force){
   if(VIEW!=="room")return;
   const g=R.game, phase=g?g.phase:"idle", key=phase+(g?g.rid+g.qi+(g.ts?"t":""):"");
+  if(g&&g.mode==="seri"&&phase==="q"){ lastKey=key; return renderSeriRoom(g); }
   if(phase==="q"&&key===lastKey&&!force){ const A=R.ans[g.qi]||{}; const st=$("#who"); if(st)st.innerHTML=whoHTML(A); return; }
   if(key!==detKey){detKey=key;showDet=false;setHold(false);}
   lastKey=key;
@@ -1303,7 +1339,11 @@ function renderRoom(force){
     <div style="flex:0 0 auto"><button class="sec" data-act="roomHome" style="width:auto;padding:10px 14px">🏠 Ana sayfa</button><br><button class="link" data-act="leave" style="width:auto;padding:4px 14px">Odadan çık</button></div></div>${membersHTML()}</div>`;
   if(phase==="idle"||phase==="end"){
     let res="";
-    if(phase==="end"){const sc=roundScores(R.ans), C=g.mode==="cumle";
+    if(phase==="end"&&g.mode==="seri"){const sc=seriScores(R.ans), my=SR.rid===g.rid?SR.wrong:[];
+      res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Kazanan: "+esc(nameOf(sc[0][0])):"Süre doldu"}</h2><table><tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Yanlış</th></tr>
+        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c}</td><td class="r">${s.w}</td></tr>`).join("")}</table></div>
+        ${my.length?`<div class="box"><h2>Sizin yanlışlarınız</h2><ul class="list">${[...new Set(my)].map(i=>`<li><span><b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span><button data-act="playW" data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;}
+    else if(phase==="end"){const sc=roundScores(R.ans), C=g.mode==="cumle";
       res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Tur kazananı: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2><table>
         <tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Süre</th></tr>
         ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c} / ${s.n}</td><td class="r">${s.c&&g.mode!=="sesli"?sec(s.ms):"-"}</td></tr>`).join("")}</table>
@@ -1318,6 +1358,7 @@ function renderRoom(force){
           ${OPEN[x]?`<div style="flex-basis:100%">${detailHTML(x)}</div>`:""}</li>`;}).join("")}</ul></div>`;}
     app().innerHTML=head+res+cfgHTML()+`<div class="box"><button data-act="start">${phase==="end"?"Yeni tur başlat":"Turu başlat"} — ${MODES[cfgOf().mode]}</button>
       ${ROOMERR?`<p class="err">${esc(ROOMERR)}</p>`:""}</div>
+      ${missBoxHTML()}
       <div class="box"><h2>📊 Odanın genel tablosu</h2>${boardHTML()}</div>`;
     return;
   }
@@ -1391,6 +1432,42 @@ function renderRoom(force){
     ${FIXED[g.rid+g.qi]?`<p class="muted">✏️ Kişisel listenizde doğru sayıldı (oda puanı değişmedi).</p>`:""}
     ${holdP()}</div>`;
 }
+function missRows(){const M=R.miss||{};return Object.entries(M).map(([i,o])=>({i:+i,tot:Object.values(o||{}).reduce((a,b)=>a+b,0),o:o||{}}))
+  .filter(r=>{const c=mig(R.words[r.i]);return !(c&&c.lv>=LEARNED);}).sort((a,b)=>b.tot-a.tot);}
+const missLi=r=>`<li><span><b>${esc(WORDS[r.i].en)}</b> — ${esc(WORDS[r.i].tr)}<br><span class="tag">❌ ${Object.entries(r.o).map(([k,c])=>esc(nameOf(k))+" ×"+c).join(" · ")}</span></span><button data-act="playW" data-i="${r.i}">🔊</button></li>`;
+function missBoxHTML(){const rows=missRows();
+  return `<div class="box"><h2>❌ En çok yanlış bilinenler</h2>${rows.length?`<ul class="list">${rows.slice(0,6).map(missLi).join("")}</ul>`:`<p class="muted">Henüz yanlış yok.</p>`}
+    <div class="row">${rows.length>6?`<button class="sec" data-act="roomList" data-tab="wrong">Tümü (${rows.length})</button>`:""}<button class="sec" data-act="roomList" data-tab="all">📚 Odadaki tüm kelimeler</button></div></div>`;}
+function renderRoomList(tab){
+  VIEW="roomlist"; const back=`<div class="row" style="align-items:center"><h2>${tab==="wrong"?"❌ Yanlış bilinenler":"📚 Odadaki tüm kelimeler"}</h2><button class="link" data-act="roomBack" style="flex:0 0 auto;width:auto">← Odaya dön</button></div>`;
+  if(tab==="wrong"){const rows=missRows(); app().innerHTML=`<div class="box">${back}<p class="muted">Oda için öğrenilene (1 hafta basamağı) kadar listede kalır.</p></div><div class="box"><ul class="list">${rows.map(missLi).join("")||"<li>Liste boş 🎉</li>"}</ul></div>`;return;}
+  const rows=Object.entries(R.words||{}).map(([i,c])=>({i:+i,...mig(c)})).sort((a,b)=>a.lv-b.lv||b.m-a.m);
+  const ln=rows.filter(r=>r.lv>=LEARNED).length;
+  app().innerHTML=`<div class="box">${back}<p class="muted">Odada çıkan ${rows.length} kelime · ✅ ${ln} öğrenildi · 🔄 ${rows.length-ln} öğreniliyor</p></div>
+    <div class="box"><ul class="list">${rows.map(r=>`<li><span>${r.lv>=LEARNED?"✅":"🔄"} <b>${esc(WORDS[r.i].en)}</b> — ${esc(WORDS[r.i].tr)}<br><span class="tag">basamak ${r.lv} · sıradaki tekrar: ${whenTxt(r.due)}</span></span><button data-act="playW" data-i="${r.i}">🔊</button></li>`).join("")||"<li>Henüz kelime yok.</li>"}</ul></div>`;
+}
+// seri tekrar ortak kart
+let SR={rid:null};
+function seriCard(list,dirs,opts,pos,last){const i=list[pos%list.length], d=dirs[pos%list.length], o=opts[pos%list.length];
+  return `<p class="res ${last?(last.ok?"ok":"no"):""}" style="font-size:16px;min-height:24px">${last?(last.ok?"✅ Doğru":"❌ "+esc(last.txt)):""}</p>
+    <div class="dir">${d==="e"?"Türkçesi hangisi?":"İngilizcesi hangisi?"}</div><div class="q">${esc(qText(i,d))}</div>
+    ${o.map((j,n)=>`<button class="sec" data-act="seriPick" data-n="${n}" style="font-size:18px">${esc(aText(j,d))}</button>`).join("")}`;}
+function renderSeriRoom(g){
+  if(SR.rid!==g.rid)SR={rid:g.rid,pos:0,c:0,w:0,wrong:[],last:null,tq:Date.now()};
+  const S=(R.ans&&R.ans.s)||{};
+  app().innerHTML=`<div class="row" style="align-items:center"><p class="muted">${MODES.seri} · Oda ${ROOM}</p><button class="link" data-act="roomHome" style="flex:0 0 auto;width:auto">🏠 Ana sayfa</button></div>
+    <div class="timer"><div class="bar"><i></i></div><b>${SERI_T}</b></div>
+    <div class="chips" style="margin-bottom:8px">${onlineMembers().map(k=>`<span class="chip">${esc(nameOf(k))}: <b>${(S[k]&&S[k].c)||0}</b></span>`).join("")}</div>
+    <div class="box flash">${seriCard(g.list,g.dirs,g.opts,SR.pos,SR.last)}</div>`;
+}
+function seriPick(d){
+  if(VIEW==="solo"){ if(!SO||SO.kind!=="s"||SO.phase!=="q")return; seriStep(SO,SO.list,SO.dirs,SO.opts,+d.n); renderSolo(); return; }
+  const g=R.game; if(!g||g.mode!=="seri"||g.phase!=="q"||DB.now()-g.t>SERI_T*1000)return;
+  seriStep(SR,g.list,g.dirs,g.opts,+d.n);
+  DB.set(`rooms/${ROOM}/ans/${g.rid}/s/${ME.key}`,{c:SR.c,w:SR.w,pos:SR.pos}); renderSeriRoom(g);
+}
+function seriStep(S,list,dirs,opts,n){const q=S.pos%list.length, i=list[q], ok=opts[q][n]===i, ms=Date.now()-S.tq;
+  seriMark(i,ok,ms); if(ok)S.c++; else{S.w++;S.wrong.push(i);} S.last={ok,txt:"Doğrusu: "+aText(i,dirs[q])}; S.pos++; S.tq=Date.now(); if(ok)ting(990,.08);}
 const FIXED={};
 function typoRoom(){const g=R.game;if(!g||g.phase!=="rev")return;const k=g.rid+g.qi;if(FIXED[k])return;FIXED[k]=1;
   if(g.mode==="cumle")fixC(g.list[g.qi]);else fixP(g.list[g.qi]);lastKey="";renderRoom(true);}
@@ -1402,11 +1479,12 @@ function whoHTML(A){return Object.keys(R.members).filter(k=>R.online[k]||A[k]).m
 
 /* ================= BİREYSEL ================= */
 let SO=null, soloT=null;
-function startSolo(onlyMissed){
+function startSolo(src){
   let list;
-  if(onlyMissed){const m=missedList(); if(!m.length)return renderMissed(); list=shuffle(m.map(x=>x.i)).slice(0,ROUND);}
+  if(src==="missed"){const m=missedList(); if(!m.length)return renderMissed(); list=shuffle(m.map(x=>x.i)).slice(0,ROUND);}
+  else if(src==="learned"){const l=learnedOf(P.w); if(!l.length)return renderHome("Henüz doğru bildiğiniz kelime yok. Önce kelime oyunu oynayın."); list=shuffle(l).slice(0,ROUND);}
   else list=pickRound(P.w,ROUND,DB.now());
-  SO={kind:"w",list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],missed:onlyMissed};
+  SO={kind:"w",list,dirs:list.map(()=>Math.random()<.5?"e":"t"),qi:0,phase:"q",t:Date.now(),res:[],src};
   VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
 }
 function startSoloC(fmt){
@@ -1415,20 +1493,37 @@ function startSoloC(fmt){
   SO={kind:"c",fmt,list,fmts:list.map(()=>fmt==="kart"?"k":fmt==="yaz"?"y":(Math.random()<.5?"k":"y")),qi:0,phase:"q",t:Date.now(),res:[]};
   VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
 }
-const soloT0=()=>SO.kind==="c"?TIME_C:TIME;
-function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return; const left=soloT0()-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0)soloAnswer(true);}
+function startSeri(){
+  let pool=seriPoolOf([P.w]); if(pool.length<8)pool=[...new Set(pool.concat(Object.keys(P.w).map(Number),range(30)))];
+  let list=[]; while(list.length<90)list=list.concat(shuffle(pool)); list=list.slice(0,90);
+  const dirs=list.map(()=>Math.random()<.5?"e":"t");
+  SO={kind:"s",list,dirs,opts:list.map((i,q)=>makeOpts(i,dirs[q])),pos:0,c:0,w:0,wrong:[],last:null,phase:"q",t:Date.now(),tq:Date.now()};
+  VIEW="solo"; renderSolo(); clearInterval(soloT); soloT=setInterval(soloLoop,200);
+}
+const soloT0=()=>SO.kind==="c"?TIME_C:SO.kind==="s"?SERI_T:TIME;
+function soloLoop(){ if(VIEW!=="solo"||!SO||SO.phase!=="q")return;
+  if(SO.kind==="s"){const left=SERI_T-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0){SO.phase="end";renderSolo();} return;} const left=soloT0()-(Date.now()-SO.t)/1000; updateTimer(left,"s"+SO.t); if(left<=0)soloAnswer(true);}
 function soloAnswer(timeout){
   if(SO.phase!=="q")return; const x=SO.list[SO.qi];
   let txt=""; if(!timeout){txt=SO.kind==="c"&&SO.fmts[SO.qi]==="k"?tilesText():(($("#ans")||{}).value||"").trim(); if(!txt)return;}
   let jr;
   if(SO.kind==="c"){jr=txt?judgeS(txt,x):0; applyC(x,jr>0); playC(x);}
-  else {const d=SO.dirs[SO.qi]; jr=txt?judge(txt,x,d):0; applyP(x,jr>0); play(x);}
+  else {const d=SO.dirs[SO.qi]; jr=txt?judge(txt,x,d):0; applyP(x,jr>0,Date.now()-SO.t); play(x);}
   SO.res.push({x,txt,ok:jr>0,ty:jr===2,ms:Date.now()-SO.t}); SO.phase="rev"; renderSolo();
 }
 function soloNext(){SO.qi++; if(SO.qi>=SO.list.length){SO.phase="end";}else{SO.phase="q";SO.t=Date.now();} renderSolo();}
 function renderSolo(){
+  if(SO.kind==="s"){
+    if(SO.phase==="q"){app().innerHTML=`<div class="row" style="align-items:center"><p class="muted">⚡ Seri tekrar · ✅ ${SO.c} · ❌ ${SO.w}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
+      <div class="timer"><div class="bar"><i></i></div><b>${SERI_T}</b></div><div class="box flash">${seriCard(SO.list,SO.dirs,SO.opts,SO.pos,SO.last)}</div>`;return;}
+    clearInterval(soloT); const best=Math.max(SO.c,LS("kd_seri_best"+SFX)||0); LS("kd_seri_best"+SFX,best);
+    app().innerHTML=`<div class="box" style="text-align:center"><h2>⚡ ${SO.c} doğru · ${SO.w} yanlış</h2><p class="muted">Rekorunuz: ${best}</p>
+      <button data-act="seriSolo">Tekrar oyna</button><button class="link" data-act="home">Ana sayfa</button></div>
+      ${SO.wrong.length?`<div class="box"><h2>Yanlışlarınız</h2><ul class="list">${[...new Set(SO.wrong)].map(i=>`<li><span><b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span><button data-act="playW" data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
+    return;
+  }
   const C=SO.kind==="c", x=SO.list[SO.qi];
-  const top=`<div class="row" style="align-items:center"><p class="muted">${C?"🧩 Cümle alıştırması":SO.missed?"❌ Bilemediklerim testi":"✍️ Kelime oyunu"} · Soru ${Math.min(SO.qi+1,SO.list.length)} / ${SO.list.length}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
+  const top=`<div class="row" style="align-items:center"><p class="muted">${C?"🧩 Cümle alıştırması":SO.src==="missed"?"❌ Bilemediklerim testi":SO.src==="learned"?"✅ Öğrendiklerim testi":"✍️ Kelime oyunu"} · Soru ${Math.min(SO.qi+1,SO.list.length)} / ${SO.list.length}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
     <div class="prog"><i style="width:${(SO.qi+(SO.phase!=="q"?1:0))/SO.list.length*100}%"></i></div>`;
   if(SO.phase==="q"){
     if(C){const f=SO.fmts[SO.qi]; tilesInit("s"+SO.t,x);
@@ -1478,7 +1573,8 @@ const ACT={
   login:doLogin, logout:()=>{LS("kd_user"+SFX,null);ME=null;renderLogin();},
   create:createRoom, join:()=>joinRoom($("#cd").value.trim()), leave:leaveRoom, start:startRound, roomHome, backRoom:()=>{if(MYROOM)enterRoom(MYROOM);},
   cfg:setCfg, seslOk:()=>seslJudge(true), seslNo:()=>seslJudge(false), seslTimer, nextQ,
-  solo:()=>startSolo(false), missed:renderMissed, missedTest:()=>startSolo(true), soloNext, soloC:d=>startSoloC(d.f),
+  solo:()=>startSolo("normal"), missed:renderMissed, missedTest:()=>startSolo("missed"), learnedTest:()=>startSolo("learned"), seriSolo:startSeri, seriPick,
+  roomList:d=>renderRoomList(d.tab), roomBack:()=>{VIEW="room";lastKey="";renderRoom(true);}, soloNext, soloC:d=>startSoloC(d.f),
   home:()=>{clearInterval(soloT);renderHome();},
   playW:d=>play(+d.i), playS:d=>play(+d.i,true), playCs:d=>playC(+d.k), typoRoom, typoRoomC:typoRoom,
   typoSolo:()=>{const r=SO.res[SO.res.length-1];if(!r||r.ok)return;SO.kind==="c"?fixC(r.x):fixP(r.x);r.ok=true;r.fix=true;renderSolo();},
