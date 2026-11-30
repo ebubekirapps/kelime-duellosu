@@ -1591,7 +1591,8 @@ function roundScores(ans){
   const S={}; Object.values(ans||{}).forEach(q=>Object.entries(q||{}).forEach(([k,a])=>{S[k]=S[k]||{c:0,ms:0,n:0};S[k].n++;if(a.ok){S[k].c++;S[k].ms+=a.ms||0;}}));
   return Object.entries(S).sort((a,b)=>b[1].c-a[1].c||a[1].ms-b[1].ms);
 }
-function seriScores(ans){return Object.entries((ans&&ans.s)||{}).map(([k,s])=>[k,{c:s.c||0,ms:0,n:(s.c||0)+(s.w||0),w:s.w||0}]).sort((a,b)=>b[1].c-a[1].c||a[1].w-b[1].w);}
+const seriNet=(c,w)=>(c||0)-3*(w||0); // 1 yanlış 3 doğruyu götürür
+function seriScores(ans){return Object.entries((ans&&ans.s)||{}).map(([k,s])=>[k,{c:Math.max(0,seriNet(s.c,s.w)),net:seriNet(s.c,s.w),ok:s.c||0,ms:0,n:(s.c||0)+(s.w||0),w:s.w||0}]).sort((a,b)=>b[1].net-a[1].net||a[1].w-b[1].w);}
 async function endBook(g){
   const p=`rooms/${ROOM}/`, ans=(await DB.get(`${p}ans/${g.rid}`))||{}, sc=g.mode==="seri"?seriScores(ans):roundScores(ans);
   const win=sc.length&&sc[0][1].c>0?sc[0][0]:null, M=(await DB.get(p+"members"))||{};
@@ -1621,7 +1622,7 @@ function cfgHTML(){
     ${own?"":`<p class="muted">Ayarları oda sahibi (👑) belirler.</p>`}
     <p class="muted">${c.mode==="yazili"?`Herkese aynı kelime gelir, cevabı yazarsınız. ${TIME} sn, ${ROUND} soru.`
       :c.mode==="cumle"?`Herkese aynı Türkçe cümle gelir; İngilizcesini ${c.fmt==="kart"?"kartlarla dizersiniz":c.fmt==="yaz"?"yazarsınız":"bazen kartla dizer, bazen yazarsınız"}. ${TIME_C} sn, ${ROUND_C} soru. ${c.pt&&c.pt!=="open"?"Cümleler günlük hayat kalıplarından gelir: "+esc(ptById(c.pt).n)+".":"Sadece herkesin en az 2 kez bildiği kelimelerden oluşan cümleler gelir."}`
-      :c.mode==="seri"?`Herkese aynı sırayla kelime gelir, 3 şıktan doğruyu seçersiniz. ${SERI_T} saniyede en çok doğruyu yapan kazanır. Kelimeler, oyuncuların bilemediği ya da geç bildiği kelimelerden gelir.`
+      :c.mode==="seri"?`Herkese aynı sırayla kelime gelir, 3 şıktan doğruyu seçersiniz. ${SERI_T} saniye sürer. Puan = doğru − 3 × yanlış; en yüksek puan kazanır. Kelimeler, oyuncuların bilemediği ya da geç bildiği kelimelerden gelir.`
       :`Sırayla biriniz sorar, diğeri sesli cevaplar; soran Bildi/Bilemedi der. Cevaplayanın kendi kelimelerinden (${c.src==="missed"?"Bilemediklerim listesinden":c.src==="learned"?"öğrendiklerinden":"aralıklı tekrar sırasıyla"}) sorulur. Bir turda aynı kelime iki kez gelmez. ${ROUND} soru.`}</p></div>`;
 }
 let showDet=false;
@@ -1637,8 +1638,8 @@ function renderRoom(force){
   if(phase==="idle"||phase==="end"){
     let res="";
     if(phase==="end"&&g.mode==="seri"){const sc=seriScores(R.ans), my=SR.rid===g.rid?SR.wrong:[];
-      res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Kazanan: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2>${g.stopped?`<p class="muted">⏹ Tur ${esc(nameOf(g.stopped))} tarafından erken bitirildi.</p>`:""}<table><tr><th>#</th><th>Oyuncu</th><th class="r">Doğru</th><th class="r">Yanlış</th></tr>
-        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.c}</td><td class="r">${s.w}</td></tr>`).join("")}</table></div>
+      res=`<div class="box"><h2>${sc.length&&sc[0][1].net>0?"🏆 Kazanan: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2>${g.stopped?`<p class="muted">⏹ Tur ${esc(nameOf(g.stopped))} tarafından erken bitirildi.</p>`:""}<table><tr><th>#</th><th>Oyuncu</th><th class="r">✅</th><th class="r">❌</th><th class="r">Puan</th></tr>
+        ${sc.map(([k,s],n)=>`<tr><td>${n+1}</td><td>${esc(nameOf(k))}</td><td class="r">${s.ok}</td><td class="r">${s.w}</td><td class="r"><b>${s.net}</b></td></tr>`).join("")}</table><p class="muted">Puan = doğru − 3 × yanlış</p></div>
         ${my.length?`<div class="box"><h2>Sizin yanlışlarınız</h2><ul class="list">${[...new Set(my)].map(i=>`<li><span><b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span><button data-act="playW" data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;}
     else if(phase==="end"){const sc=roundScores(R.ans), C=g.mode==="cumle";
       res=`<div class="box"><h2>${sc.length&&sc[0][1].c>0?"🏆 Tur kazananı: "+esc(nameOf(sc[0][0])):"Tur bitti"}</h2>${g.stopped?`<p class="muted">⏹ Tur ${esc(nameOf(g.stopped))} tarafından erken bitirildi.</p>`:""}<table>
@@ -1754,7 +1755,7 @@ function renderSeriRoom(g){
   const S=(R.ans&&R.ans.s)||{};
   app().innerHTML=`<div class="row" style="align-items:center"><p class="muted">${MODES.seri} · Oda ${ROOM}</p><button class="link" data-act="roomHome" style="flex:0 0 auto;width:auto">🏠 Ana sayfa</button></div><div class="row" style="align-items:center;margin-top:4px">${ENDASK===(g.rid)?`<button class="no" data-act="endRound" style="padding:10px">Evet, turu bitir</button><button class="sec" data-act="endCancel" style="padding:10px">Vazgeç</button>`:`<button class="link" data-act="endAsk" style="width:auto;flex:0 0 auto">⏹ Turu bitir</button>`}</div>
     <div class="timer"><div class="bar"><i></i></div><b>${SERI_T}</b></div>
-    <div class="chips" style="margin-bottom:8px">${onlineMembers().map(k=>`<span class="chip">${esc(nameOf(k))}: <b>${(S[k]&&S[k].c)||0}</b></span>`).join("")}</div>
+    <div class="chips" style="margin-bottom:8px">${onlineMembers().map(k=>`<span class="chip">${esc(nameOf(k))}: <b>${S[k]?seriNet(S[k].c,S[k].w):0}</b> puan</span>`).join("")}</div>
     <div class="box flash">${seriCard(g.list,g.dirs,g.opts,SR.pos,SR.last)}</div>`;
 }
 function seriPick(d){
@@ -1816,10 +1817,10 @@ function soloAnswer(timeout){
 function soloNext(){SO.qi++; if(SO.qi>=SO.list.length){SO.phase="end";}else{SO.phase="q";SO.t=Date.now();} renderSolo();}
 function renderSolo(){
   if(SO.kind==="s"){
-    if(SO.phase==="q"){app().innerHTML=`<div class="row" style="align-items:center"><p class="muted">⚡ Seri tekrar${SO.cid?" · "+esc(catById(SO.cid).n):""} · ✅ ${SO.c} · ❌ ${SO.w}</p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
+    if(SO.phase==="q"){app().innerHTML=`<div class="row" style="align-items:center"><p class="muted">⚡ Seri tekrar${SO.cid?" · "+esc(catById(SO.cid).n):""} · ✅ ${SO.c} · ❌ ${SO.w} · <b>${seriNet(SO.c,SO.w)} puan</b></p><button class="link" data-act="home" style="flex:0 0 auto;width:auto">Bitir</button></div>
       <div class="timer"><div class="bar"><i></i></div><b>${SERI_T}</b></div><div class="box flash">${seriCard(SO.list,SO.dirs,SO.opts,SO.pos,SO.last)}</div>`;return;}
-    clearInterval(soloT); const best=Math.max(SO.c,LS("kd_seri_best"+SFX)||0); LS("kd_seri_best"+SFX,best);
-    app().innerHTML=`<div class="box" style="text-align:center"><h2>⚡ ${SO.c} doğru · ${SO.w} yanlış</h2><p class="muted">Rekorunuz: ${best}</p>
+    clearInterval(soloT); const net=seriNet(SO.c,SO.w), old=LS("kd_seri_best2"+SFX), best=old==null?net:Math.max(net,old); LS("kd_seri_best2"+SFX,best);
+    app().innerHTML=`<div class="box" style="text-align:center"><h2>⚡ ${net} puan</h2><p class="muted">✅ ${SO.c} doğru · ❌ ${SO.w} yanlış · Puan = doğru − 3 × yanlış</p><p class="muted">${net>=best&&old!=null&&net>old?"🎉 Yeni rekor! ":""}Rekorunuz: ${best}</p>
       <button data-act="${SO.cid?"catSeri":"seriSolo"}" data-c="${SO.cid||""}">Tekrar oyna</button><button class="link" data-act="home">Ana sayfa</button></div>
       ${SO.wrong.length?`<div class="box"><h2>Yanlışlarınız</h2><ul class="list">${[...new Set(SO.wrong)].map(i=>`<li><span><b>${esc(WORDS[i].en)}</b> — ${esc(WORDS[i].tr)}</span><button data-act="playW" data-i="${i}">🔊</button></li>`).join("")}</ul></div>`:""}`;
     return;
